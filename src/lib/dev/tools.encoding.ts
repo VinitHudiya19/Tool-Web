@@ -5,12 +5,10 @@ export const ENCODING_TOOLS: Record<string, SeoToolConfig> = {
   "base64-encoder": {
     slug: "base64-encoder",
     name: "Base64 Encoder",
-    title: "Base64 Encoder & Decoder — Unicode Safe",
-    description:
-      "Encode and decode Base64 in your browser. Handles emoji and accented text correctly, with URL-safe output and clear errors.",
+    title: "Base64 Encoder & Decoder — UTF-8 and Base64URL",
+    description: "Encode and decode UTF-8 text in standard Base64 or Base64URL. Use optional line wrapping or check whether a string decodes to valid text.",
     h1: "Base64 Encoder and Decoder",
-    intro:
-      "Base64 represents binary data using 64 printable characters, so it can travel through systems that only accept text — email bodies, JSON fields, data URLs. The usual browser implementation breaks on anything outside Latin-1, which is why an emoji so often comes back as mangled bytes. This encoder goes through UTF-8 properly, so any text round-trips exactly.",
+    intro: "Convert Unicode text to Base64 or decode Base64 into readable text. Choose Base64URL for strings that need a URL-safe alphabet.",
     iconName: "Binary",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -158,12 +156,10 @@ export const ENCODING_TOOLS: Record<string, SeoToolConfig> = {
   "url-encoder": {
     slug: "url-encoder",
     name: "URL Encoder",
-    title: "URL Encoder & Decoder — Percent Encoding",
-    description:
-      "Percent-encode and decode URLs and query values. Explains when to escape a whole URL and when to escape a single parameter.",
+    title: "URL Encoder & Decoder — Percent Encode Online",
+    description: "Encode or decode a URL, query parameter, or form value. Choose full URL, component, or form encoding and see how special characters change.",
     h1: "URL Encoder and Decoder",
-    intro:
-      "URL encoding replaces characters that have a special meaning in a web address with a percent sign and their byte value, so a value containing a slash or an ampersand does not break the URL around it. The part most tools leave out is that there are two different jobs here — escaping a whole URL and escaping one value inside it — and using the wrong one is the usual cause of a link that silently loses half its parameters.",
+    intro: "Percent-encode a full URL or an individual query value, or reverse encoding in pasted text. In form encoding, a space becomes a plus sign.",
     iconName: "Link2",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -311,12 +307,10 @@ export const ENCODING_TOOLS: Record<string, SeoToolConfig> = {
   "hash-generator": {
     slug: "hash-generator",
     name: "Hash Generator",
-    title: "Hash Generator — SHA-256, SHA-512 & MD5",
-    description:
-      "Generate SHA-256, SHA-1, SHA-512 and MD5 hashes from text or a file, and verify a checksum. Runs in your browser.",
+    title: "Hash Generator — SHA-256, SHA-512, SHA-1 & MD5",
+    description: "Generate a SHA-256, SHA-512, SHA-384, SHA-1, or MD5 digest from text or a file. Paste an expected checksum to compare the two.",
     h1: "Hash Generator",
-    intro:
-      "A hash turns any input into a fixed-length fingerprint, so two files can be compared without transferring either one. This tool uses the browser's own Web Crypto implementation for the SHA family and can hash a file without loading it anywhere but memory. MD5 and SHA-1 are included because real systems still use them, but both are labelled with what they are no longer safe for.",
+    intro: "Generate a hash from text or a file and compare it with an expected checksum. Choose the same algorithm as the source of the checksum.",
     iconName: "Fingerprint",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -464,12 +458,10 @@ export const ENCODING_TOOLS: Record<string, SeoToolConfig> = {
   "uuid-generator": {
     slug: "uuid-generator",
     name: "UUID Generator",
-    title: "UUID Generator — v4 Random & v7 Sortable",
-    description:
-      "Generate cryptographically random v4 UUIDs or time-sortable v7 UUIDs in bulk, and inspect any UUID's version and variant.",
+    title: "UUID Generator — Bulk UUID v4 and UUID v7",
+    description: "Generate random UUID v4 or time-ordered UUID v7 values in bulk. Choose a display format or inspect an existing UUID version and variant.",
     h1: "UUID Generator",
-    intro:
-      "A UUID is a 128-bit identifier that can be generated independently anywhere and still be unique, which is why they are used for database keys and request ids. This generator uses the browser's cryptographic random source rather than Math.random, and offers version 7 alongside version 4 — v7 embeds a timestamp so the identifiers sort by creation time, which makes a dramatic difference to database index performance.",
+    intro: "Generate a batch of random UUID v4 or timestamp-based UUID v7 values. Use the inspector to identify the version and variant of an existing UUID.",
     iconName: "Hash",
     applicationCategory: "DeveloperApplication",
     features: [

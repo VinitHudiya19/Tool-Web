@@ -47,6 +47,8 @@ export default function LoanCalculator({
   const annualRate = Number.parseFloat(rate) || 0;
   const months = Math.round((Number.parseFloat(years) || 0) * 12);
   const extraPayment = Number.parseFloat(extra) || 0;
+  const inputsValid = Number.isFinite(principal) && principal > 0 &&
+    annualRate >= 0 && annualRate <= 30 && months >= 1 && months <= 480;
 
   const summary = useMemo(
     () => loanPayment(principal, annualRate, months),
@@ -54,8 +56,8 @@ export default function LoanCalculator({
   );
 
   const schedule = useMemo(
-    () => amortisationSchedule(principal, annualRate, months),
-    [principal, annualRate, months],
+    () => inputsValid ? amortisationSchedule(principal, annualRate, months) : [],
+    [inputsValid, principal, annualRate, months],
   );
 
   const yearly = useMemo(() => summariseByYear(schedule), [schedule]);
@@ -67,7 +69,7 @@ export default function LoanCalculator({
    * so the schedule is replayed with the larger payment.
    */
   const withExtra = useMemo(() => {
-    if (extraPayment <= 0 || summary.payment <= 0) return null;
+    if (!inputsValid || !Number.isFinite(extraPayment) || extraPayment <= 0 || summary.payment <= 0) return null;
 
     const monthlyRate = annualRate / 12 / 100;
     const payment = summary.payment + extraPayment;
@@ -94,7 +96,7 @@ export default function LoanCalculator({
       totalPaid: paid,
       interestSaved: summary.totalInterest - (paid - principal),
     };
-  }, [extraPayment, summary, principal, annualRate, months]);
+  }, [extraPayment, summary, principal, annualRate, months, inputsValid]);
 
   const money = (value: number) => formatCurrency(value, currency);
 
@@ -142,7 +144,10 @@ export default function LoanCalculator({
         />
       </div>
 
-      {months > 0 && principal > 0 && (
+      {!inputsValid && (
+        <p role="status" className="text-sm text-text-2">Enter a positive loan amount, a rate from 0% to 30%, and a term between 1 month and 40 years.</p>
+      )}
+      {inputsValid && (
         <>
           <PrimaryResult
             label={paymentLabel}

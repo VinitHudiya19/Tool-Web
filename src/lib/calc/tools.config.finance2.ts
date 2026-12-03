@@ -6,9 +6,8 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
     slug: "sip-calculator",
     group: "finance",
     name: "SIP Calculator",
-    title: "SIP Calculator — Mutual Fund Returns",
-    description:
-      "Project systematic investment plan returns with the annuity-due convention Indian SIPs actually use. Includes step-up SIP and inflation-adjusted value.",
+    title: "SIP Calculator — Monthly Investment & Step-Up SIP",
+    description: "Estimate the value of a monthly SIP using an assumed annual return. Compare invested amount, projected growth, yearly step-ups, and the impact of inflation.",
     h1: "SIP Calculator",
     primaryQuestion: "How is SIP return calculated?",
     quickAnswer:
@@ -39,12 +38,11 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
       ],
       result: "₹11,61,695 against ₹6,00,000 invested — a gain of ₹5,61,695.",
     },
-    intro:
-      "A SIP calculator projects what a monthly mutual fund instalment grows to over time. The detail that separates a correct calculator from an approximate one is the timing convention: a SIP debits at the start of the month, so each instalment earns that month's growth. Treating it as an end-of-month payment understates the result by about 1%, which over long horizons is a substantial sum.",
+    intro: "Project the value of a monthly systematic investment plan (SIP). Enter an assumed return and term, and add a yearly step-up to model increasing contributions.",
     iconName: "PiggyBank",
     applicationCategory: "FinanceApplication",
     features: [
-      "Annuity-due convention matching how SIPs actually debit",
+      "Optional start-of-month contribution model",
       "Step-up SIP with an annual increase",
       "Inflation-adjusted real value",
       "Invested versus gain breakdown",
@@ -53,11 +51,11 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
     steps: [
       {
         name: "Enter your monthly instalment",
-        text: "Put in the amount debited each month. Most funds accept from ₹500, and the projection scales linearly with this figure.",
+        text: "Enter the monthly amount for your scenario. Check the fund’s own minimum investment when comparing a specific product.",
       },
       {
         name: "Set an expected return",
-        text: "Enter the annual return you want to assume. Equity funds are commonly modelled at 10–12%, but this is an assumption, not a promise.",
+        text: "Enter an assumed annual return. Compare more than one rate to see how the projection changes.",
       },
       {
         name: "Choose the period",
@@ -86,9 +84,9 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
       {
         title: "Step-up SIP",
         input: "₹5,000/month, +10% a year, 12% for 10 years",
-        output: "₹17,68,000 approximately",
+        output: "About ₹16,87,163 · invested about ₹9,56,245",
         explanation:
-          "Raising the instalment 10% each year as income grows lifts the result by more than half, without a painful jump at any single point.",
+          "Raising the instalment 10% each year as income grows increases both the amount invested and its projected value compared with a flat instalment.",
       },
     ],
     benefits: [
@@ -122,7 +120,7 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
       "M = P × ((1+i)^n − 1) / i × (1+i) for a start-of-month SIP.",
       "₹5,000 a month at 12% for 10 years reaches ₹11,61,695.",
       "Doubling the period roughly quadruples the outcome.",
-      "A 10% annual step-up lifts a ten-year result by more than half.",
+      "A step-up increases annual contributions as well as the projected value.",
       "Returns are assumptions; markets do not deliver a constant rate.",
     ],
     faqs: [
@@ -130,25 +128,25 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
         id: "formula",
         question: "What is the SIP maturity formula?",
         answer:
-          "M = P × ((1 + i)^n − 1) / i × (1 + i), where P is the monthly instalment, i the monthly rate and n the instalment count. The final (1 + i) reflects that a SIP debits at the start of the month.",
+          "M = P × ((1 + i)^n − 1) / i × (1 + i), where P is the monthly instalment, i the monthly rate and n the instalment count. The final (1 + i) applies when contributions are made at the start of the month. Omit that multiplier for end-of-month investments.",
       },
       {
         id: "due",
         question: "Why does my bank's SIP figure differ slightly?",
         answer:
-          "Usually the timing convention. Treating instalments as end-of-month payments understates the result by one month of growth — about ₹11,500 on a ten-year ₹5,000 SIP at 12%. Fund houses use the start-of-month convention.",
+          "Usually the timing convention. Treating instalments as end-of-month payments understates the result by one month of growth — about ₹11,500 on a ten-year ₹5,000 SIP at 12%. Different calculators can use different payment timing and ways of converting annual to monthly returns.",
       },
       {
         id: "return",
         question: "What return should I assume?",
         answer:
-          "There is no correct figure. Indian equity funds are commonly modelled at 10–12% over long periods and debt funds at 6–7%, but these are historical averages over decades and any individual period can differ sharply.",
+          "Use several rates to test a range of outcomes. The rates are inputs to a model, and a fund’s return can vary substantially from the assumption.",
       },
       {
         id: "step-up",
         question: "What is a step-up SIP?",
         answer:
-          "An arrangement where the instalment rises by a set percentage each year, usually tracking income growth. Raising ₹5,000 by 10% annually over ten years produces roughly half as much again as a flat instalment.",
+          "An arrangement where the instalment rises by a set percentage each year, usually tracking income growth. In the 10-year example with an assumed 12% return, a 10% yearly step-up raises the projected balance from about ₹11.62 lakh to ₹16.87 lakh.",
       },
       {
         id: "lumpsum",
@@ -190,13 +188,12 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
     slug: "swp-calculator",
     group: "finance",
     name: "SWP Calculator",
-    title: "SWP Calculator — How Long Will My Corpus Last",
-    description:
-      "Work out how long a corpus lasts under regular withdrawals, or what you can safely withdraw. Simulated month by month, with an annual step-up option.",
+    title: "SWP Calculator — Monthly Withdrawals & Balance",
+    description: "Estimate how long a lump sum lasts with monthly withdrawals. Compare balances at an assumed return and see the effect of increasing withdrawals each year.",
     h1: "SWP Calculator",
     primaryQuestion: "How long will my money last if I withdraw monthly?",
     quickAnswer:
-      "A corpus lasts indefinitely while withdrawals stay below the growth it earns. ₹1 crore at 8% earning ₹66,667 a month supports a ₹50,000 withdrawal forever, but a ₹1,00,000 withdrawal exhausts it in about 14 years.",
+      "With a constant 8% annual return, ₹1 crore and a flat ₹1,00,000 monthly withdrawal lasts 166 months in this model. Actual results depend on investment returns, fees, taxes, and the timing of withdrawals.",
     term: "SWP",
     termDefinition:
       "A systematic withdrawal plan is an arrangement to redeem a fixed amount from an investment at regular intervals, typically to generate income from a lump sum.",
@@ -222,15 +219,14 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
       ],
       result: "The corpus is exhausted after about 166 months — roughly 13 years 10 months.",
     },
-    intro:
-      "An SWP calculator answers how long an invested lump sum survives a regular withdrawal, or how much can be taken without depleting it. There is no closed-form answer to the question people actually ask — whether the money runs out and when — so this simulates every month, crediting growth before the redemption, which is how a fund house processes it.",
+    intro: "Model a systematic withdrawal plan (SWP) month by month. Enter a balance, withdrawal, and assumed return to check whether the balance lasts through your selected period.",
     iconName: "Banknote",
     applicationCategory: "FinanceApplication",
     features: [
       "Month-by-month simulation rather than a formula approximation",
       "Tells you the month the corpus runs out",
       "Annual step-up to keep pace with inflation",
-      "Sustainable-withdrawal mode",
+      "Balance projection for the selected period",
       "Full withdrawal schedule",
     ],
     steps: [
@@ -240,7 +236,7 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
       },
       {
         name: "Set the withdrawal",
-        text: "Enter the monthly amount you need. Compare it against the monthly growth shown — withdrawing less than that keeps the corpus intact indefinitely.",
+        text: "Enter a monthly amount and select the period to check. The comparison with starting monthly growth assumes a constant return.",
       },
       {
         name: "Add an annual increase",
@@ -255,7 +251,7 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
       {
         title: "Sustainable withdrawal",
         input: "₹1 crore at 8%, ₹50,000/month",
-        output: "Never exhausted · balance grows",
+        output: "Balance grows in this constant-return scenario",
         explanation:
           "Monthly growth is ₹66,667 against a ₹50,000 withdrawal, so the surplus is reinvested and the corpus keeps rising.",
       },
@@ -269,7 +265,7 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
       {
         title: "With an inflation step-up",
         input: "₹1 crore at 8%, ₹50,000/month, +6% a year",
-        output: "Exhausted after about 22 years",
+        output: "Exhausted after 258 months (21 years, 6 months)",
         explanation:
           "A withdrawal that was comfortably sustainable becomes unsustainable once it rises annually, which is why flat-withdrawal projections mislead.",
       },
@@ -302,7 +298,7 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
       "Sequence-of-returns risk is the main danger in withdrawal planning and cannot be captured by a fixed-rate simulation.",
     ],
     keyTakeaways: [
-      "A corpus survives indefinitely while withdrawals stay under the growth earned.",
+      "In the constant-return model, a flat withdrawal below the monthly growth can leave the balance rising.",
       "₹1 crore at 8% earns ₹66,667 a month — that is the sustainability line.",
       "Withdrawing ₹1,00,000 a month from ₹1 crore exhausts it in about 14 years.",
       "Adding an inflation step-up can turn a sustainable plan into a depleting one.",
@@ -313,13 +309,13 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
         id: "how-long",
         question: "How long will my corpus last?",
         answer:
-          "It depends on whether the withdrawal exceeds the growth. ₹1 crore at 8% earns about ₹66,667 a month; withdrawing less preserves it indefinitely, while ₹1,00,000 a month exhausts it in roughly 166 months.",
+          "With a constant 8% annual return, ₹1 crore and a flat ₹1,00,000 monthly withdrawal lasts 166 months in this model. Try a lower-return scenario to see how much the result can change.",
       },
       {
         id: "safe-rate",
-        question: "What is a safe withdrawal rate?",
+        question: "What changes when I choose a higher withdrawal rate?",
         answer:
-          "The often-quoted figure is 4% a year, derived from US market history over 30-year retirements. It is a rule of thumb, not a guarantee, and assumes a particular asset mix and country's return history.",
+          "Taking a larger share of the balance generally depletes it sooner under the same investment assumptions. The calculator models the period you enter without determining a safe personal rate.",
       },
       {
         id: "sequence",
@@ -331,19 +327,19 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
         id: "step-up",
         question: "Should my withdrawal rise each year?",
         answer:
-          "If it funds living costs, yes — a flat withdrawal loses purchasing power every year. At 6% inflation, ₹50,000 today buys what ₹27,919 buys in fifteen years, so a flat plan quietly becomes inadequate.",
+          "A flat withdrawal buys less if prices rise. At 6% annual inflation, a payment of ₹50,000 in fifteen years would have purchasing power of about ₹20,863 today.",
       },
       {
         id: "vs-fd",
         question: "How does an SWP compare with fixed deposit interest?",
         answer:
-          "An SWP redeems units, so part of each withdrawal is your own capital and only the gain is taxed. Fixed deposit interest is taxed in full as income. The treatment differs materially at higher withdrawal levels.",
+          "An SWP redeems fund units at the applicable price. A fixed deposit typically pays interest at an agreed rate. Compare fees, risk and after-tax amounts for the products you are considering.",
       },
       {
         id: "timing",
         question: "When is growth credited relative to the withdrawal?",
         answer:
-          "This calculator credits the month's growth first and then takes the redemption, which matches how fund houses process it. Reversing the order slightly shortens the projected lifespan.",
+          "The model applies its assumed monthly return before subtracting the withdrawal. Actual fund values and redemption dates vary.",
       },
       {
         id: "market-fall",
@@ -374,8 +370,7 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
     group: "finance",
     name: "ROI Calculator",
     title: "ROI Calculator — Return on Investment & CAGR",
-    description:
-      "Calculate return on investment as a percentage and the annualised CAGR. Simple ROI ignores time — both figures are shown side by side.",
+    description: "Calculate total return on investment and annualized return (CAGR). Enter the starting value, ending value, and holding period to compare outcomes.",
     h1: "ROI Calculator",
     primaryQuestion: "How do you calculate return on investment?",
     quickAnswer:
@@ -404,8 +399,7 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
       ],
       result: "ROI 50%, CAGR 14.47% a year.",
     },
-    intro:
-      "An ROI calculator expresses a gain as a percentage of what was invested. Its weakness is that it ignores time entirely — a 50% return looks identical whether it took one year or ten. The annualised figure, CAGR, is what makes two investments comparable, so both are shown together here rather than leaving the more useful one out.",
+    intro: "Calculate profit or loss and simple ROI from a starting and ending value. Add a holding period to see the annualized return for an investment without interim deposits or withdrawals.",
     iconName: "TrendingUp",
     applicationCategory: "FinanceApplication",
     features: [
@@ -555,9 +549,8 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
     slug: "profit-margin-calculator",
     group: "finance",
     name: "Profit Margin Calculator",
-    title: "Profit Margin Calculator — Margin vs Markup",
-    description:
-      "Calculate profit margin and markup from cost and price. The two are routinely confused — a 60% margin is a 150% markup, and both are shown.",
+    title: "Profit Margin Calculator — Gross Margin & Markup",
+    description: "Calculate gross profit, margin, and markup from cost and selling price, or work backward from a target margin or markup to find a price.",
     h1: "Profit Margin Calculator",
     primaryQuestion: "What is the difference between margin and markup?",
     quickAnswer:
@@ -584,8 +577,7 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
       ],
       result: "60% margin, 150% markup — the same £60 profit described two ways.",
     },
-    intro:
-      "A profit margin calculator converts cost and price into the percentages a business runs on. The reason it matters that both are shown is that margin and markup are constantly mistaken for one another: a supplier quoting a 50% markup is offering a 33% margin, and pricing a product as though those are the same erodes profit on every unit sold.",
+    intro: "Compare gross margin and markup using cost and selling price. Enter a target percentage to work backward to the required selling price.",
     iconName: "Percent",
     applicationCategory: "BusinessApplication",
     features: [

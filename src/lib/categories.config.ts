@@ -32,10 +32,10 @@ export const CATEGORIES_CONFIG: Record<string, CategoryConfig> = {
   calculators: {
     slug: "calculators",
     name: "Calculators",
-    title: "Online Calculators — Finance, Health & Grades",
-    description: "Access our suite of free online calculators for health, finance, education, and mathematics. Get fast, accurate results without signup.",
-    h1: "Calculators",
-    shortDesc: "Compute values, estimate savings, and track health metrics with our collection of online calculators. Browse our categories below.",
+    title: "Free Online Calculators — Finance, Age, BMI & GPA",
+    description: "Use free calculators for EMI, SIP, GST, age, BMI, calories, GPA, and CGPA. See formulas and examples for the figures you enter.",
+    h1: "Free Online Calculators",
+    shortDesc: "Estimate a loan payment, compare savings, calculate age, or check your grades. Choose a calculator by task, then check the formula and assumptions behind the result.",
     color: "teal",
     iconName: "Calculator",
     subcategories: [
@@ -46,8 +46,8 @@ export const CATEGORIES_CONFIG: Record<string, CategoryConfig> = {
       { name: "Date", slug: "date" },
     ],
     aboutHtml: `
-      <p>Calculators are essential digital tools designed to simplify complex mathematical, financial, and scientific computations. Whether you are budgeting your monthly expenses, planning your retirement, tracking health metrics like BMI, or checking dates, online calculators offer instantaneous, error-free results that save you time and administrative effort.</p>
-      <p>Our calculators run entirely inside your browser. This means your personal inputs, savings balances, or medical details are never sent to a remote server, ensuring complete confidentiality. Simply browse our specialized subcategories below to find the specific calculation tool you need.</p>
+      <p>Use the EMI calculator for a fixed monthly payment and the loan calculator to compare overpayments. The SIP calculator projects regular deposits, while the SWP calculator models money coming out of a lump sum.</p>
+      <p>Use the age calculator to compare calendar dates. GPA and CGPA calculators weight course or semester results by credits. For adult BMI and calorie estimates, review the input units and how the result is interpreted before using it.</p>
     `,
     benefits: [
       {
@@ -66,15 +66,15 @@ export const CATEGORIES_CONFIG: Record<string, CategoryConfig> = {
     faqs: [
       {
         question: "Are these online calculators accurate?",
-        answer: "Yes. All calculators are programmed using standard industry formulas (such as the WHO BMI formula or standard financial amortization formulas) and are double-checked for correctness.",
+        answer: "Each calculator shows the formula or assumptions behind its result. Accuracy depends on the inputs and model, especially for investment projections and energy estimates.",
       },
       {
         question: "How do I filter calculators by category?",
-        answer: "You can click on the subcategory filter tabs at the top of the calculators section to narrow your view to Finance, Health, Education, Math, or Date calculators.",
+        answer: "Use the category links for finance, health, and education, or search the full calculator list by name.",
       },
       {
         question: "Is my personal data saved when using the calculators?",
-        answer: "No. Your inputs are processed locally in real time. Certain calculators (like the Net Worth Calculator) may optionally save progress to your browser's localStorage for convenience, but no data is ever transmitted to our servers.",
+        answer: "Calculator inputs are processed locally in your browser. The privacy policy explains what QuickToolz collects when you visit the site.",
       },
       {
         question: "Can I use these calculators on my mobile phone?",
@@ -140,16 +140,16 @@ export const CATEGORIES_CONFIG: Record<string, CategoryConfig> = {
   "developer-tools": {
     slug: "developer-tools",
     name: "Developer Tools",
-    title: "Free Developer Tools — Format Code, Convert Data",
-    description: "Format HTML, CSS, JavaScript and SQL, compare JSON, convert CSV, or encode Base64. Use free developer tools in your browser.",
+    title: "Free Developer Tools — JSON, CSV, Code & Encoding",
+    description: "View and compare JSON, convert CSV, format HTML, CSS, JavaScript and SQL, or encode Base64. Use free tools directly in your browser.",
     h1: "Developer Tools",
     shortDesc: "Format code, inspect JSON, convert data, and generate QR codes in your browser.",
     color: "purple",
     iconName: "Code",
     subcategories: [],
     aboutHtml: `
-      <p>Developer tools help you inspect, format, and convert code and data. Use the JSON Viewer to expand nested data or JSON Compare to see what changed between two versions.</p>
-      <p>Use the code formatters to reindent HTML, CSS, JavaScript, SQL, or XML. For data exports, convert rows from CSV to JSON, or turn an array of flat JSON objects into CSV.</p>
+      <p>Use the <a href="/developer-tools/json-viewer">JSON viewer</a> to inspect nested data or <a href="/developer-tools/json-compare">JSON Compare</a> to see what changed between two payloads.</p>
+      <p>Format HTML, CSS, JavaScript, SQL, and XML. For a spreadsheet export, use <a href="/developer-tools/csv-to-json">CSV to JSON</a> to turn rows into objects, or <a href="/developer-tools/json-to-csv">JSON to CSV</a> to produce columns from records.</p>
     `,
     benefits: [
       {
@@ -344,29 +344,29 @@ export const CATEGORIES_CONFIG: Record<string, CategoryConfig> = {
   "business-tools": {
     slug: "business-tools",
     name: "Business Tools",
-    title: "Business Tools — Invoices, Quotes & Receipts",
-    description: "Generate downloadable PDF invoices, price quotes, and payment receipts online. Free, professional document generators with client-side privacy.",
+    title: "Free Business Tools — Invoice, Quote & Receipt PDFs",
+    description: "Create PDF invoices, quotes, and payment receipts with line items, discounts, and tax. Preview your document and download it without an account.",
     h1: "Business Tools",
-    shortDesc: "Create professional business documents, client quotes, invoices, and payment receipts with instant vector PDF downloads.",
+    shortDesc: "Create itemized invoices, quotes, and payment receipts. Preview the document, check the total, and download a PDF from your browser.",
     color: "purple",
     iconName: "Briefcase",
     subcategories: [],
     aboutHtml: `
-      <p>Business tools streamline financial documentation and client management for freelancers, small business owners, and agencies. Standard business workflows require fast, professional tools to generate invoices, formal estimate quotes, and payment receipts.</p>
-      <p>Our business document generators operate entirely inside your browser memory. Your client records, pricing models, line items, and company branding remain 100% confidential and local to your device.</p>
+      <p>Use the <a href="/business-tools/quote-generator">quote generator</a> to propose a price. When it’s time to request payment, create an <a href="/business-tools/invoice-generator">invoice</a>. After payment, issue a <a href="/business-tools/receipt-generator">receipt</a> for the amount actually received.</p>
+      <p>All three work with line items, a document-level discount, and a single tax rate. Use Save my details to reuse your business contact details and preferred currency on the same browser.</p>
     `,
     benefits: [
       {
-        title: "100% Client-Side Privacy",
-        description: "Your invoices, billing figures, and customer details are stored locally in your browser and never uploaded.",
+        title: "Browser-based document editing",
+        description: "The form, preview, and PDF download are processed locally. Save your business details only if you want to reuse them.",
       },
       {
-        title: "Instant Vector PDF Export",
-        description: "Generate crisp, printable PDF documents directly without waiting for cloud rendering queues.",
+        title: "PDF download and printing",
+        description: "Download the completed document as a PDF or print it from the browser.",
       },
       {
         title: "Reusable Company Profiles",
-        description: "Save your business logo, address, and tax information locally to reuse across invoices, quotes, and receipts.",
+        description: "Reuse your business contact details, currency, and default tax settings in all three generators.",
       },
     ],
     faqs: [
@@ -376,7 +376,7 @@ export const CATEGORIES_CONFIG: Record<string, CategoryConfig> = {
       },
       {
         question: "Can I save my business info for future invoices?",
-        answer: "Yes. Your business profile (name, logo, contact info, tax ID) is saved in your browser's local storage for automatic reuse.",
+        answer: "Select Save my details to store your business name, address, email, phone, currency, and tax settings in this browser.",
       },
       {
         question: "What currency formats are supported?",
@@ -392,11 +392,11 @@ export const CATEGORIES_CONFIG: Record<string, CategoryConfig> = {
       },
       {
         question: "Can I add my own logo and branding?",
-        answer: "Yes. Upload a logo and it is embedded directly into the generated PDF. It is saved with your business profile so you only have to add it once.",
+        answer: "The generator creates a text-based PDF. To add a logo to a saved document, open the PDF in an editor that supports image placement.",
       },
       {
         question: "How do I edit a document after downloading it?",
-        answer: "Reopen the generator and adjust the saved details, then download again. To annotate or correct a PDF you have already issued, use the Edit PDF tool.",
+        answer: "While the generator is open, edit the fields and download a new copy. When you return later, your saved business profile can prefill the form, and the client details and line items will need to be entered again.",
       },
     ],
   },

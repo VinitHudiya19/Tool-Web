@@ -204,3 +204,9 @@
     radial-gradient(circle, #cbd2e885 1px, transparent 1px) 0 0 / 22px 22px,
     #f7f9ff;
 }
+
+/* Clear the sticky header when using a calculator’s section links. */
+[data-calculator] :is(#calculator, #how-to-use, #formula, #worked-example, #faq),
+[data-utility-tool] :is(#tool, #how-to-use, #examples, #faq) {
+  scroll-margin-top: 6rem;
+}

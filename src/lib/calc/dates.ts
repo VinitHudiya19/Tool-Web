@@ -102,63 +102,41 @@ export function weekdayOf(date: PlainDate): string {
   return WEEKDAYS[((day % 7) + 7) % 7];
 }
 
-/**
- * Age in years, months and days.
- *
- * Borrowing works from the month before the reference date, which is what
- * makes the day count match how people say it. Someone born on 31 January is
- * one month old on 28 February in a common year, because February has no 31st.
- */
+/** Returns the monthly anniversary, clamping to the last day of a shorter month. */
+function monthAnniversary(birth: PlainDate, count: number): PlainDate {
+  const offset = birth.month - 1 + count;
+  const year = birth.year + Math.floor(offset / 12);
+  const month = offset % 12 + 1;
+  return { year, month, day: Math.min(birth.day, daysInMonth(year, month)) };
+}
+
+/** Counts completed calendar months and the days since the latest anniversary. */
 export function calculateAge(
   birth: PlainDate,
   reference: PlainDate = todayPlain(),
 ): AgeBreakdown | null {
   if (compareDates(birth, reference) > 0) return null;
 
-  let years = reference.year - birth.year;
-  let months = reference.month - birth.month;
-  let days = reference.day - birth.day;
-
-  if (days < 0) {
-    months -= 1;
-    // Days available in the month preceding the reference date.
-    const previousMonth = reference.month === 1 ? 12 : reference.month - 1;
-    const previousYear = reference.month === 1 ? reference.year - 1 : reference.year;
-    days += daysInMonth(previousYear, previousMonth);
+  let totalMonths = (reference.year - birth.year) * 12 + reference.month - birth.month;
+  if (compareDates(monthAnniversary(birth, totalMonths), reference) > 0) {
+    totalMonths -= 1;
   }
 
-  if (months < 0) {
-    years -= 1;
-    months += 12;
-  }
-
+  const anniversary = monthAnniversary(birth, totalMonths);
+  const years = Math.floor(totalMonths / 12);
+  const birthdayThisYear = monthAnniversary(birth, (reference.year - birth.year) * 12);
+  const nextBirthday = compareDates(birthdayThisYear, reference) >= 0
+    ? birthdayThisYear
+    : monthAnniversary(birth, (reference.year - birth.year + 1) * 12);
   const totalDays = daysBetween(birth, reference);
-
-  // The next birthday, accounting for 29 February.
-  let nextBirthdayYear = reference.year;
-  const birthdayThisYear: PlainDate = {
-    year: reference.year,
-    month: birth.month,
-    day: Math.min(birth.day, daysInMonth(reference.year, birth.month)),
-  };
-
-  if (compareDates(birthdayThisYear, reference) < 0) {
-    nextBirthdayYear = reference.year + 1;
-  }
-
-  const nextBirthday: PlainDate = {
-    year: nextBirthdayYear,
-    month: birth.month,
-    day: Math.min(birth.day, daysInMonth(nextBirthdayYear, birth.month)),
-  };
 
   return {
     years,
-    months,
-    days,
+    months: totalMonths % 12,
+    days: daysBetween(anniversary, reference),
     totalDays,
     totalWeeks: Math.floor(totalDays / 7),
-    totalMonths: years * 12 + months,
+    totalMonths,
     totalHours: totalDays * 24,
     daysToNextBirthday: daysBetween(reference, nextBirthday),
     nextBirthday,

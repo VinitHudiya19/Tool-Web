@@ -1,3 +1,4 @@
+import CalculatorDirectoryLinks from "@/components/calc/CalculatorDirectoryLinks";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { CATEGORIES_CONFIG } from "@/lib/categories.config";
 import CategoryPage from "@/components/category/CategoryPage";
@@ -24,6 +25,7 @@ export default function HealthCalculatorsPage() {
         `,
       }}
       path="/calculators/health"
+      shortcuts={<CalculatorDirectoryLinks group="health" />}
       initialSubcategory="health"
       breadcrumbLabel="Health"
     />

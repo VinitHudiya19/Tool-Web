@@ -28,30 +28,33 @@ export default function SwpCalculator() {
   const annualRate = Number.parseFloat(rate) || 0;
   const months = Math.round((Number.parseFloat(years) || 0) * 12);
   const increase = Number.parseFloat(stepUp) || 0;
+  const inputsValid = Number.isFinite(corpusValue) && Number.isFinite(monthly) &&
+    corpusValue > 0 && monthly > 0 && months >= 1 && months <= 600 &&
+    annualRate >= 0 && annualRate <= 20 && increase >= 0 && increase <= 15;
 
   const result = useMemo(
     () =>
-      simulateWithdrawals({
+      inputsValid ? simulateWithdrawals({
         corpus: corpusValue,
         monthlyWithdrawal: monthly,
         annualRatePercent: annualRate,
         months,
         annualIncreasePercent: increase,
-      }),
-    [corpusValue, monthly, annualRate, months, increase],
+      }) : null,
+    [inputsValid, corpusValue, monthly, annualRate, months, increase],
   );
 
   // The line between living off returns and eating capital.
   const monthlyGrowth = (corpusValue * annualRate) / 100 / 12;
-  const isSustainable = result.exhaustedAfterMonths === null;
+  const survivesPeriod = result?.exhaustedAfterMonths === null;
 
   const money = (value: number) => formatCurrency(value, currency);
   const symbol = CURRENCIES.find((entry) => entry.id === currency)?.symbol;
 
-  const lastedYears = result.exhaustedAfterMonths
+  const lastedYears = result?.exhaustedAfterMonths
     ? Math.floor(result.exhaustedAfterMonths / 12)
     : 0;
-  const lastedMonths = result.exhaustedAfterMonths
+  const lastedMonths = result?.exhaustedAfterMonths
     ? result.exhaustedAfterMonths % 12
     : 0;
 
@@ -117,17 +120,20 @@ export default function SwpCalculator() {
         hint="Keeps the withdrawal in step with rising costs. A flat withdrawal loses purchasing power every year."
       />
 
-      {corpusValue > 0 && monthly > 0 && (
+      {!inputsValid && (
+        <p role="status" className="text-sm text-text-2">Enter positive amounts, a period up to 50 years, and rates within the ranges shown.</p>
+      )}
+      {result && (
         <>
           <PrimaryResult
-            label={isSustainable ? "Your corpus survives" : "Your corpus runs out after"}
+            label={survivesPeriod ? "Balance lasts through the selected period" : "Estimated depletion time"}
             value={
-              isSustainable
-                ? `${years} years and beyond`
+              survivesPeriod
+                ? `${months} months`
                 : `${lastedYears}y ${lastedMonths}m`
             }
             sublabel={
-              isSustainable
+              survivesPeriod
                 ? `${money(result.finalBalance)} remaining at the end`
                 : `after ${result.exhaustedAfterMonths} withdrawals`
             }
@@ -136,22 +142,20 @@ export default function SwpCalculator() {
           {/* The sustainability comparison is the insight people come for. */}
           <div
             className={`flex items-start gap-2.5 rounded-custom-md border p-4 text-sm ${
-              isSustainable
+              survivesPeriod
                 ? "border-emerald-200 bg-emerald-50 text-emerald-800"
                 : "border-amber-200 bg-amber-50 text-amber-900"
             }`}
           >
-            {isSustainable ? (
+            {survivesPeriod ? (
               <CheckCircle2 size={16} className="mt-px shrink-0" aria-hidden="true" />
             ) : (
               <AlertTriangle size={16} className="mt-px shrink-0" aria-hidden="true" />
             )}
             <span>
-              Your corpus earns about <strong>{money(monthlyGrowth)}</strong> a month at{" "}
+              Starting monthly growth is estimated at <strong>{money(monthlyGrowth)}</strong> a month at{" "}
               {annualRate}%. You are withdrawing <strong>{money(monthly)}</strong>
-              {monthly <= monthlyGrowth
-                ? " — less than it earns, so the balance keeps growing."
-                : ` — ${money(monthly - monthlyGrowth)} more than it earns, so the shortfall comes out of capital.`}
+              . The balance changes as withdrawals and investment growth take effect.
               {increase > 0 &&
                 " The annual increase raises the withdrawal over time, which is why a plan that starts sustainable may not stay that way."}
             </span>
@@ -165,9 +169,9 @@ export default function SwpCalculator() {
               tone={result.finalBalance > corpusValue ? "positive" : undefined}
             />
             <ResultStat
-              label="Monthly growth"
+              label="Starting monthly growth"
               value={money(monthlyGrowth)}
-              hint="The sustainability line"
+              hint="At the assumed return"
             />
           </dl>
 

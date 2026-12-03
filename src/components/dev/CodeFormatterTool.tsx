@@ -17,13 +17,12 @@ export type CodeLanguage = "javascript" | "css" | "html" | "xml" | "sql";
 type Mode = "beautify" | "minify";
 
 const MINIFIERS: Record<
-  Exclude<CodeLanguage, "sql">,
+  Exclude<CodeLanguage, "sql" | "xml">,
   (source: string, options: { removeComments: boolean }) => MinifyResult
 > = {
   javascript: minifyJavaScript,
   css: minifyCss,
   html: minifyHtml,
-  xml: minifyXml,
 };
 
 const EXTENSIONS: Record<CodeLanguage, string> = {
@@ -72,7 +71,7 @@ export default function CodeFormatterTool({
     css?: (source: string, options: object) => string;
     html?: (source: string, options: object) => string;
     sql?: (source: string, options: object) => string;
-    xml?: (source: string, indent: string) => string;
+    xml?: (source: string, indent?: string) => string;
   }>({});
 
   useEffect(() => {
@@ -93,10 +92,17 @@ export default function CodeFormatterTool({
       if (language === "xml") {
         // fast-xml-parser can rebuild a document with indentation, which is
         // safer than a hand-written indenter that has to guess at structure.
-        const { XMLParser, XMLBuilder } = await import("fast-xml-parser");
+        const { XMLParser, XMLBuilder, XMLValidator } = await import("fast-xml-parser");
         if (cancelled) return;
         setBeautifiers({
           xml: (source, indentBy) => {
+            const validation = XMLValidator.validate(source);
+            if (validation !== true) {
+              const { msg, line, col } = validation.err;
+              throw new Error(`${msg} (line ${line}, column ${col})`);
+            }
+            if (indentBy === undefined) return source;
+
             const options = {
               ignoreAttributes: false,
               preserveOrder: true,
@@ -132,14 +138,21 @@ export default function CodeFormatterTool({
 
   const transform = useCallback(
     (input: string): TransformOutcome => {
-      if (mode === "minify" && language !== "sql") {
-        const minifier = MINIFIERS[language];
-        const result = minifier(input, { removeComments });
-        return { output: result.code };
-      }
-
       const indentSize = indent === "tab" ? 1 : Number.parseInt(indent, 10);
       const useTabs = indent === "tab";
+
+      if (language === "xml") {
+        if (!beautifiers.xml) return { output: "", note: "Loading formatter…" };
+        if (mode === "minify") {
+          const validated = beautifiers.xml(input);
+          return { output: minifyXml(validated, { removeComments }).code };
+        }
+        return { output: beautifiers.xml(input, useTabs ? "\t" : " ".repeat(indentSize)) };
+      }
+
+      if (mode === "minify" && language !== "sql") {
+        return { output: MINIFIERS[language](input, { removeComments }).code };
+      }
 
       if (language === "sql") {
         if (!beautifiers.sql) return { output: "", note: "Loading formatter…" };
@@ -150,13 +163,6 @@ export default function CodeFormatterTool({
             useTabs,
             keywordCase: uppercaseKeywords ? "upper" : "preserve",
           }),
-        };
-      }
-
-      if (language === "xml") {
-        if (!beautifiers.xml) return { output: "", note: "Loading formatter…" };
-        return {
-          output: beautifiers.xml(input, useTabs ? "\t" : " ".repeat(indentSize)),
         };
       }
 
@@ -193,7 +199,7 @@ export default function CodeFormatterTool({
             {
               id: "minify",
               label: "Minify",
-              hint: "Strip whitespace and comments without touching string or literal contents.",
+              hint: "Reduce whitespace and optionally remove comments. Review the output before using it.",
             },
           ]}
         />

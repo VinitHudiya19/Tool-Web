@@ -6,9 +6,8 @@ export const FINANCE_CALCULATORS_3: Record<string, CalculatorConfig> = {
     slug: "break-even-calculator",
     group: "finance",
     name: "Break-Even Calculator",
-    title: "Break-Even Calculator — Units & Revenue Needed",
-    description:
-      "Find how many units you must sell to cover fixed costs. Shows contribution per unit and flags when a price can never break even.",
+    title: "Break-Even Calculator — Units & Sales Revenue",
+    description: "Find the whole units and revenue needed to cover fixed and variable costs. Enter selling price and cost per unit to see the contribution margin.",
     h1: "Break-Even Calculator",
     primaryQuestion: "How do you calculate the break-even point?",
     quickAnswer:
@@ -36,8 +35,7 @@ export const FINANCE_CALCULATORS_3: Record<string, CalculatorConfig> = {
       ],
       result: "500 units, or £250,000 in revenue, to cover all costs.",
     },
-    intro:
-      "A break-even calculator works out the sales volume at which a business stops losing money. The number that drives it is contribution — what each unit adds after its own variable cost. When the price does not exceed the variable cost there is no break-even point at any volume, and this calculator says so rather than returning an infinity that looks like a number.",
+    intro: "Find how many units you need to sell to cover your costs. Enter fixed costs, price, and variable cost per unit. The calculator rounds the sales target up to a whole unit.",
     iconName: "Scale",
     applicationCategory: "BusinessApplication",
     features: [
@@ -185,9 +183,8 @@ export const FINANCE_CALCULATORS_3: Record<string, CalculatorConfig> = {
     slug: "net-worth-calculator",
     group: "finance",
     name: "Net Worth Calculator",
-    title: "Net Worth Calculator — Assets Minus Liabilities",
-    description:
-      "Add up assets and debts to find your net worth. Groups holdings by liquidity so you can see what is actually available if needed.",
+    title: "Net Worth Calculator — Assets, Debts & Liquid Value",
+    description: "Add assets and subtract debts to calculate net worth. See liquid net worth and your debt-to-assets ratio using current figures entered in your browser.",
     h1: "Net Worth Calculator",
     primaryQuestion: "How do you calculate net worth?",
     quickAnswer:
@@ -213,10 +210,9 @@ export const FINANCE_CALCULATORS_3: Record<string, CalculatorConfig> = {
         "Total liabilities = 220,000 + 8,000 = £228,000",
         "Net worth = 390,000 − 228,000",
       ],
-      result: "£162,000, of which only £40,000 is liquid.",
+      result: "Net worth is £162,000. Liquid assets are £40,000, so liquid net worth after all debts is −£188,000.",
     },
-    intro:
-      "A net worth calculator subtracts what you owe from what you own. The single figure is less useful than the composition behind it: a net worth of £162,000 that is almost entirely house equity behaves very differently from the same figure held in savings. Assets are grouped by how quickly they can be turned into cash, so the picture is honest.",
+    intro: "List what you own and what you owe. See your total net worth, liquid assets minus debts, and the share of your assets matched by liabilities.",
     iconName: "Scale",
     applicationCategory: "FinanceApplication",
     features: [
@@ -237,7 +233,7 @@ export const FINANCE_CALCULATORS_3: Record<string, CalculatorConfig> = {
       },
       {
         name: "Read the split",
-        text: "Liquid net worth excludes property and other assets you cannot quickly sell, which is the figure that matters in an emergency.",
+        text: "Liquid net worth subtracts all listed debts from cash and assets that can be sold quickly. Property is excluded from liquid assets.",
       },
       {
         name: "Track it over time",
@@ -247,8 +243,8 @@ export const FINANCE_CALCULATORS_3: Record<string, CalculatorConfig> = {
     examples: [
       {
         title: "Homeowner",
-        input: "£390,000 assets, £228,000 debts",
-        output: "Net worth £162,000 · liquid £40,000",
+        input: "£390,000 assets (£40,000 liquid), £228,000 debts",
+        output: "Net worth £162,000 · liquid net worth −£188,000",
         explanation:
           "Most of the net worth is house equity, which cannot be spent without selling or borrowing against the property.",
       },
@@ -367,9 +363,8 @@ export const FINANCE_CALCULATORS_3: Record<string, CalculatorConfig> = {
     slug: "retirement-calculator",
     group: "finance",
     name: "Retirement Calculator",
-    title: "Retirement Calculator — Corpus & Monthly Saving",
-    description:
-      "Work out the corpus needed to retire and what to save monthly. Adjusts for inflation on both sides, which most calculators only do on one.",
+    title: "Retirement Calculator — Savings Goal & Monthly Target",
+    description: "Estimate a retirement savings goal and a monthly contribution. Adjust spending, current savings, retirement age, growth, inflation, and withdrawal rate.",
     h1: "Retirement Calculator",
     primaryQuestion: "How much do I need to retire?",
     quickAnswer:
@@ -400,8 +395,7 @@ export const FINANCE_CALCULATORS_3: Record<string, CalculatorConfig> = {
       result:
         "About £1,570,000 at retirement. In today's money that is worth roughly £750,000.",
     },
-    intro:
-      "A retirement calculator estimates the sum needed to stop working and what must be saved to reach it. Two adjustments decide whether the answer is meaningful: inflating today's expenses to what they will cost at retirement, and then discounting the resulting corpus back to today's money so the number means something. Calculators that do only the first produce figures that sound alarming but are not comparable to anything.",
+    intro: "Estimate the savings needed to support retirement spending. Compare the target with what your current savings could grow to, then see the monthly contribution required under your assumptions.",
     iconName: "Umbrella",
     applicationCategory: "FinanceApplication",
     features: [
@@ -439,10 +433,10 @@ export const FINANCE_CALCULATORS_3: Record<string, CalculatorConfig> = {
       },
       {
         title: "Starting ten years later",
-        input: "Same target, 15 years instead of 25",
-        output: "Monthly saving roughly triples",
+        input: "Retire in 15 years instead of 25, with £30,000 annual spending today and 3% inflation",
+        output: "Target about £1.17m at a 4% withdrawal rate",
         explanation:
-          "Ten fewer years removes the compounding that does most of the work, which is why starting early matters more than saving more.",
+          "There are fewer years of inflation and fewer months to build savings. The monthly contribution still depends on starting savings and the assumed growth rate.",
       },
       {
         title: "A more cautious withdrawal rate",

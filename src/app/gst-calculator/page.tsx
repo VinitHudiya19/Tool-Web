@@ -5,8 +5,8 @@ import GstTool from "./GstTool";
 
 const details = {
   name: "GST Calculator",
-  title: "GST Calculator India — Add or Remove GST",
-  description: "Enter a rupee amount and GST rate to calculate the total with tax or work back to the pre-tax price. See CGST and SGST or UTGST, or IGST.",
+  title: "GST Calculator India — Inclusive & Exclusive GST",
+  description: "Add GST to a base price or extract GST from an inclusive price in rupees. Enter your rate and see CGST and SGST or UTGST, or IGST.",
   path: "/gst-calculator",
   category: { name: "Financial Calculators", path: "/calculators/finance" },
   faqs: [

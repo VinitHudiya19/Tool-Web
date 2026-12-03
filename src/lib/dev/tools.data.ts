@@ -2,15 +2,47 @@ import type { SeoToolConfig } from "@/lib/seo-tools/types";
 
 /** JSON, tabular data and time tools. */
 export const DATA_TOOLS: Record<string, SeoToolConfig> = {
+  "data-converter": {
+    slug: "data-converter",
+    name: "Data Storage Converter",
+    title: "Data Storage Converter — Bytes, MB, GB & GiB",
+    description: "Convert bytes, KB, MB, GB, TB and binary units like MiB and GiB. Compare decimal and binary storage sizes using their defined conversion factors.",
+    h1: "Data Storage Converter",
+    intro: "Convert file and storage sizes between decimal units such as GB and binary units such as GiB. Enter an amount and select the source and destination units to see the result.",
+    iconName: "Database",
+    applicationCategory: "DeveloperApplication",
+    features: ["Decimal and binary storage units", "Immediate conversion", "Scientific notation for extreme values"],
+    steps: [
+      { name: "Enter the amount", text: "Enter the file or storage size exactly as reported by the source." },
+      { name: "Select its unit", text: "Choose GB for a decimal gigabyte or GiB for a binary gibibyte. They use different byte counts." },
+      { name: "Choose what to compare", text: "Select the output unit. Choose bytes if you need to check an exact upload limit." },
+    ],
+    examples: [
+      { title: "Decimal drive size", input: "1 TB to GiB", output: "Approximately 931.322574615 GiB", explanation: "A terabyte is 1,000,000,000,000 bytes. Divide by 1,073,741,824 bytes per GiB." },
+      { title: "Binary memory units", input: "1 GiB to MiB", output: "1,024 MiB", explanation: "Binary unit prefixes advance in powers of 1,024." },
+    ],
+    benefits: [
+      { title: "Compare like for like", description: "Convert both figures to bytes when storage labels or an upload limit use different units." },
+    ],
+    limitations: ["The value is shown with up to 12 significant digits.", "This converter handles storage sizes in bytes and their multiples."],
+    keyTakeaways: ["1 GB = 1,000 MB and 1 GiB = 1,024 MiB."],
+    faqs: [
+      { id: "gb-mb", question: "How many MB are in 1 GB?", answer: "One gigabyte is 1,000 megabytes. One gibibyte is 1,024 mebibytes." },
+      { id: "tb-gib", question: "How much is 1 TB in GiB?", answer: "One decimal terabyte is approximately 931.32 GiB. Divide its 1,000,000,000,000 bytes by 1,073,741,824 bytes per GiB." },
+      { id: "bits", question: "What is the difference between a bit and a byte?", answer: "A byte contains eight bits. Storage sizes typically use bytes, while network speeds are often expressed in bits per second." },
+      { id: "rounding", question: "Does the converter round the result?", answer: "The output shows up to 12 significant digits, using scientific notation for very large or very small results." },
+      { id: "which-unit", question: "Which unit should I use for a file size limit?", answer: "Use the unit specified by the receiving app. If it gives an exact byte count, compare your file against that number." },
+    ],
+    relatedSlugs: ["hash-generator", "unix-timestamp-converter", "csv-to-json"],
+  },
+
   "json-viewer": {
     slug: "json-viewer",
     name: "JSON Viewer",
-    title: "JSON Viewer & Formatter — Errors With Lines",
-    description:
-      "Format, validate and explore JSON in your browser. Reports the line and column of an error and flags numbers too large to survive.",
+    title: "JSON Viewer & Formatter — Inspect and Validate JSON",
+    description: "View, format, validate, or minify JSON. Expand nested objects, sort keys, and see a line and column when parsing fails.",
     h1: "JSON Viewer and Formatter",
-    intro:
-      "This tool indents JSON so it can be read, validates it so you can find the mistake, and warns about a failure mode almost every other viewer hides: JavaScript cannot represent integers beyond about nine quadrillion, so a large database id is silently rounded on the way in and displayed as a different number entirely.",
+    intro: "Paste JSON to inspect its structure, format it with indentation, or minify it. When parsing fails, check the reported line and column.",
     iconName: "FileJson",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -158,12 +190,10 @@ export const DATA_TOOLS: Record<string, SeoToolConfig> = {
   "json-compare": {
     slug: "json-compare",
     name: "JSON Compare",
-    title: "JSON Compare — Structural Diff, Not Text",
-    description:
-      "Compare two JSON documents structurally. Ignores key order and formatting so only real differences are reported.",
+    title: "JSON Compare — Find Differences Between JSON Files",
+    description: "Compare two JSON values by structure. See which keys or array items were added, removed, or changed, with a path to each difference.",
     h1: "JSON Compare",
-    intro:
-      "This tool compares two JSON documents by structure rather than by text. That distinction is the whole point: key order and indentation carry no meaning in JSON, so a text diff of two equivalent payloads can light up every line while a structural comparison correctly reports that nothing changed.",
+    intro: "Compare two JSON values to see added, removed, and changed data. The comparison ignores object key order and uses array positions.",
     iconName: "GitCompare",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -311,12 +341,10 @@ export const DATA_TOOLS: Record<string, SeoToolConfig> = {
   "json-to-csv": {
     slug: "json-to-csv",
     name: "JSON to CSV",
-    title: "JSON to CSV Converter — Nested Data Flattened",
-    description:
-      "Convert JSON to CSV in your browser. Flattens nested objects into dotted columns and quotes values correctly.",
+    title: "JSON to CSV Converter — Flatten Nested JSON",
+    description: "Convert JSON records to CSV with dotted column names for nested fields. Choose a delimiter, preview the table, and download the CSV.",
     h1: "JSON to CSV Converter",
-    intro:
-      "This tool turns JSON into a spreadsheet-ready CSV. Two things decide whether the result is usable: nested objects have to become columns somehow, since CSV is flat, and any value containing a comma, a quote or a line break has to be quoted correctly or the file falls apart when opened. Both are handled here rather than left to chance.",
+    intro: "Convert JSON records into rows and columns. Flatten nested objects into dotted column names, select a delimiter, and check the preview before downloading.",
     iconName: "TableProperties",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -464,12 +492,10 @@ export const DATA_TOOLS: Record<string, SeoToolConfig> = {
   "csv-to-json": {
     slug: "csv-to-json",
     name: "CSV to JSON",
-    title: "CSV to JSON Converter — Keeps Leading Zeros",
-    description:
-      "Convert CSV to JSON in your browser. Handles quoted fields and refuses to turn identifiers like 007 into numbers.",
+    title: "CSV to JSON Converter — Convert CSV to JSON Online",
+    description: "Convert CSV rows to JSON, handle quoted values, and keep IDs with leading zeros. Choose a delimiter and whether to use the first row as property names.",
     h1: "CSV to JSON Converter",
-    intro:
-      "This tool turns a CSV file into JSON. The parsing handles the cases that break naive splitting — a comma inside a quoted field, a doubled quote, a newline within a value. The type conversion is where most converters do damage: turning 007 into the number 7 destroys a zip code, a phone number or a part code, so values that would not survive the round trip are kept as text.",
+    intro: "Turn CSV rows into JSON objects. Use the header row as property names or let the tool name unnamed columns. Use type inference if you need numbers or booleans.",
     iconName: "Braces",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -477,7 +503,7 @@ export const DATA_TOOLS: Record<string, SeoToolConfig> = {
       "Type inference that preserves leading zeros",
       "Automatic delimiter detection",
       "Duplicate and blank column headers made unique",
-      "Optional array-of-arrays output",
+      "Generated column names when there is no header row",
     ],
     steps: [
       {
@@ -514,10 +540,10 @@ export const DATA_TOOLS: Record<string, SeoToolConfig> = {
       },
       {
         title: "Duplicate column names",
-        input: "a,a,b\n1,2,3",
-        output: '[{"a":1,"a_2":2,"b":3}]',
+        input: "a,a,a_2\n1,2,3",
+        output: '[{"a":1,"a_3":2,"a_2":3}]',
         explanation:
-          "Two columns with the same name would overwrite each other in an object. The second is renamed so no data is lost.",
+          "The second a becomes a_3 because a_2 is already an original column name. Each value keeps its own property.",
       },
     ],
     benefits: [
@@ -617,12 +643,10 @@ export const DATA_TOOLS: Record<string, SeoToolConfig> = {
   "duplicate-row-remover": {
     slug: "duplicate-row-remover",
     name: "Duplicate Row Remover",
-    title: "Remove Duplicate Lines — Order Preserved",
-    description:
-      "Remove duplicate lines from a list in your browser. Keeps the first occurrence so a ranked list stays in order.",
+    title: "Remove Duplicate Lines — Keep the Original Order",
+    description: "Remove duplicate lines from text while keeping the first occurrence. Choose exact, trimmed, or case-insensitive matching and see which lines were repeated.",
     h1: "Duplicate Row Remover",
-    intro:
-      "This tool removes repeated lines from a list — email addresses, URLs, identifiers, log lines. It keeps the first occurrence of each rather than the last, which matters whenever the list is ordered by something: a ranked set of results, a prioritised backlog, a chronological log. It also reports what was duplicated, which is often more interesting than the cleaned list.",
+    intro: "Paste one entry per line to remove repeats. Choose whether spaces or letter case count as differences, and keep the original order or sort the result.",
     iconName: "ListFilter",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -770,12 +794,10 @@ export const DATA_TOOLS: Record<string, SeoToolConfig> = {
   "unix-timestamp-converter": {
     slug: "unix-timestamp-converter",
     name: "Unix Timestamp Converter",
-    title: "Unix Timestamp Converter — Seconds or Millis",
-    description:
-      "Convert Unix timestamps to dates and back. Detects seconds versus milliseconds and shows both UTC and your local time.",
+    title: "Unix Timestamp Converter — Epoch to Date & Time",
+    description: "Convert Unix seconds or milliseconds to UTC and local time. Enter a date to get its epoch timestamp in both units.",
     h1: "Unix Timestamp Converter",
-    intro:
-      "A Unix timestamp counts the seconds since the start of 1970 in UTC, which makes it unambiguous to store and unreadable to humans. Two things go wrong in practice: a timestamp in seconds and one in milliseconds look alike but are a thousand-fold apart, and a value read in one timezone means a different local moment than the same value read in another. Both are handled explicitly here.",
+    intro: "Convert an epoch timestamp to a readable date in UTC and your browser’s time zone. Override the detected unit when working with unfamiliar or older timestamps.",
     iconName: "Clock",
     applicationCategory: "DeveloperApplication",
     features: [

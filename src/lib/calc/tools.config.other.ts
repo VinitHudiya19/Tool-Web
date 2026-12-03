@@ -6,13 +6,12 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
     slug: "bmi-calculator",
     group: "health",
     name: "BMI Calculator",
-    title: "BMI Calculator — WHO and Asian Thresholds",
-    description:
-      "Calculate body mass index in metric or imperial units, against WHO or Asian cut-offs. Asian guidelines classify risk from BMI 23, not 25.",
+    title: "BMI Calculator for Adults — Metric & Imperial",
+    description: "Calculate adult BMI in metric or imperial units. Compare international categories with the 23 and 27.5 action points used in Asian guidance.",
     h1: "BMI Calculator",
     primaryQuestion: "How is BMI calculated?",
     quickAnswer:
-      "BMI is weight in kilograms divided by height in metres squared. Someone 70 kg and 1.75 m tall has a BMI of 22.9. WHO classifies 18.5–24.9 as healthy, but Indian and East Asian guidelines use 18.5–22.9 because risk rises at a lower BMI.",
+      "BMI is weight in kilograms divided by height in metres squared. Someone 70 kg and 1.75 m tall has a BMI of 22.9. The international adult reference range runs from 18.5 to below 25. The WHO consultation also identified BMI values of 23 and 27.5 as public health action points in Asian populations.",
     term: "BMI",
     termDefinition:
       "Body mass index is a screening measure calculated as weight in kilograms divided by the square of height in metres, used to categorise weight relative to height at population level.",
@@ -31,8 +30,7 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
       result:
         "BMI 22.9 — healthy under both WHO and Asian thresholds. At 74 kg the same person is 24.2: still healthy by WHO, but 'increased risk' by Asian guidelines.",
     },
-    intro:
-      "A BMI calculator compares weight against height to give a single screening figure. Which thresholds it judges you against matters as much as the number: the WHO international cut-offs place the healthy band at 18.5–24.9, but the WHO expert consultation found cardiometabolic risk rises at a lower BMI in South and East Asian populations, and Indian, Chinese and Japanese guidelines use 23 and 27.5 accordingly. Both standards are offered here.",
+    intro: "Calculate body mass index (BMI) from height and weight in metric or imperial units. Compare the international adult categories with lower BMI action points used in some Asian-population guidance.",
     iconName: "Activity",
     applicationCategory: "HealthApplication",
     features: [
@@ -184,8 +182,8 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
       },
     ],
     sources: [
-      { label: "WHO, Body mass index", url: "https://www.who.int/data/gho/data/themes/topics/body-mass-index" },
-      { label: "WHO expert consultation, The Lancet 2004 — Asian BMI cut-offs" },
+      { label: "NIDDK adult BMI categories", url: "https://www.niddk.nih.gov/health-information/health-statistics/overweight-obesity" },
+      { label: "WHO Expert Consultation on BMI action points in Asian populations", url: "https://pubmed.ncbi.nlm.nih.gov/14726171/" },
     ],
     disclaimer:
       "BMI is a screening measure, not a diagnosis. It cannot assess individual health. Speak to a doctor or dietitian about your own circumstances.",
@@ -196,9 +194,8 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
     slug: "calorie-calculator",
     group: "health",
     name: "Calorie Calculator",
-    title: "Calorie Calculator — BMR, TDEE & Macros",
-    description:
-      "Estimate daily calorie needs using Mifflin-St Jeor, Harris-Benedict or Katch-McArdle, with activity multiplier and macronutrient split.",
+    title: "Calorie Calculator — Daily Calories, BMR & TDEE",
+    description: "Estimate maintenance calories from age, height, weight, and activity. Compare BMR equations and see daily energy needs and optional macro targets.",
     h1: "Calorie Calculator",
     primaryQuestion: "How many calories do I need a day?",
     quickAnswer:
@@ -230,8 +227,7 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
       result:
         "2,759 kcal a day to maintain. For 0.5 kg a week of loss, subtract 550 kcal to give about 2,209.",
     },
-    intro:
-      "A calorie calculator estimates how much energy your body uses in a day. Mifflin-St Jeor is the default equation because the American Dietetic Association's evidence review found it lands within 10% of measured resting metabolic rate more often than the older Harris-Benedict. Katch-McArdle is offered as well, since it uses lean mass and is more accurate for lean, muscular people where the others under-predict.",
+    intro: "Estimate how many calories you use per day. Choose an activity level and an energy equation to calculate resting needs and maintenance calories.",
     iconName: "Flame",
     applicationCategory: "HealthApplication",
     features: [
@@ -384,11 +380,12 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
       },
     ],
     sources: [
-      { label: "Mifflin MD, St Jeor ST et al., American Journal of Clinical Nutrition, 1990" },
+      { label: "Mifflin and St Jeor et al., original resting energy equation", url: "https://pubmed.ncbi.nlm.nih.gov/2305711/" },
+      { label: "NIDDK Body Weight Planner, age and calorie limits", url: "https://www.niddk.nih.gov/bwp" },
       { label: "Roza AM, Shizgal HM — revised Harris-Benedict, 1984" },
     ],
     disclaimer:
-      "These are estimates for general information, not medical or dietary advice. Consult a doctor or registered dietitian before making significant changes to your diet.",
+      "This calculator estimates energy needs for adults aged 18 and over. Pregnancy, breastfeeding, and some health conditions call for individualized guidance.",
     relatedSlugs: ["bmi-calculator", "age-calculator"],
   },
 
@@ -396,9 +393,8 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
     slug: "gpa-calculator",
     group: "education",
     name: "GPA Calculator",
-    title: "GPA Calculator — Credit-Weighted Grade Average",
-    description:
-      "Calculate GPA on a 4.0 or 10-point scale, weighted by credit hours. Also works out the average needed to reach a target GPA.",
+    title: "GPA Calculator — Semester GPA by Credits",
+    description: "Calculate a credit-weighted GPA from course grades on a 4.0 or 10-point scale. See total grade points and the average needed for a target GPA.",
     h1: "GPA Calculator",
     primaryQuestion: "How is GPA calculated?",
     quickAnswer:
@@ -427,8 +423,7 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
       result:
         "GPA 3.0. A plain average of 4.0, 3.0 and 2.0 also gives 3.0 here — but change the credits to 1, 4 and 5 and the weighted GPA falls to 2.6 while the plain average stays at 3.0.",
     },
-    intro:
-      "A GPA calculator converts letter grades into a single credit-weighted figure. The weighting is the part that is routinely got wrong: averaging the grade points directly ignores that a four-credit course counts more than a one-credit one, and inflates the result whenever the weaker grades are in the heavier courses. Both the 4.0 and 10-point scales are supported, since they are different systems rather than one converted into the other.",
+    intro: "Enter course grades and credits to calculate semester GPA. Choose the grade scale that matches your school and see how classes with more credits affect the result.",
     iconName: "GraduationCap",
     applicationCategory: "EducationalApplication",
     features: [
@@ -480,16 +475,16 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
       },
     ],
     referenceTable: {
-      caption: "Grade point values by scale",
-      columns: ["Grade", "4.0 scale", "10-point scale", "Typical percentage"],
+      caption: "Sample grade points in each scale",
+      columns: ["4.0-scale grade", "Points", "10-point scale grade", "Points"],
       rows: [
-        ["A / O", "4.0", "10", "90–100"],
-        ["A− / A+", "3.7", "9", "80–89"],
-        ["B+ / A", "3.3", "8", "70–79"],
-        ["B / B+", "3.0", "7", "60–69"],
-        ["C / B", "2.0", "6", "50–59"],
-        ["D / P", "1.0", "4", "40–49"],
-        ["F", "0.0", "0", "below 40"],
+        ["A", "4.0", "O (Outstanding)", "10"],
+        ["A−", "3.7", "A+", "9"],
+        ["B+", "3.3", "A", "8"],
+        ["B", "3.0", "B+", "7"],
+        ["C", "2.0", "B", "6"],
+        ["D", "1.0", "P (Pass)", "4"],
+        ["F", "0.0", "F (Fail)", "0"],
       ],
     },
     benefits: [
@@ -589,9 +584,8 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
     slug: "cgpa-calculator",
     group: "education",
     name: "CGPA Calculator",
-    title: "CGPA Calculator — Cumulative GPA & Percentage",
-    description:
-      "Calculate cumulative GPA across semesters, weighted by credits, and convert to a percentage using the CBSE rule or your own multiplier.",
+    title: "CGPA Calculator — Semester Grades to CGPA",
+    description: "Calculate credit-weighted CGPA from semester grades. Convert a 10-point CGPA to a percentage when your institution gives you a multiplier.",
     h1: "CGPA Calculator",
     primaryQuestion: "How is CGPA calculated and converted to percentage?",
     quickAnswer:
@@ -620,8 +614,7 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
       ],
       result: "CGPA 8.55, or about 81.2% under the CBSE multiplier.",
     },
-    intro:
-      "A CGPA calculator combines semester results into a cumulative figure and converts it to a percentage. Two details decide whether the answer is right: semesters must be weighted by the credits they carried, since a light semester should not count the same as a full one, and the percentage conversion has no universal rule — CBSE publishes multiply by 9.5, while many universities use a different factor or their own table entirely.",
+    intro: "Combine semester GPAs or SGPAs into a credit-weighted CGPA. For a percentage estimate, use the conversion rule published by your school or university.",
     iconName: "GraduationCap",
     applicationCategory: "EducationalApplication",
     features: [
@@ -762,7 +755,7 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
           "No. All calculation happens in your browser and nothing is transmitted. There is no account, no logging and no record once you close the tab.",
       },
     ],
-    sources: [{ label: "CBSE, official CGPA to percentage conversion rule" }],
+    sources: [{ label: "CBSE 2016 FAQ, historical indicative conversion (page 5)", url: "https://www.cbse.gov.in/faq/FAQs_2016.pdf#page=5" }],
     relatedSlugs: ["gpa-calculator", "age-calculator"],
   },
 
@@ -770,18 +763,17 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
     slug: "age-calculator",
     group: null,
     name: "Age Calculator",
-    title: "Age Calculator — Exact Years, Months and Days",
-    description:
-      "Calculate exact age in years, months and days between any two dates. Handles leap years and month lengths correctly, with no timezone drift.",
+    title: "Age Calculator — Date of Birth to Age and Days",
+    description: "Calculate age in years, months, and days from a date of birth. See total days, birth weekday, and the countdown to the next birthday.",
     h1: "Age Calculator",
     primaryQuestion: "How do you calculate age in years, months and days?",
     quickAnswer:
-      "Subtract the birth date from the reference date field by field, borrowing from the previous month when the day is negative. Someone born on 15 June 1990 is 36 years, 1 month and 22 days old on 6 August 2026.",
+      "Count complete calendar months from the birth date, then count days since the latest monthly anniversary. Someone born on 15 June 1990 is 36 years, 1 month and 22 days old on 6 August 2026.",
     term: "Age calculation",
     termDefinition:
       "Age calculation is the determination of elapsed time between a birth date and a reference date, expressed in calendar units that account for varying month lengths and leap years.",
     formula:
-      "years = Y₂ − Y₁, months = M₂ − M₁, days = D₂ − D₁, borrowing from the preceding month when days is negative",
+      "Years = complete months ÷ 12, rounded down · Months = remainder · Days = days since the latest monthly anniversary",
     variables: [
       { symbol: "Y₁ M₁ D₁", meaning: "Year, month and day of birth" },
       { symbol: "Y₂ M₂ D₂", meaning: "Year, month and day of the reference date" },
@@ -793,15 +785,14 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
         { label: "Reference date", value: "2026-08-06" },
       ],
       working: [
-        "days = 6 − 15 = −9, so borrow from July which has 31 days",
-        "days = −9 + 31 = 22, and months reduces by one",
-        "months = 8 − 6 − 1 = 1",
-        "years = 2026 − 1990 = 36",
+        "The last monthly anniversary before 6 August is 15 July 2026.",
+        "15 July 2026 is 433 complete months from 15 June 1990.",
+        "433 months = 36 years and 1 month.",
+        "15 July to 6 August = 22 days.",
       ],
       result: "36 years, 1 month and 22 days. Born on a Friday.",
     },
-    intro:
-      "An age calculator finds the exact time elapsed between two dates. The reason so many get it wrong by a day is that they subtract two timestamps and divide: across a daylight-saving boundary a day is 23 or 25 hours, which shifts the result. This one works with plain calendar dates and never involves a clock, so the answer is stable regardless of timezone or when in the day you run it.",
+    intro: "Enter a birth date and a date to calculate age in years, months, and days. See total days, your birth weekday, and the next birthday relative to the date you choose.",
     iconName: "Calendar",
     applicationCategory: "UtilitiesApplication",
     features: [
@@ -835,14 +826,14 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
         input: "Born 1990-06-15, on 2026-08-06",
         output: "36 years, 1 month, 22 days",
         explanation:
-          "The day borrow takes 31 days from July, since July precedes the August reference date.",
+          "15 July was the latest monthly anniversary. There are 22 days between 15 July and 6 August.",
       },
       {
-        title: "Short-month borrowing",
-        input: "Born 2000-01-31, on 2000-02-28",
-        output: "0 years, 0 months, 28 days",
+        title: "End of a short month",
+        input: "Born 2001-01-31, on 2001-02-28",
+        output: "0 years, 1 month, 0 days",
         explanation:
-          "There is no 31 February, so the result is expressed in days. Calculators that assume 30-day months return 27 or 29 here.",
+          "February has 28 days in 2001, so the first monthly anniversary falls on 28 February.",
       },
       {
         title: "Leap day birthday",
@@ -859,9 +850,9 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
           "Calendar dates are handled as year, month and day rather than timestamps, so daylight saving cannot shift the answer by a day.",
       },
       {
-        title: "Correct month borrowing",
+        title: "Short-month anniversaries",
         description:
-          "Borrowing takes the real length of the preceding month, so 31 January to 28 February gives 28 days rather than an assumed 30-day approximation.",
+          "When a month is shorter than the birth month, the anniversary uses the last available day. Total elapsed days are counted separately.",
       },
       {
         title: "Leap years handled properly",
@@ -881,8 +872,8 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
       "Time zones are deliberately ignored, so a birth in a different zone is taken as the calendar date entered.",
     ],
     keyTakeaways: [
-      "Age is calculated field by field, borrowing from the preceding month.",
-      "Borrowing must use the real length of that month, not an assumed 30 days.",
+      "Age is shown as complete years and months plus the days after the last anniversary.",
+      "The last day of a shorter month is used when the birth day does not exist in that month.",
       "Timestamp subtraction is unreliable across daylight-saving changes.",
       "A leap-day birthday clamps to 28 February in common years.",
       "1900 was not a leap year; 2000 was — the century rule matters.",
@@ -892,7 +883,7 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
         id: "how",
         question: "How is exact age calculated?",
         answer:
-          "By subtracting year, month and day separately and borrowing when needed. If the day is negative, add the number of days in the preceding month and reduce the month count by one; if months then goes negative, add 12 and reduce years.",
+          "Count complete calendar months, split them into years and months, then count the remaining days. The tool shows total elapsed days separately.",
       },
       {
         id: "timezone",
@@ -904,13 +895,13 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
         id: "month-length",
         question: "How are different month lengths handled?",
         answer:
-          "By borrowing the actual length of the month before the reference date. From 31 January to 28 February the borrow uses January's 31 days, giving 28 days — not the 27 or 29 that a fixed 30-day assumption produces.",
+          "If the birth day is missing in a shorter month, its anniversary is the last day of that month. For example, 31 January to 28 February is one calendar month in a common year and 28 elapsed days.",
       },
       {
         id: "leap",
         question: "What happens with a 29 February birthday?",
         answer:
-          "In common years the birthday clamps to 28 February, which is the convention most legal systems use. The calculator applies the full leap rule, so 1900 is correctly treated as a common year and 2000 as a leap year.",
+          "This calculator uses 28 February for leap-day birthdays in common years. Check the relevant authority’s rule when a legal or eligibility date matters.",
       },
       {
         id: "leap-rule",

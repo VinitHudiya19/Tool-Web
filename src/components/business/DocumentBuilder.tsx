@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useId, useState } from "react";
+import { useId, useMemo, useState, useSyncExternalStore } from "react";
 import {
   AlertCircle,
   Check,
@@ -31,6 +31,10 @@ import { DOCUMENT_COPY, type BusinessDocument, type DocumentKind, type Party } f
 
 import DocumentPreview from "./DocumentPreview";
 
+const subscribeToHydration = () => () => {};
+const browserSnapshot = () => true;
+const serverSnapshot = () => false;
+
 /**
  * The shared builder for invoices, quotes and receipts.
  *
@@ -47,10 +51,11 @@ export default function DocumentBuilder({ kind }: { kind: DocumentKind }) {
    */
   const fieldPrefix = useId();
 
-  // The saved profile is read once, on mount, via the lazy initialiser.
-  const [document, setDocument] = useState<BusinessDocument>(() => {
-    const base = createDocument(kind);
-    const profile = typeof window === "undefined" ? null : readProfile();
+  const hydrated = useSyncExternalStore(subscribeToHydration, browserSnapshot, serverSnapshot);
+  const [draft, setDraft] = useState<BusinessDocument | null>(null);
+  const startingDocument = useMemo(() => {
+    const base = createDocument(kind, hydrated ? new Date() : null);
+    const profile = hydrated ? readProfile() : null;
     if (!profile) return base;
 
     return {
@@ -60,7 +65,8 @@ export default function DocumentBuilder({ kind }: { kind: DocumentKind }) {
       taxPercent: profile.taxPercent,
       taxLabel: profile.taxLabel,
     };
-  });
+  }, [kind, hydrated]);
+  const document = draft ?? startingDocument;
 
   // On small screens the form and the document share the space via tabs.
   const [mobileView, setMobileView] = useState<"edit" | "preview">("edit");
@@ -70,11 +76,12 @@ export default function DocumentBuilder({ kind }: { kind: DocumentKind }) {
 
   const totals = calculateTotals(document);
 
-  const update = useCallback(
-    <K extends keyof BusinessDocument>(key: K, value: BusinessDocument[K]) =>
-      setDocument((current) => ({ ...current, [key]: value })),
-    [],
-  );
+  const setDocument = (change: (current: BusinessDocument) => BusinessDocument) => {
+    setDraft((current) => change(current ?? startingDocument));
+  };
+
+  const update = <K extends keyof BusinessDocument>(key: K, value: BusinessDocument[K]) =>
+    setDocument((current) => ({ ...current, [key]: value }));
 
   const updateParty = (side: "from" | "to", key: keyof Party, value: string) =>
     setDocument((current) => ({
@@ -141,7 +148,7 @@ export default function DocumentBuilder({ kind }: { kind: DocumentKind }) {
   return (
     <div className="space-y-4">
       {/* Actions */}
-      <div className="flex flex-wrap items-center gap-2 print:hidden">
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#e4e7f3] bg-[#f8f9ff] p-3 sm:p-4 print:hidden">
         <button
           type="button"
           onClick={handleDownload}
@@ -181,14 +188,14 @@ export default function DocumentBuilder({ kind }: { kind: DocumentKind }) {
 
         <button
           type="button"
-          onClick={() => setDocument(exampleDocument(kind))}
+          onClick={() => setDraft(exampleDocument(kind))}
           className="inline-flex h-11 items-center gap-2 rounded-custom-sm border border-border-custom bg-bg px-4 text-sm font-medium text-text-2 transition-colors hover:text-text-custom focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
         >
           <Sparkles size={15} aria-hidden="true" />
           Load example
         </button>
 
-        <span className="ml-auto text-sm font-semibold text-text-custom">
+        <span aria-live="polite" className="rounded-lg border border-[#e1e3f4] bg-white px-3 py-2 text-sm font-semibold text-text-custom sm:ml-auto">
           {copy.totalLabel}: {formatMoney(totals.total, document.currency)}
         </span>
       </div>
@@ -213,13 +220,12 @@ export default function DocumentBuilder({ kind }: { kind: DocumentKind }) {
       )}
 
       {/* Mobile tabs */}
-      <div className="flex gap-1.5 lg:hidden print:hidden" role="tablist">
+      <div className="flex gap-1.5 lg:hidden print:hidden" role="group" aria-label="Document view">
         {(["edit", "preview"] as const).map((view) => (
           <button
             key={view}
             type="button"
-            role="tab"
-            aria-selected={mobileView === view}
+            aria-pressed={mobileView === view}
             onClick={() => setMobileView(view)}
             className={`inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-custom-sm text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
               mobileView === view
@@ -234,7 +240,7 @@ export default function DocumentBuilder({ kind }: { kind: DocumentKind }) {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] print:block">
         {/* Form */}
         <div
           className={`space-y-5 rounded-custom-md border border-border-custom bg-bg p-4 sm:p-5 print:hidden ${

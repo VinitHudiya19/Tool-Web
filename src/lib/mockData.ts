@@ -395,7 +395,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "html-formatter",
     name: "HTML Formatter",
-    description: "Format, beautify, and minify HTML markup with configurable indentation and sandboxed live preview.",
+    description: "Format or minify HTML, compare file sizes, and copy or download the markup.",
     category: "Developer Tools",
     categorySlug: "developer-tools",
     iconName: "Code",
@@ -407,7 +407,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "css-formatter",
     name: "CSS Formatter",
-    description: "Beautify, sort properties, and minify CSS, SCSS, and Less code online for clean stylesheets.",
+    description: "Format CSS with tabs or spaces, or minify a stylesheet and compare the file sizes.",
     category: "Developer Tools",
     categorySlug: "developer-tools",
     iconName: "Palette",
@@ -419,7 +419,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "javascript-formatter",
     name: "JavaScript Formatter",
-    description: "Format, beautify, and minify JavaScript and TypeScript code with configurable brace and quote styles.",
+    description: "Format JavaScript with tabs or spaces, or minify a script and copy the result.",
     category: "Developer Tools",
     categorySlug: "developer-tools",
     iconName: "FileCode2",
@@ -431,7 +431,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "duplicate-row-remover",
     name: "Duplicate Row Remover",
-    description: "Remove duplicate lines from text or duplicate rows from CSV data with column-based key matching.",
+    description: "Remove repeated lines from text with exact, trimmed, or case-insensitive matching.",
     category: "Developer Tools",
     categorySlug: "developer-tools",
     iconName: "FilterX",
@@ -443,7 +443,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "csv-to-json",
     name: "CSV to JSON",
-    description: "Convert CSV data to JSON objects or arrays with automatic delimiter detection and table preview.",
+    description: "Turn CSV rows into JSON objects, with delimiter and header options.",
     category: "Developer Tools",
     categorySlug: "developer-tools",
     iconName: "FileJson",
@@ -503,7 +503,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "qr-code-generator",
     name: "QR Code Generator",
-    description: "Create custom QR codes for URLs, WiFi, vCards, and text with custom colors and logo overlay.",
+    description: "Create QR codes for links, Wi-Fi, contacts, and text. Choose colors and download PNG or SVG.",
     category: "Developer Tools",
     categorySlug: "developer-tools",
     iconName: "QrCode",
@@ -527,7 +527,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "css-grid-generator",
     name: "CSS Grid Generator",
-    description: "Design 2D CSS grid layouts visually with column/row track editors, template area naming, and presets.",
+    description: "Set grid rows, columns, gaps, and item spans. Copy the CSS and HTML.",
     category: "Developer Tools",
     categorySlug: "developer-tools",
     iconName: "Grid",
@@ -563,7 +563,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "invoice-generator",
     name: "Invoice Generator",
-    description: "Create professional PDF invoices with custom line items, tax rates, logos, and instant PDF download.",
+    description: "Create itemized PDF invoices with a due date, tax, discounts, and a live preview.",
     category: "Business Tools",
     categorySlug: "business-tools",
     iconName: "FileText",
@@ -575,7 +575,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "quote-generator",
     name: "Quote Generator",
-    description: "Generate price estimates and quotations with line items, valid dates, and downloadable PDF export.",
+    description: "Create an itemized price quote with a valid-until date and download the PDF.",
     category: "Business Tools",
     categorySlug: "business-tools",
     iconName: "FileSpreadsheet",
@@ -587,7 +587,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "receipt-generator",
     name: "Receipt Generator",
-    description: "Create official payment receipts with payment method chips, paid watermarks, and instant PDF export.",
+    description: "Create a PDF receipt with the amount paid, payment date, method, and line items.",
     category: "Business Tools",
     categorySlug: "business-tools",
     iconName: "Receipt",

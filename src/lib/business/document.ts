@@ -11,33 +11,25 @@ export function emptyItem(): LineItem {
   return { id: crypto.randomUUID(), description: "", quantity: "1", rate: "" };
 }
 
-function today(): string {
-  return new Date().toISOString().slice(0, 10);
+function calendarDate(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
-function inDays(days: number): string {
-  const date = new Date();
-  date.setDate(date.getDate() + days);
-  return date.toISOString().slice(0, 10);
-}
+/** Server previews can omit dates until the browser knows its local date. */
+export function createDocument(kind: DocumentKind, localDate: Date | null = new Date()): BusinessDocument {
+  const issueDate = localDate ? calendarDate(localDate) : "";
+  const due = localDate ? new Date(localDate) : null;
+  if (due) due.setDate(due.getDate() + 30);
+  const prefix = DOCUMENT_COPY[kind].referencePrefix;
 
-/** A sequential-looking reference based on the date, e.g. INV-20260803-1. */
-function defaultReference(kind: DocumentKind): string {
-  return `${DOCUMENT_COPY[kind].referencePrefix}-${today().replace(/-/g, "")}-1`;
-}
-
-/**
- * A blank document.
- *
- * Fields start empty rather than pre-filled with sample company data, which
- * previously had to be deleted before the tool could be used.
- */
-export function createDocument(kind: DocumentKind): BusinessDocument {
   return {
     kind,
-    reference: defaultReference(kind),
-    issueDate: today(),
-    secondaryDate: kind === "quote" ? inDays(30) : kind === "invoice" ? inDays(30) : "",
+    reference: issueDate ? `${prefix}-${issueDate.replace(/-/g, "")}-1` : "",
+    issueDate,
+    secondaryDate: due && kind !== "receipt" ? calendarDate(due) : "",
     currency: "USD",
     from: emptyParty(),
     to: emptyParty(),
@@ -56,16 +48,17 @@ export function exampleDocument(kind: DocumentKind): BusinessDocument {
 
   return {
     ...base,
+    currency: "GBP",
     from: {
       name: "Meridian Design Studio",
       address: "27 Bridge Street\nManchester M3 3AB",
-      email: "hello@meridiandesign.co",
+      email: "studio@example.com",
       phone: "+44 161 555 0142",
     },
     to: {
       name: "Northwind Retail Ltd",
       address: "4 Kingsway\nLondon WC2B 6AN",
-      email: "accounts@northwind.co.uk",
+      email: "accounts@example.com",
       phone: "",
     },
     items: [

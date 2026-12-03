@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import {
   CalcShell,
@@ -15,8 +15,6 @@ import {
 } from "@/components/calc/ui";
 import {
   COMPOUND_FREQUENCIES,
-  compoundContributions,
-  compoundLumpSum,
   projectGrowth,
   realValue,
 } from "@/lib/calc/finance";
@@ -60,46 +58,19 @@ export default function GrowthCalculator({
   const step = Number.parseFloat(stepUp) || 0;
   const inf = Number.parseFloat(inflation) || 0;
 
-  /**
-   * With a step-up the contribution changes each year, so the closed form no
-   * longer applies and each year is grown separately.
-   */
-  const result = useMemo(() => {
-    if (step <= 0) {
-      return projectGrowth({
-        principal: p,
-        contribution: c,
-        annualRatePercent: r,
-        years: y,
-        periodsPerYear: frequency,
-        contributeAtStart: atStart,
-      });
-    }
+  const inputsValid = [p, c, r, y, step, inf].every(Number.isFinite) &&
+    p >= 0 && c >= 0 && r >= 0 && r <= 30 && y > 0 && y <= 40 &&
+    step >= 0 && step <= 25 && inf >= 0 && inf <= 20;
 
-    let futureValue = compoundLumpSum(p, r, y, frequency);
-    let invested = p;
-    let yearlyContribution = c;
-
-    for (let year = 0; year < Math.floor(y); year += 1) {
-      const grownForOneYear = compoundContributions(
-        yearlyContribution,
-        r,
-        1,
-        frequency,
-        atStart,
-      );
-      // Each year's contributions then compound for the remaining years.
-      futureValue += compoundLumpSum(grownForOneYear, r, y - year - 1, frequency);
-      invested += yearlyContribution * frequency;
-      yearlyContribution *= 1 + step / 100;
-    }
-
-    return {
-      futureValue,
-      totalInvested: invested,
-      totalGain: futureValue - invested,
-    };
-  }, [p, c, r, y, frequency, atStart, step]);
+  const result = inputsValid ? projectGrowth({
+    principal: p,
+    contribution: c,
+    annualRatePercent: r,
+    years: y,
+    periodsPerYear: frequency,
+    contributeAtStart: atStart,
+    annualIncreasePercent: step,
+  }) : null;
 
   const money = (value: number) => formatCurrency(value, currency);
   const symbol = CURRENCIES.find((entry) => entry.id === currency)?.symbol;
@@ -201,13 +172,15 @@ export default function GrowthCalculator({
         <span>
           Contribute at the start of each period
           <span className="mt-0.5 block text-xs text-text-2">
-            A SIP debits on the 1st, so the instalment earns that period&apos;s growth.
-            Turning this off understates a ten-year SIP by about 1%.
+            Start-of-period deposits earn growth during the period in which you make them.
           </span>
         </span>
       </label>
 
-      {y > 0 && (result.totalInvested > 0 || p > 0) && (
+      {!inputsValid && (
+        <p role="status" className="text-sm text-text-2">Enter non-negative amounts and a period up to 40 years. Check the allowed ranges for each rate.</p>
+      )}
+      {result && (result.totalInvested > 0 || p > 0) && (
         <>
           <PrimaryResult
             label={sipMode ? "Maturity value" : "Final amount"}

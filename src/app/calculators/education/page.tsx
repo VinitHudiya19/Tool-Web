@@ -1,3 +1,4 @@
+import CalculatorDirectoryLinks from "@/components/calc/CalculatorDirectoryLinks";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { CATEGORIES_CONFIG } from "@/lib/categories.config";
 import CategoryPage from "@/components/category/CategoryPage";
@@ -24,6 +25,7 @@ export default function EducationCalculatorsPage() {
         `,
       }}
       path="/calculators/education"
+      shortcuts={<CalculatorDirectoryLinks group="education" />}
       initialSubcategory="education"
       breadcrumbLabel="Education"
     />

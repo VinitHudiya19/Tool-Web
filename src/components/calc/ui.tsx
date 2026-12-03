@@ -154,7 +154,7 @@ export function PrimaryResult({
       </p>
       <p
         aria-live="polite"
-        className="mt-1 text-3xl font-bold tabular-nums sm:text-4xl"
+        className="mt-1 text-3xl font-bold tabular-nums [overflow-wrap:anywhere] sm:text-4xl"
         style={{ color: "var(--cat-accent)" }}
       >
         {value}
@@ -190,7 +190,7 @@ export function ResultStat({
       <dt className="text-[11px] font-semibold uppercase tracking-wider text-text-2">
         {label}
       </dt>
-      <dd className={`mt-1 text-xl font-bold tabular-nums ${colour}`}>{value}</dd>
+      <dd className={`mt-1 text-xl font-bold tabular-nums [overflow-wrap:anywhere] ${colour}`}>{value}</dd>
       {hint && <p className="mt-0.5 text-[11px] leading-snug text-text-2">{hint}</p>}
     </div>
   );

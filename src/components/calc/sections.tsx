@@ -3,21 +3,15 @@ import { BookOpen, CheckCircle2, Info, Sigma } from "lucide-react";
 import { SectionHeading } from "@/components/tool-page/sections";
 import type { CalculatorConfig } from "@/lib/calc/types";
 
-/**
- * The direct answer, placed before everything else.
- *
- * This is the passage a featured snippet or an AI overview lifts, so it is
- * kept to roughly snippet length, states the answer in the first sentence, and
- * carries a stable id that the speakable markup points at.
- */
+/** The tool’s primary question and answer, available in the rendered page. */
 export function QuickAnswer({ config }: { config: CalculatorConfig }) {
   return (
     <section
       aria-labelledby="quick-answer-heading"
-      className="mb-8 rounded-custom-lg border p-5 sm:p-6"
+      className="mb-8 rounded-xl border p-5 sm:p-6"
       style={{
         background: "var(--cat-surface)",
-        borderColor: "var(--cat-accent)",
+        borderColor: "var(--cat-border)",
       }}
     >
       <h2
@@ -36,27 +30,18 @@ export function QuickAnswer({ config }: { config: CalculatorConfig }) {
   );
 }
 
-/**
- * The formula, stated in plain text with its variables.
- *
- * A model asked how something is calculated cites the page that spells the
- * formula out, not the one that only computes it behind a button.
- */
+/** Explains the calculation and its inputs. */
 export function FormulaBlock({ config }: { config: CalculatorConfig }) {
   if (!config.formula) return null;
 
   return (
-    <section aria-labelledby="formula-heading" className="border-t border-border-custom py-14">
-      <SectionHeading eyebrow="The maths" title={`${config.name} formula`} />
+    <section id="formula" aria-labelledby="formula-heading" className="scroll-mt-24 border-t border-border-custom py-14">
+      <SectionHeading id="formula-heading" eyebrow="The maths" title={`${config.name} formula`} />
 
       <div className="rounded-custom-md border border-border-custom bg-surface p-5">
-        <h3 id="formula-heading" className="sr-only">
-          Formula
-        </h3>
-
         <p className="flex items-start gap-2.5">
           <Sigma size={18} className="mt-0.5 shrink-0" style={{ color: "var(--cat-accent)" }} aria-hidden="true" />
-          <code className="font-mono text-[15px] font-semibold leading-relaxed text-text-custom">
+          <code className="min-w-0 break-words font-mono text-[15px] font-semibold leading-relaxed text-text-custom">
             {config.formula}
           </code>
         </p>
@@ -78,13 +63,13 @@ export function FormulaBlock({ config }: { config: CalculatorConfig }) {
   );
 }
 
-/** A fully worked example with real numbers — highly quotable, and it proves the tool. */
+/** Shows inputs, intermediate steps, and the result. */
 export function WorkedExample({ config }: { config: CalculatorConfig }) {
   const example = config.workedExample;
   if (!example) return null;
 
   return (
-    <section className="border-t border-border-custom py-14">
+    <section id="worked-example" className="scroll-mt-24 border-t border-border-custom py-14">
       <SectionHeading eyebrow="Worked example" title={example.scenario} />
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -129,7 +114,7 @@ export function WorkedExample({ config }: { config: CalculatorConfig }) {
   );
 }
 
-/** A reference table. Tables win table snippets, and this is the most liftable block on the page. */
+/** Reference values with table headers and a caption. */
 export function ReferenceTable({ config }: { config: CalculatorConfig }) {
   const table = config.referenceTable;
   if (!table) return null;
@@ -178,7 +163,7 @@ export function ReferenceTable({ config }: { config: CalculatorConfig }) {
   );
 }
 
-/** Named authorities behind the numbers. An unsourced threshold is not quotable. */
+/** Sources for formulas, thresholds, and interpretation. */
 export function Sources({ config }: { config: CalculatorConfig }) {
   if (!config.sources?.length) return null;
 

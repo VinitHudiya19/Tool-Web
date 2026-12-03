@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ChevronRight, Lock } from "lucide-react";
+import { ArrowRight, ChevronRight, Lock } from "lucide-react";
 
 import Header from "@/components/ui/Header";
 import Footer from "@/components/ui/Footer";
@@ -12,8 +12,6 @@ import {
   FaqSection,
   HowToSection,
   LimitationsSection,
-  SectionHeading,
-  TakeawaysSection,
 } from "@/components/tool-page/sections";
 import {
   Disclaimer,
@@ -32,29 +30,16 @@ import {
   buildFAQPageSchema,
   buildHowToSchema,
   buildSoftwareApplicationSchema,
-  buildSpeakableSchema,
   buildWebPageSchema,
 } from "@/lib/seo/schema";
 
 const GROUP_LABELS: Record<string, string> = {
-  finance: "Finance Calculators",
+  finance: "Financial Calculators",
   health: "Health Calculators",
   education: "Education Calculators",
 };
 
-/**
- * The universal calculator page.
- *
- * A server component: only the calculator itself ships as client JavaScript,
- * and everything a crawler or an answer engine reads is static HTML. The
- * previous pages were single client components of a thousand lines or more, so
- * the entire article had to be parsed and executed before it existed.
- *
- * Seven schema blocks are emitted. The five standard ones cover ranking; the
- * two additions target answer and generative engines specifically —
- * `DefinedTerm` states what the concept is, and `speakable` names the passage
- * worth reading aloud.
- */
+/** Keeps calculator inputs interactive and the supporting content in the initial HTML. */
 export default function CalculatorPage({
   slug,
   children,
@@ -92,9 +77,6 @@ export default function CalculatorPage({
       path,
       steps: config.steps,
     }),
-    // The primary question leads, so a featured snippet has the direct answer
-    // first. It sits inside FAQPage rather than a separate QAPage, because the
-    // questions here are written and answered by the site.
     buildFAQPageSchema(
       [
         { question: config.primaryQuestion, answer: config.quickAnswer },
@@ -108,7 +90,14 @@ export default function CalculatorPage({
       path,
       formula: config.formula,
     }),
-    buildSpeakableSchema(path, ["#quick-answer", "#calculator-intro"]),
+  ];
+
+  const sections = [
+    { href: "#calculator", label: "Calculator" },
+    { href: "#how-to-use", label: "How to use" },
+    ...(config.formula ? [{ href: "#formula", label: "Formula" }] : []),
+    ...(config.workedExample ? [{ href: "#worked-example", label: "Worked example" }] : []),
+    ...(config.faqs.length ? [{ href: "#faq", label: "Questions" }] : []),
   ];
 
   return (
@@ -119,7 +108,7 @@ export default function CalculatorPage({
       <div className="flex min-h-screen flex-col" style={getCategoryThemeVars("blue")}>
         <Header />
 
-        <main className="mx-auto w-full max-w-[1200px] flex-grow px-4 py-8 sm:px-6 lg:px-8">
+        <main data-calculator className="mx-auto w-full max-w-[1200px] flex-grow px-4 py-8 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-text-2">
               {crumbs.map((crumb, index) => {
@@ -144,40 +133,41 @@ export default function CalculatorPage({
             </ol>
           </nav>
 
-          <header className="mb-8">
-            <span
-              className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider"
-              style={{ background: "var(--cat-surface)", color: "var(--cat-accent)" }}
-            >
-              {groupLabel ?? "Calculators"}
-            </span>
-            <h1 className="mb-3 text-3xl font-bold tracking-tight text-text-custom sm:text-4xl">
-              {config.h1}
-            </h1>
-            <p
-              id="calculator-intro"
-              className="max-w-[75ch] text-base leading-relaxed text-text-2"
-            >
+          <header className="mb-5 rounded-2xl border border-[#dfe6f2] bg-[#f6f9ff] p-5 sm:p-7">
+            <div className="flex items-center gap-3 sm:gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[var(--cat-accent)] shadow-custom-sm" aria-hidden="true">
+                <ToolIcon name={config.iconName} size={22} />
+              </span>
+              <h1 className="text-[clamp(1.9rem,4.4vw,3rem)] font-extrabold leading-tight tracking-[-0.04em] text-text-custom">
+                {config.h1}
+              </h1>
+            </div>
+            <p id="calculator-intro" className="mt-3 max-w-[76ch] text-base leading-7 text-text-2">
               {config.intro}
-            </p>
-
-            <p className="mt-4 inline-flex items-start gap-2 rounded-lg border border-border-custom bg-surface px-3 py-2 text-xs font-medium text-text-2">
-              <Lock size={14} className="mt-px shrink-0 text-emerald-600" aria-hidden="true" />
-              <span>Runs entirely in your browser — your figures are never uploaded.</span>
             </p>
           </header>
 
-          {/* The direct answer sits above the tool, where a snippet can reach it. */}
-          <QuickAnswer config={config} />
+          <nav aria-label="Calculator sections" className="mb-5 flex flex-wrap gap-1.5">
+            {sections.map(({ href, label }) => (
+              <a key={href} href={href} className="rounded-lg border border-border-custom px-3 py-2 text-sm font-semibold text-text-2 hover:border-[var(--cat-border)] hover:bg-[#f6f9ff] hover:text-[var(--cat-accent)]">
+                {label}
+              </a>
+            ))}
+          </nav>
 
-          <section aria-label={`${config.name} tool`} className="mb-16">
+          <section id="calculator" aria-label={`${config.name} tool`} className="mb-9 scroll-mt-24">
             <Disclaimer config={config} />
             {children}
+            <p className="mt-3 flex items-center gap-2 text-sm text-text-2">
+              <Lock size={15} className="shrink-0 text-[var(--cat-accent)]" aria-hidden="true" />
+              Your inputs are processed in your browser.
+            </p>
           </section>
 
+          <QuickAnswer config={config} />
+          <HowToSection toolName={config.name} steps={config.steps} />
           <FormulaBlock config={config} />
           <WorkedExample config={config} />
-          <HowToSection toolName={config.name} steps={config.steps} />
           <ReferenceTable config={config} />
           <ExamplesSection toolName={config.name} examples={config.examples} />
           <BenefitsSection
@@ -188,18 +178,23 @@ export default function CalculatorPage({
             title={`${config.name} limitations`}
             limitations={config.limitations}
           />
-          <TakeawaysSection title={`${config.name} in short`} takeaways={config.keyTakeaways} />
-          <FaqSection title={`${config.name} questions`} faqs={config.faqs} />
           <Sources config={config} />
+          <FaqSection title={`${config.name} questions`} faqs={config.faqs} />
 
           {related.length > 0 && (
             <section className="border-t border-border-custom py-14">
-              <SectionHeading eyebrow="Discover" title="Related calculators" />
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-2xl font-bold tracking-tight text-text-custom sm:text-3xl">Related calculators</h2>
+                <Link href={groupPath ?? "/calculators"} className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
+                  {groupLabel ?? "All calculators"} <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {related.map((item) => (
                   <Link
                     key={item.slug}
                     href={getCalculatorPath(item)}
+                    prefetch={false}
                     className="group flex flex-col gap-3 rounded-custom-md border border-border-custom bg-bg p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-custom-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
                   >
                     <span

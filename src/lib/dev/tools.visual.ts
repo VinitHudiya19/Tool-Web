@@ -5,12 +5,10 @@ export const VISUAL_TOOLS: Record<string, SeoToolConfig> = {
   "css-grid-generator": {
     slug: "css-grid-generator",
     name: "CSS Grid Generator",
-    title: "CSS Grid Generator — Visual Layout Builder",
-    description:
-      "Build a CSS Grid layout visually and copy the code. Adjust columns, rows, gaps and placement with a live preview.",
+    title: "CSS Grid Generator — Build and Preview Grid Layouts",
+    description: "Design a CSS Grid layout with rows, columns, gaps, and item spans. Preview the grid and copy the generated CSS and HTML.",
     h1: "CSS Grid Generator",
-    intro:
-      "CSS Grid lays out a page in two dimensions at once, which makes it far more capable than what came before and considerably harder to hold in your head. This builder lets you drag the layout into shape and reads back the CSS, so you learn which property produced which effect instead of guessing at fr units and line numbers.",
+    intro: "Build a grid visually by setting track sizes, gaps, and where items sit. Copy the CSS and HTML when the preview matches the layout you need.",
     iconName: "LayoutGrid",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -158,12 +156,10 @@ export const VISUAL_TOOLS: Record<string, SeoToolConfig> = {
   "flexbox-generator": {
     slug: "flexbox-generator",
     name: "Flexbox Generator",
-    title: "Flexbox Generator — Visual CSS Builder",
-    description:
-      "Build flexbox layouts visually and copy the CSS. Shows how justify-content and align-items differ as you change them.",
+    title: "CSS Flexbox Generator — Preview and Copy Flex CSS",
+    description: "Set flex direction, wrapping, gaps, and alignment in a live preview. Adjust individual items and copy the generated Flexbox CSS.",
     h1: "Flexbox Generator",
-    intro:
-      "Flexbox arranges items along a single axis and distributes the space around them. The part that trips everyone is that justify-content and align-items swap meaning when the direction changes to column — because they work on the main and cross axes rather than horizontal and vertical. Watching that happen live is considerably clearer than reading it.",
+    intro: "Tune a Flexbox layout with a live preview. Set container alignment and wrapping, then adjust how individual items grow or shrink.",
     iconName: "AlignHorizontalDistributeCenter",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -311,12 +307,10 @@ export const VISUAL_TOOLS: Record<string, SeoToolConfig> = {
   "qr-code-generator": {
     slug: "qr-code-generator",
     name: "QR Code Generator",
-    title: "QR Code Generator — PNG & SVG, No Tracking",
-    description:
-      "Generate QR codes for URLs, text, WiFi and contact details. Downloads as PNG or SVG, with no redirect or tracking.",
+    title: "Free QR Code Generator — Links, Wi-Fi, PNG & SVG",
+    description: "Create a QR code for a website, Wi-Fi network, text, or contact. Customize the colors and download a PNG or SVG in your browser.",
     h1: "QR Code Generator",
-    intro:
-      "This generator encodes your data directly into a QR code that your browser draws. That matters more than it sounds: many free QR services encode a link to their own domain that redirects to yours, so the code stops working if they shut down or start charging, and every scan is logged by someone else. A code made here points only where you point it.",
+    intro: "Create a QR code for a link, Wi-Fi network, contact card, or text. Download a PNG for screen use or a scalable SVG for print, then check the finished code with a phone.",
     iconName: "QrCode",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -464,12 +458,10 @@ export const VISUAL_TOOLS: Record<string, SeoToolConfig> = {
   "barcode-generator": {
     slug: "barcode-generator",
     name: "Barcode Generator",
-    title: "Barcode Generator — EAN, UPC, Code 128 & More",
-    description:
-      "Generate EAN-13, UPC-A, Code 128 and Code 39 barcodes as PNG or SVG, with check digits calculated automatically.",
+    title: "Barcode Generator — Code 128, EAN-13 & UPC",
+    description: "Generate EAN-13, UPC, Code 128, Code 39, and other barcodes. Check the input, adjust the display, and download a PNG or SVG.",
     h1: "Barcode Generator",
-    intro:
-      "This tool draws standard retail and logistics barcodes in your browser. Each symbology has its own rules about what it can encode and how long the input must be, and most have a check digit computed from the other digits — get that wrong and the barcode scans as a different product entirely. Those rules are enforced here rather than left for a scanner to discover.",
+    intro: "Choose a barcode format, enter the required digits or text, and preview the result. Export PNG or SVG for labels or documents.",
     iconName: "ScanBarcode",
     applicationCategory: "DeveloperApplication",
     features: [

@@ -14,19 +14,19 @@ export const FINANCE_INDEX_FAQS: Faq[] = [
     id: "which-loan-tool",
     question: "Should I use the EMI calculator or the loan calculator?",
     answer:
-      "They run the same annuity formula and differ only in presentation. The EMI calculator is set up for Indian home and car loans in rupees; the loan calculator defaults to a shorter personal loan and adds overpayment modelling. Either gives the same figure for the same inputs.",
+      "Both use the same fixed-payment formula and support regular overpayments. EMI starts with a rupee-denominated scenario, while the loan calculator starts with a personal loan example. Matching inputs give the same result.",
   },
   {
     id: "sip-vs-compound",
     question: "What is the difference between the SIP and compound interest calculators?",
     answer:
-      "The SIP calculator assumes a start-of-month contribution, which is how a mutual fund instalment actually debits and is worth roughly one extra period of growth. The compound interest calculator lets you choose the compounding frequency and the timing, so it suits savings accounts and fixed deposits.",
+      "The SIP calculator defaults to monthly investing and start-of-month contributions. The compound interest calculator lets you choose the compounding frequency and contribution timing.",
   },
   {
     id: "currency",
     question: "Can I use these calculators in a currency other than rupees?",
     answer:
-      "Yes. Every finance calculator has a currency selector covering rupees, dollars, pounds and euros. Only the formatting changes — the underlying arithmetic is identical, since none of these formulas depend on the currency.",
+      "Many finance tools let you display rupees, dollars, pounds, or euros. That changes the display and leaves amounts as entered. The GST calculator uses rupees.",
   },
   {
     id: "inflation",
@@ -53,7 +53,7 @@ export const HEALTH_INDEX_FAQS: Faq[] = [
     id: "asian-thresholds",
     question: "Why does the BMI calculator offer two sets of thresholds?",
     answer:
-      "Because risk does not begin at the same BMI everywhere. A WHO expert consultation found cardiometabolic risk rises at a lower BMI in South and East Asian populations, so India, China and Japan classify from 23 rather than 25. Using only the international bands misclassifies a large share of the world.",
+      "The WHO expert consultation identified BMI 23 and 27.5 as additional public health action points for Asian populations. The tool shows those alongside the international adult categories.",
   },
   {
     id: "which-bmr",
@@ -86,7 +86,7 @@ export const EDUCATION_INDEX_FAQS: Faq[] = [
     id: "scales",
     question: "Which grading scale should I select?",
     answer:
-      "The 4.0 letter scale for US and most Western institutions, and the 10-point scale for Indian universities and CBSE. They are separate systems rather than conversions of each other, so pick the one your institution actually uses.",
+      "Check your institution’s grading table. Grade-point values and percentage bands can vary even when two schools use the same maximum GPA.",
   },
   {
     id: "conversion",

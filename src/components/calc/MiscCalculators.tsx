@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { Plus, Trash2 } from "lucide-react";
 
 import {
@@ -31,13 +31,20 @@ const newId = () =>
 
 // ---------------------------------------------------------------------------
 
+function subscribeToToday() {
+  return () => {};
+}
+
+function getLocalDate() {
+  return formatPlainDate(todayPlain());
+}
+
 export function AgeCalculator() {
   const [birth, setBirth] = useState("1990-06-15");
 
-  // Initialised lazily rather than in an effect, which would cascade a render.
-  // The page is statically generated, so the server value is the build date and
-  // the client corrects it on hydration — hence suppressHydrationWarning below.
-  const [reference, setReference] = useState(() => formatPlainDate(todayPlain()));
+  const today = useSyncExternalStore(subscribeToToday, getLocalDate, () => "");
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const reference = selectedDate ?? today;
 
   const result = useMemo(() => {
     const birthDate = parsePlainDate(birth);
@@ -71,8 +78,7 @@ export function AgeCalculator() {
             id="ref"
             type="date"
             value={reference}
-            suppressHydrationWarning
-            onChange={(event) => setReference(event.target.value)}
+            onChange={(event) => setSelectedDate(event.target.value)}
             className="h-12 w-full rounded-custom-sm border border-border-custom bg-bg px-3.5 text-sm text-text-custom focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20"
           />
           <p className="mt-1 text-xs text-text-2">
@@ -108,7 +114,7 @@ export function AgeCalculator() {
             </h2>
             <p className="mt-1 text-sm text-text-custom">
               {result.daysToNextBirthday === 0 ? (
-                <strong>Today. Happy birthday.</strong>
+                <strong>The selected date is a birthday.</strong>
               ) : (
                 <>
                   <strong className="tabular-nums">{result.daysToNextBirthday}</strong> days
@@ -359,7 +365,7 @@ export function RetirementCalculator() {
       <div className="grid gap-4 sm:grid-cols-3">
         <NumberField label="Inflation" value={inflation} onChange={setInflation} suffix="%" min={0} max={15} step={0.5} showSlider />
         <NumberField label="Growth until retirement" value={growthRate} onChange={setGrowthRate} suffix="%" min={0} max={20} step={0.5} showSlider />
-        <NumberField label="Withdrawal rate" value={withdrawalRate} onChange={setWithdrawalRate} suffix="%" min={1} max={10} step={0.25} showSlider hint="4% is the common rule of thumb" />
+        <NumberField label="Withdrawal rate" value={withdrawalRate} onChange={setWithdrawalRate} suffix="%" min={1} max={10} step={0.25} showSlider hint="Initial annual withdrawal as a share of savings" />
       </div>
 
       {projection && (
@@ -386,7 +392,7 @@ export function RetirementCalculator() {
               label="Save each month"
               value={money(projection.monthlyNeeded)}
               tone={projection.monthlyNeeded > 0 ? undefined : "positive"}
-              hint={projection.monthlyNeeded === 0 ? "You are on track" : `for ${years} years`}
+              hint={projection.monthlyNeeded === 0 ? "No shortfall in this scenario" : `for ${years} years`}
             />
           </dl>
 

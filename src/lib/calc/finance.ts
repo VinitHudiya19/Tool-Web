@@ -54,8 +54,7 @@ export function loanPayment(
     return { payment, totalPaid: principal, totalInterest: 0 };
   }
 
-  const growth = Math.pow(1 + r, months);
-  const payment = (principal * r * growth) / (growth - 1);
+  const payment = (principal * r) / -Math.expm1(-months * Math.log1p(r));
   const totalPaid = payment * months;
 
   return {
@@ -228,6 +227,7 @@ export function projectGrowth(options: {
   years: number;
   periodsPerYear?: number;
   contributeAtStart?: boolean;
+  annualIncreasePercent?: number;
 }): GrowthSummary {
   const {
     principal,
@@ -236,6 +236,7 @@ export function projectGrowth(options: {
     years,
     periodsPerYear = 12,
     contributeAtStart = false,
+    annualIncreasePercent = 0,
   } = options;
 
   const lump = compoundLumpSum(
@@ -245,15 +246,23 @@ export function projectGrowth(options: {
     periodsPerYear,
   );
 
-  const stream = compoundContributions(
-    contribution,
-    annualRatePercent,
-    years,
-    periodsPerYear,
-    contributeAtStart,
-  );
+  const periods = Math.max(0, Math.round(years * periodsPerYear));
+  let stream = 0;
+  let invested = principal;
+  let deposit = contribution;
 
-  const invested = principal + contribution * Math.round(years * periodsPerYear);
+  // Grow each block for the remaining periods, including a final partial year.
+  const blockSize = annualIncreasePercent === 0 ? Math.max(1, periods) : periodsPerYear;
+  for (let elapsed = 0; elapsed < periods; elapsed += blockSize) {
+    const count = Math.min(blockSize, periods - elapsed);
+    const valueAtBlockEnd = compoundContributions(
+      deposit, annualRatePercent, count / periodsPerYear, periodsPerYear, contributeAtStart,
+    );
+    const remainingYears = (periods - elapsed - count) / periodsPerYear;
+    stream += compoundLumpSum(valueAtBlockEnd, annualRatePercent, remainingYears, periodsPerYear);
+    invested += deposit * count;
+    deposit *= 1 + annualIncreasePercent / 100;
+  }
 
   return {
     futureValue: lump + stream,

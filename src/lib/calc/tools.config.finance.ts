@@ -11,9 +11,8 @@ export const FINANCE_CALCULATORS: Record<string, CalculatorConfig> = {
     slug: "emi-calculator",
     group: "finance",
     name: "EMI Calculator",
-    title: "EMI Calculator — Monthly Loan Instalment",
-    description:
-      "Work out the monthly instalment on any loan, with a full amortisation schedule that closes at zero and shows exactly what goes to interest.",
+    title: "EMI Calculator — Home, Car & Personal Loan EMI",
+    description: "Calculate monthly EMI for a fixed-rate home, car, or personal loan. See total interest, a repayment schedule, and the effect of extra payments.",
     h1: "EMI Calculator",
     primaryQuestion: "How is EMI calculated?",
     quickAnswer:
@@ -36,15 +35,14 @@ export const FINANCE_CALCULATORS: Record<string, CalculatorConfig> = {
         { label: "Months (n)", value: "30 × 12 = 360" },
       ],
       working: [
-        "(1 + r)^n = 1.0070833^360 = 12.6875",
-        "Numerator: 50,00,000 × 0.0070833 × 12.6875 = 4,49,318",
-        "Denominator: 12.6875 − 1 = 11.6875",
-        "EMI = 4,49,318 ÷ 11.6875",
+        "(1 + r)^n = 1.0070833^360 = 12.6925",
+        "Numerator: 50,00,000 × 0.0070833 × 12.6925 = 4,49,526",
+        "Denominator: 12.6925 − 1 = 11.6925",
+        "EMI = 4,49,526 ÷ 11.6925",
       ],
-      result: "EMI = ₹38,446 a month. Total paid ₹1,38,40,442, of which ₹88,40,442 is interest.",
+      result: "EMI = ₹38,446 a month. Total paid ₹1,38,40,443, of which ₹88,40,443 is interest.",
     },
-    intro:
-      "An EMI calculator works out the fixed monthly payment on a loan and splits it into interest and principal. The instalment itself is easy to find anywhere; what usually is not shown is the amortisation schedule that proves it — and most schedules are built from a rounded instalment, so the balance never quite reaches zero. This one keeps the instalment exact and lets the final payment absorb the remainder, exactly as a lender does.",
+    intro: "Enter the loan amount, annual interest rate, and term to calculate a fixed monthly EMI. Check how each payment is split between principal and interest.",
     iconName: "Landmark",
     applicationCategory: "FinanceApplication",
     features: [
@@ -76,14 +74,14 @@ export const FINANCE_CALCULATORS: Record<string, CalculatorConfig> = {
       {
         title: "Home loan",
         input: "₹50,00,000 at 8.5% for 30 years",
-        output: "EMI ₹38,446 · interest ₹88,40,442",
+        output: "EMI ₹38,446 · interest ₹88,40,443",
         explanation:
           "Over 30 years the interest exceeds the loan itself. Cutting the term to 20 years raises the EMI to ₹43,391 but saves ₹34 lakh in interest.",
       },
       {
         title: "Car loan",
         input: "₹8,00,000 at 9.5% for 5 years",
-        output: "EMI ₹16,798 · interest ₹2,07,879",
+        output: "EMI ₹16,801 · interest ₹2,08,089",
         explanation:
           "Shorter terms keep total interest modest. The first instalment is ₹6,333 interest and ₹10,465 principal.",
       },
@@ -198,7 +196,7 @@ export const FINANCE_CALCULATORS: Record<string, CalculatorConfig> = {
       },
     ],
     sources: [
-      { label: "Reducing-balance annuity formula, standard actuarial notation" },
+      { label: "Consumer Financial Protection Bureau, how loan amortization works", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-and-how-could-it-affect-my-auto-loan-en-771/" },
     ],
     disclaimer:
       "This calculator is a computation tool, not financial advice. Confirm figures with your lender before committing — their fees, rounding and interest-accrual method may differ.",
@@ -209,9 +207,8 @@ export const FINANCE_CALCULATORS: Record<string, CalculatorConfig> = {
     slug: "loan-calculator",
     group: "finance",
     name: "Loan Calculator",
-    title: "Loan Calculator — Repayments & Total Interest",
-    description:
-      "Compare loan repayments across amounts, rates and terms. See total interest, the amortisation schedule, and what an extra payment saves.",
+    title: "Loan Calculator — Monthly Payments & Overpayments",
+    description: "Estimate fixed monthly loan payments and total interest. See the balance by month or year and compare the effect of paying extra each month.",
     h1: "Loan Calculator",
     primaryQuestion: "How much will my loan cost in total?",
     quickAnswer:
@@ -241,8 +238,7 @@ export const FINANCE_CALCULATORS: Record<string, CalculatorConfig> = {
       ],
       result: "Payment = £396.02 a month. Total repaid £23,761, of which £3,761 is interest.",
     },
-    intro:
-      "A loan calculator shows the periodic repayment on a fixed-rate loan and what it costs in total. The repayment is the number people ask for; the total interest is the number that decides whether the loan is a good idea. Both are shown together here, along with a schedule that reveals how slowly the balance falls in the early years.",
+    intro: "Estimate repayments on a fixed-rate loan. Compare different terms or add an optional monthly overpayment to see the effect on interest and payoff time.",
     iconName: "Wallet",
     applicationCategory: "FinanceApplication",
     features: [
@@ -281,14 +277,14 @@ export const FINANCE_CALCULATORS: Record<string, CalculatorConfig> = {
       {
         title: "The cost of a longer term",
         input: "£20,000 at 7% for 10 years",
-        output: "£232/month · £7,878 interest",
+        output: "£232/month · £7,866 interest",
         explanation:
           "Halving the monthly payment more than doubles the interest. The repayment is what you can afford; the total is what it costs.",
       },
       {
         title: "Overpaying by £50 a month",
         input: "£20,000 at 7% for 5 years, +£50",
-        output: "Finishes 7 months early · saves £791",
+        output: "Finishes 7 months early · saves about £508",
         explanation:
           "A small regular overpayment shortens the term because every extra pound goes straight to principal, removing all the future interest it would have carried.",
       },
@@ -393,9 +389,8 @@ export const FINANCE_CALCULATORS: Record<string, CalculatorConfig> = {
     slug: "compound-interest-calculator",
     group: "finance",
     name: "Compound Interest Calculator",
-    title: "Compound Interest Calculator — Growth Over Time",
-    description:
-      "Project savings growth with any compounding frequency and regular contributions. Both parts use the same frequency, so the result is consistent.",
+    title: "Compound Interest Calculator — Savings Growth",
+    description: "Project savings from a starting balance and regular deposits. Compare annual, monthly, or daily compounding and see interest earned and value after inflation.",
     h1: "Compound Interest Calculator",
     primaryQuestion: "How is compound interest calculated?",
     quickAnswer:
@@ -427,8 +422,7 @@ export const FINANCE_CALCULATORS: Record<string, CalculatorConfig> = {
       ],
       result: "A = £18,194. Interest earned is £8,194 — compared with £6,000 under simple interest.",
     },
-    intro:
-      "A compound interest calculator projects how a balance grows when interest is added back and starts earning interest itself. The trap in most such calculators is mixing conventions: they compound the lump sum yearly but the monthly contributions monthly, producing a figure that matches no real product. Here both use the same frequency, so the projection is internally consistent.",
+    intro: "Estimate how a starting balance and regular deposits grow at a fixed interest rate. Choose the compounding frequency and when each deposit is made.",
     iconName: "TrendingUp",
     applicationCategory: "FinanceApplication",
     features: [
@@ -467,7 +461,7 @@ export const FINANCE_CALCULATORS: Record<string, CalculatorConfig> = {
       {
         title: "Compounding frequency matters",
         input: "£10,000 at 6% for 10 years",
-        output: "Yearly £17,908 · monthly £18,194 · daily £18,221",
+        output: "Yearly £17,908 · monthly £18,194 · daily £18,220",
         explanation:
           "The same nominal rate produces different results depending on how often interest is added. The gap narrows as frequency rises, approaching a limit.",
       },
@@ -483,9 +477,9 @@ export const FINANCE_CALCULATORS: Record<string, CalculatorConfig> = {
       caption: "£10,000 growth at different rates and compounding frequencies (10 years)",
       columns: ["Rate", "Yearly", "Quarterly", "Monthly", "Daily"],
       rows: [
-        ["3%", "£13,439", "£13,483", "£13,494", "£13,499"],
+        ["3%", "£13,439", "£13,483", "£13,494", "£13,498"],
         ["5%", "£16,289", "£16,436", "£16,470", "£16,487"],
-        ["6%", "£17,908", "£18,140", "£18,194", "£18,221"],
+        ["6%", "£17,908", "£18,140", "£18,194", "£18,220"],
         ["8%", "£21,589", "£22,080", "£22,196", "£22,253"],
         ["10%", "£25,937", "£26,851", "£27,070", "£27,179"],
       ],
@@ -542,7 +536,7 @@ export const FINANCE_CALCULATORS: Record<string, CalculatorConfig> = {
         id: "frequency",
         question: "Does compounding frequency really matter?",
         answer:
-          "Yes, though less than people assume. £10,000 at 6% for 10 years gives £17,908 compounded yearly and £18,221 daily — a 1.7% difference. The gain shrinks as frequency rises and converges on a ceiling.",
+          "Yes, though less than people assume. £10,000 at 6% for 10 years gives £17,908 compounded yearly and £18,220 daily — a 1.7% difference. The gain shrinks as frequency rises and converges on a ceiling.",
       },
       {
         id: "consistency",
@@ -581,7 +575,7 @@ export const FINANCE_CALCULATORS: Record<string, CalculatorConfig> = {
           "No. The projection is arithmetic performed in your browser. Nothing about how much you have or contribute is sent anywhere, stored or logged.",
       },
     ],
-    sources: [{ label: "Standard compound interest formula" }],
+    sources: [{ label: "SEC Investor.gov, compound interest and contribution inputs", url: "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" }],
     disclaimer:
       "Projections are arithmetic, not forecasts, and are not financial advice. Actual returns vary and may be negative.",
     relatedSlugs: ["sip-calculator", "retirement-calculator", "emi-calculator"],

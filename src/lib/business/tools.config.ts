@@ -10,12 +10,10 @@ export const BUSINESS_TOOLS: Record<string, SeoToolConfig> = {
   "invoice-generator": {
     slug: "invoice-generator",
     name: "Invoice Generator",
-    title: "Free Invoice Generator — Download PDF Invoices",
-    description:
-      "Create a professional invoice and download it as a PDF. Add line items, tax and discounts, with totals calculated for you. No sign-up.",
+    title: "Free Invoice Generator — Create and Download a PDF",
+    description: "Create an itemized PDF invoice with your client details, due date, tax, and discounts. Preview the amount due and download without an account.",
     h1: "Invoice Generator",
-    intro:
-      "An invoice is the document you send a client to request payment for work delivered. This generator builds one from a short form — your details, the client's, the line items — and produces a clean PDF you can email straight away. Totals, tax and discounts are calculated as you type, and nothing you enter leaves your browser.",
+    intro: "Create a PDF invoice to request payment. Enter your business and client details, add line items and a due date, then review the amount due before downloading.",
     iconName: "FileText",
     applicationCategory: "BusinessApplication",
     features: [
@@ -48,7 +46,7 @@ export const BUSINESS_TOOLS: Record<string, SeoToolConfig> = {
         input: "3 line items totalling 5,860, 5% discount, 20% VAT",
         output: "Discount 293.00 · VAT 1,113.40 · total 6,680.40",
         explanation:
-          "The discount is applied before tax, so tax is charged on what the client actually pays — which is what most tax authorities require.",
+          "The form takes off the discount before applying the entered tax rate. In this example, 20% is applied to 5,567.00.",
       },
       {
         title: "Hourly work",
@@ -116,13 +114,13 @@ export const BUSINESS_TOOLS: Record<string, SeoToolConfig> = {
         id: "numbering",
         question: "How should I number my invoices?",
         answer:
-          "Sequentially, with no gaps — most tax authorities require it. A date-based prefix such as INV-20260803-1 works well because it sorts correctly and makes duplicates obvious.",
+          "Enter a reference you can match to your own records. The date-based reference is a starting value and does not automatically advance across documents.",
       },
       {
         id: "tax-discount-order",
         question: "Is tax calculated before or after the discount?",
         answer:
-          "After. Tax is owed on the amount the customer actually pays, so the discount comes off the subtotal first and tax applies to what remains. This tool does it in that order.",
+          "The generator applies the discount to the subtotal, then applies the entered tax rate to the discounted amount. Check the rules that apply to your transaction.",
       },
       {
         id: "free",
@@ -134,7 +132,7 @@ export const BUSINESS_TOOLS: Record<string, SeoToolConfig> = {
         id: "logo",
         question: "Can I add my logo?",
         answer:
-          "Not in this version — the PDF is text-only. If you need a logo, download the PDF and add it in a PDF editor, or print to PDF from the browser preview where you can apply your own styling.",
+          "The PDF includes text and line items. To add a logo to a downloaded copy, use a PDF editor that supports image placement.",
       },
       {
         id: "privacy",
@@ -167,12 +165,10 @@ export const BUSINESS_TOOLS: Record<string, SeoToolConfig> = {
   "quote-generator": {
     slug: "quote-generator",
     name: "Quote Generator",
-    title: "Free Quote Generator — Create PDF Quotes",
-    description:
-      "Create a professional price quote and download it as a PDF. Add line items, tax and a validity date, with totals calculated for you.",
+    title: "Free Quote Generator — Create Price Quotes as PDFs",
+    description: "Create an itemized price quote with a valid-until date, tax, and discounts. Preview your quote and download a PDF without signing up.",
     h1: "Quote Generator",
-    intro:
-      "A quote is a fixed price you offer a client for work before it starts. This generator builds one from your details, the client's and the work involved, then produces a PDF you can send. It differs from an invoice in that no payment is due yet — a quote carries a validity date instead.",
+    intro: "Send a client an itemized price quote with the proposed scope, terms, and valid-until date. Review the quoted total before you download the PDF.",
     iconName: "FileSignature",
     applicationCategory: "BusinessApplication",
     features: [
@@ -324,12 +320,10 @@ export const BUSINESS_TOOLS: Record<string, SeoToolConfig> = {
   "receipt-generator": {
     slug: "receipt-generator",
     name: "Receipt Generator",
-    title: "Free Receipt Generator — Create PDF Receipts",
-    description:
-      "Create a payment receipt and download it as a PDF. Record what was paid, how and when, with totals calculated for you.",
+    title: "Free Receipt Generator — PDF Payment Receipts",
+    description: "Create a PDF receipt showing the amount paid, payment date, method, and line items. Preview the receipt and download without an account.",
     h1: "Receipt Generator",
-    intro:
-      "A receipt is proof that a payment has been made. It records what was bought, how much was paid, the method of payment and the date. This generator produces one as a PDF you can hand over or email — useful for cash payments, deposits, and any transaction where the customer needs written proof.",
+    intro: "Record a payment you have received with an itemized PDF receipt. Add the payer, date, payment method, and amount received.",
     iconName: "ReceiptText",
     applicationCategory: "BusinessApplication",
     features: [

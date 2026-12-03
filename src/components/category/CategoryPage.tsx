@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ArrowRight, Check, ChevronRight, ShieldCheck, Zap } from "lucide-react";
 
 import Header from "@/components/ui/Header";
@@ -38,6 +39,8 @@ export default function CategoryPage({
   path,
   initialSubcategory,
   breadcrumbLabel,
+  shortcuts,
+  heroAside,
 }: {
   config: CategoryConfig;
   /** Route this page is served from, e.g. "/calculators/finance". */
@@ -45,6 +48,8 @@ export default function CategoryPage({
   initialSubcategory?: string;
   /** Overrides the final breadcrumb label on subcategory pages. */
   breadcrumbLabel?: string;
+  shortcuts?: ReactNode;
+  heroAside?: ReactNode;
 }) {
   const allTools = getCategoryTools(config.slug);
   const subcategories = getSubcategoryStats(config);
@@ -114,7 +119,7 @@ export default function CategoryPage({
 
         <main className="flex-grow">
           {/* Hero */}
-          <section className="border-b border-border-custom bg-[var(--cat-surface)]/45">
+          <section className={heroAside ? "home-hero border-b border-[#e3e7f3]" : "border-b border-border-custom bg-[var(--cat-surface)]/45"}>
             <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:px-8">
               <nav aria-label="Breadcrumb" className="mb-5">
                 <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-text-2">
@@ -140,38 +145,49 @@ export default function CategoryPage({
                 </ol>
               </nav>
 
-              <div className="mb-4 flex items-center gap-3">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-custom-sm bg-bg text-[var(--cat-accent)] shadow-custom-sm">
-                  <ToolIcon name={config.iconName} size={24} />
-                </span>
-                <h1 className="text-3xl font-bold tracking-tight text-text-custom sm:text-4xl">
-                  {config.h1}
-                </h1>
+              <div className={heroAside ? "grid items-center gap-7 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14" : undefined}>
+                <div>
+                  <div className="mb-4 flex items-center gap-3">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-custom-sm bg-bg text-[var(--cat-accent)] shadow-custom-sm">
+                      <ToolIcon name={config.iconName} size={24} />
+                    </span>
+                    <h1 className={heroAside ? "text-[clamp(2.2rem,5vw,3.65rem)] font-extrabold leading-tight tracking-[-0.045em] text-[#14172e]" : "text-3xl font-bold tracking-tight text-text-custom sm:text-4xl"}>
+                      {config.h1}
+                    </h1>
+                  </div>
+
+                  <p className="max-w-[70ch] text-base leading-relaxed text-text-2">
+                    {config.shortDesc}
+                  </p>
+
+                  {/* Only verifiable facts — no invented usage numbers. */}
+                  <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-text-2">
+                    <li className="flex items-center gap-1.5">
+                      <Check size={15} className="text-[var(--cat-accent)]" aria-hidden="true" />
+                      {listedTools.length} free {listedTools.length === 1 ? "tool" : "tools"}
+                    </li>
+                    <li className="flex items-center gap-1.5">
+                      <ShieldCheck size={15} className="text-[var(--cat-accent)]" aria-hidden="true" />
+                      No sign-up required
+                    </li>
+                    <li className="flex items-center gap-1.5">
+                      <Zap size={15} className="text-[var(--cat-accent)]" aria-hidden="true" />
+                      Results in your browser
+                    </li>
+                  </ul>
+                  {heroAside && (
+                    <a href="#tools" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-h">
+                      Browse {config.name.toLowerCase()} <ArrowRight size={16} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+                {heroAside}
               </div>
-
-              <p className="max-w-[70ch] text-base leading-relaxed text-text-2">
-                {config.shortDesc}
-              </p>
-
-              {/* Only verifiable facts — no invented usage numbers. */}
-              <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-text-2">
-                <li className="flex items-center gap-1.5">
-                  <Check size={15} className="text-[var(--cat-accent)]" aria-hidden="true" />
-                  {listedTools.length} free {listedTools.length === 1 ? "tool" : "tools"}
-                </li>
-                <li className="flex items-center gap-1.5">
-                  <ShieldCheck size={15} className="text-[var(--cat-accent)]" aria-hidden="true" />
-                  No sign-up required
-                </li>
-                <li className="flex items-center gap-1.5">
-                  <Zap size={15} className="text-[var(--cat-accent)]" aria-hidden="true" />
-                  Results in your browser
-                </li>
-              </ul>
             </div>
           </section>
 
           <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:px-8">
+            {shortcuts}
             <ToolExplorer
               tools={allTools}
               subcategories={subcategories}

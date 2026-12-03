@@ -105,29 +105,35 @@ export function parseCsv(
       })
     : table[0].map((_, index) => `column_${index + 1}`);
 
-  // A duplicate header would silently overwrite the earlier column.
-  const seen = new Map<string, number>();
+  // Reserve the existing names so a generated suffix cannot overwrite a later column.
+  const originalNames = new Set(headers);
+  const usedNames = new Set<string>();
+  const nextSuffix = new Map<string, number>();
   const uniqueHeaders = headers.map((name) => {
-    const count = seen.get(name) ?? 0;
-    seen.set(name, count + 1);
-    return count === 0 ? name : `${name}_${count + 1}`;
+    if (!usedNames.has(name)) {
+      usedNames.add(name);
+      return name;
+    }
+
+    let suffix = nextSuffix.get(name) ?? 2;
+    let candidate = `${name}_${suffix}`;
+    while (originalNames.has(candidate) || usedNames.has(candidate)) {
+      suffix += 1;
+      candidate = `${name}_${suffix}`;
+    }
+    nextSuffix.set(name, suffix + 1);
+    usedNames.add(candidate);
+    return candidate;
   });
 
   const body = hasHeader ? table.slice(1) : table;
 
-  const rows = body.map((cells) => {
-    const record: JsonRecord = {};
-    uniqueHeaders.forEach((key, index) => {
+  const rows = body.map((cells) =>
+    Object.fromEntries(uniqueHeaders.map((key, index) => {
       const cell = cells[index];
-      record[key] =
-        cell === undefined
-          ? null
-          : inferTypes
-            ? inferValue(String(cell))
-            : cell;
-    });
-    return record;
-  });
+      return [key, cell === undefined ? null : inferTypes ? inferValue(String(cell)) : cell];
+    })),
+  );
 
   return { rows, headers: uniqueHeaders, problems, delimiter: parsed.meta.delimiter };
 }

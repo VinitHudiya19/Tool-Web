@@ -27,9 +27,9 @@ import {
 } from "./content";
 
 const PATH = "/typing-test";
-const TITLE = "Typing Test — Free Online WPM Speed Test";
+const TITLE = "Typing Speed Test — Check WPM & Accuracy";
 const DESCRIPTION =
-  "Test your typing speed and accuracy free. Get WPM, accuracy, consistency and a per-second speed chart. Works on desktop and mobile, no sign-up.";
+  "Measure your typing speed in words per minute and check accuracy. Pick a timed test, word count, or quote and see how your speed changes as you type.";
 
 export const metadata = buildPageMetadata(TITLE, DESCRIPTION, PATH);
 

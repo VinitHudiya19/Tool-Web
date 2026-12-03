@@ -6,7 +6,7 @@ import { Check, Clipboard, Copy, Download, Trash2, Upload } from "lucide-react";
 /** Card wrapper matching the other tool categories. */
 export function ToolShell({ children }: { children: ReactNode }) {
   return (
-    <div className="space-y-5 rounded-custom-lg border border-border-custom bg-bg p-5 shadow-custom-sm sm:p-6">
+    <div className="space-y-5 rounded-2xl border border-[#e4e7f3] bg-white p-4 shadow-[0_16px_45px_-32px_#25298555] sm:p-6">
       {children}
     </div>
   );

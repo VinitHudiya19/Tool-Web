@@ -5,16 +5,14 @@ export const FORMAT_TOOLS: Record<string, SeoToolConfig> = {
   "javascript-formatter": {
     slug: "javascript-formatter",
     name: "JavaScript Formatter",
-    title: "JavaScript Formatter & Minifier — Safe",
-    description:
-      "Beautify or minify JavaScript in your browser. The minifier understands strings and regex, so URLs and template literals survive intact.",
+    title: "JavaScript Formatter & Minifier — Beautify JS",
+    description: "Format JavaScript with tabs or spaces, or reduce its size with the minifier. Compare the input and output sizes and copy or download the result.",
     h1: "JavaScript Formatter and Minifier",
-    intro:
-      "This tool reindents JavaScript for reading and strips it down for shipping. The minifier is the part worth explaining: most browser-based minifiers are a stack of regular expressions that cannot tell code from a string, so a URL inside quotes loses everything after its double slash. This one tracks whether it is inside a string, template, regex or comment before removing anything.",
+    intro: "Format JavaScript to make it easier to read, or compact it for a smaller file. Choose your indentation and review the result before using it in a build.",
     iconName: "Braces",
     applicationCategory: "DeveloperApplication",
     features: [
-      "Beautify with configurable indent and brace style",
+      "Beautify with tabs or spaces",
       "Minify without corrupting strings, templates or regex",
       "Preserves line breaks where semicolon insertion depends on them",
       "Optional comment removal",
@@ -31,7 +29,7 @@ export const FORMAT_TOOLS: Record<string, SeoToolConfig> = {
       },
       {
         name: "Set your preferences",
-        text: "Pick an indent size or tabs, and choose a brace style. For minifying, decide whether comments should go.",
+        text: "Choose two spaces, four spaces, or tabs. In minify mode, choose whether to remove comments.",
       },
       {
         name: "Check the saving and copy",
@@ -158,12 +156,10 @@ export const FORMAT_TOOLS: Record<string, SeoToolConfig> = {
   "css-formatter": {
     slug: "css-formatter",
     name: "CSS Formatter",
-    title: "CSS Formatter & Minifier — url() Safe",
-    description:
-      "Beautify or minify CSS in your browser. Keeps url() values and content strings intact instead of mangling them.",
+    title: "CSS Formatter & Minifier — Format CSS Online",
+    description: "Beautify CSS with tabs or spaces, or minify a stylesheet and compare file sizes. Preview the result and copy or download the CSS.",
     h1: "CSS Formatter and Minifier",
-    intro:
-      "This tool reindents CSS for reading and compresses it for shipping. The compression is where care is needed: a URL can legally contain the characters that start a comment, and a content string can contain runs of spaces that matter. A minifier that treats the whole file as one long string destroys both, so this one identifies strings and url() values first.",
+    intro: "Make a stylesheet easier to edit with the formatter, or compact it with the minifier. Inspect the output before replacing your source CSS.",
     iconName: "Palette",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -311,12 +307,10 @@ export const FORMAT_TOOLS: Record<string, SeoToolConfig> = {
   "html-formatter": {
     slug: "html-formatter",
     name: "HTML Formatter",
-    title: "HTML Formatter & Minifier — pre Safe",
-    description:
-      "Beautify or minify HTML in your browser. Preserves pre and textarea content and the meaningful spaces between inline elements.",
+    title: "HTML Formatter & Minifier — Format HTML Online",
+    description: "Format HTML with tabs or spaces, or minify markup and compare its size. Copy or download the result directly from your browser.",
     h1: "HTML Formatter and Minifier",
-    intro:
-      "This tool reindents HTML for reading and compresses it for shipping. HTML minification is deceptively risky, because whitespace matters in some places and not others: inside a pre or textarea it is content, and between two inline elements it is a word separator. Collapsing it everywhere is what turns \"bold italic\" into \"bolditalic\".",
+    intro: "Indent HTML to make nesting easier to read. Use minify mode when you need smaller markup, and check how the resulting document renders.",
     iconName: "Code2",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -464,12 +458,10 @@ export const FORMAT_TOOLS: Record<string, SeoToolConfig> = {
   "xml-formatter": {
     slug: "xml-formatter",
     name: "XML Formatter",
-    title: "XML Formatter & Validator — CDATA Safe",
-    description:
-      "Format, minify and validate XML in your browser. Preserves CDATA and text content, and reports errors with a line number.",
+    title: "XML Formatter & Validator — Beautify or Minify XML",
+    description: "Format or minify XML in your browser. Check XML syntax and get a line and column when the tool finds an error.",
     h1: "XML Formatter and Validator",
-    intro:
-      "This tool indents XML so a document's structure is visible, compresses it for transport, and validates it well enough to find the mistake. Unlike HTML, XML has no convention that lets a tool decide whitespace inside an element is unimportant — any character data may be significant — so only the whitespace between elements is touched.",
+    intro: "Check XML syntax before formatting or minifying a document. A reported line and column help you find mismatched tags or other syntax errors.",
     iconName: "FileCode2",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -617,16 +609,14 @@ export const FORMAT_TOOLS: Record<string, SeoToolConfig> = {
   "sql-formatter": {
     slug: "sql-formatter",
     name: "SQL Formatter",
-    title: "SQL Formatter — Readable Queries in Seconds",
-    description:
-      "Format SQL for readability with support for PostgreSQL, MySQL, SQLite and more. Runs entirely in your browser.",
+    title: "SQL Formatter — PostgreSQL, MySQL, SQLite & T-SQL",
+    description: "Format SQL queries online. Choose PostgreSQL, MySQL, SQLite, or T-SQL, then set indentation and keyword casing before copying the result.",
     h1: "SQL Formatter",
-    intro:
-      "This tool reindents SQL so a long query becomes readable — clauses on their own lines, joins aligned, nesting visible. It supports the dialect differences that matter, since PostgreSQL, MySQL and T-SQL disagree about quoting, parameter markers and a good deal of syntax, and a formatter using the wrong dialect will mangle what it does not recognise.",
+    intro: "Reindent SQL and optionally uppercase its keywords. Choose the dialect your database uses to preserve the right conventions for identifiers and parameters.",
     iconName: "Database",
     applicationCategory: "DeveloperApplication",
     features: [
-      "PostgreSQL, MySQL, SQLite, MariaDB, T-SQL and BigQuery dialects",
+      "PostgreSQL, MySQL, SQLite and T-SQL dialects",
       "Configurable indentation and keyword case",
       "Handles CTEs, window functions and subqueries",
       "Preserves string literals and comments",

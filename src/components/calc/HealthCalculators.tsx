@@ -180,14 +180,14 @@ export function CalorieCalculator() {
   const [cm, setCm] = useState("180");
   const [bodyFat, setBodyFat] = useState("15");
   const [activity, setActivity] = useState<string>("moderate");
-  const [weeklyChange, setWeeklyChange] = useState("-0.5");
+  const [weeklyChange, setWeeklyChange] = useState("0");
 
   const [protein, setProtein] = useState("30");
   const [carbs, setCarbs] = useState("40");
   const [fat, setFat] = useState("30");
 
   const bmr = useMemo(
-    () =>
+    () => Number(age) < 18 ? null :
       basalMetabolicRate({
         formula,
         sex,
@@ -204,7 +204,7 @@ export function CalorieCalculator() {
 
   const plan = useMemo(
     () =>
-      bmr !== null
+      bmr !== null && Number.isFinite(bmr) && bmr > 0
         ? energyPlan({ bmr, activityMultiplier: level.multiplier, weeklyChangeKg: change })
         : null,
     [bmr, level, change],
@@ -216,7 +216,7 @@ export function CalorieCalculator() {
     (Number.parseFloat(fat) || 0);
 
   const macros =
-    plan && macroTotal === 100
+    plan && plan.target >= 1000 && macroTotal === 100
       ? macroSplit(
           plan.target,
           Number.parseFloat(protein) || 0,
@@ -252,7 +252,7 @@ export function CalorieCalculator() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <NumberField label="Age" value={age} onChange={setAge} suffix="years" min={15} max={100} step={1} />
+        <NumberField label="Age" value={age} onChange={setAge} suffix="years" min={18} max={100} step={1} />
         <NumberField label="Weight" value={kg} onChange={setKg} suffix="kg" min={30} max={250} step={0.5} />
         <NumberField label="Height" value={cm} onChange={setCm} suffix="cm" min={120} max={230} step={1} />
       </div>
@@ -291,16 +291,16 @@ export function CalorieCalculator() {
         max={1}
         step={0.25}
         showSlider
-        hint="Negative to lose, positive to gain. 0.5 kg a week is a common sustainable rate."
+        hint="Use zero to estimate maintenance calories. A negative or positive figure adjusts the estimate."
       />
 
       {plan !== null ? (
         <>
           <PrimaryResult
             label="Daily calorie target"
-            value={`${formatNumber(Math.round(plan.target))} kcal`}
+            value={plan.target >= 1000 ? `${formatNumber(Math.round(plan.target))} kcal` : "Below the tool’s range"}
             sublabel={
-              change === 0
+              plan.target < 1000 ? "The modeled target is under 1,000 kcal/day." : change === 0
                 ? "to maintain your weight"
                 : `to ${change < 0 ? "lose" : "gain"} ${Math.abs(change)} kg a week`
             }
@@ -318,12 +318,11 @@ export function CalorieCalculator() {
 
           {isVeryLow && (
             <p className="rounded-custom-sm border border-red-200 bg-red-50 p-3 text-xs leading-relaxed text-red-700">
-              This target is below 1,200 kcal a day. Intakes at that level are difficult to
-              meet nutritional needs on and are generally recommended only under medical
-              supervision. Consider a smaller weekly change.
+              The modeled intake is very low. Speak with a qualified clinician or dietitian before using a low-calorie target.
             </p>
           )}
 
+          {plan.target >= 1000 && (
           <div className="border-t border-border-custom pt-4">
             <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-text-2">
               Macronutrient split
@@ -348,7 +347,10 @@ export function CalorieCalculator() {
               )
             )}
           </div>
+          )}
         </>
+      ) : Number(age) < 18 ? (
+        <p role="status" className="text-sm text-text-2">Enter an age of 18 or over to estimate adult calorie needs.</p>
       ) : (
         formula === "katch" && (
           <p className="text-sm text-text-2">
