@@ -108,8 +108,7 @@ export function buildSoftwareApplicationSchema(input: {
 }
 
 /**
- * FAQPage markup. This is what makes an answer eligible to be surfaced
- * directly in search results and quoted by AI answer engines.
+ * FAQPage markup for questions and answers also shown on the page.
  */
 export function buildFAQPageSchema(faqs: SchemaFAQ[], path: string) {
   return {

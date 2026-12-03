@@ -16,6 +16,7 @@ import {
   TakeawaysSection,
 } from "@/components/tool-page/sections";
 import { getCategoryThemeVars } from "@/lib/categories/theme";
+import { getToolPath } from "@/lib/categories/tool-path";
 import { getImageTool, getRelatedImageTools } from "@/lib/image/tools.config";
 import {
   buildBreadcrumbSchema,
@@ -41,7 +42,7 @@ export default function ImageToolPage({
 }) {
   const tool = getImageTool(slug);
   const related = getRelatedImageTools(slug);
-  const path = `/image-tools/${tool.slug}`;
+  const path = getToolPath({ slug: tool.slug, categorySlug: "image-tools" });
 
   const schema = [
     buildWebPageSchema({ name: tool.title, description: tool.description, path }),
@@ -148,7 +149,7 @@ export default function ImageToolPage({
                 {related.map((item) => (
                   <Link
                     key={item.slug}
-                    href={`/image-tools/${item.slug}`}
+                    href={getToolPath({ slug: item.slug, categorySlug: "image-tools" })}
                     className="group flex flex-col gap-3 rounded-custom-md border border-border-custom bg-bg p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-custom-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
                   >
                     <span

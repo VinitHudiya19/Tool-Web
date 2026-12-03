@@ -6,10 +6,10 @@
  * to be corrected in one place.
  */
 
-import { SITE_URL } from "@/lib/seo/schema";
+import { SITE_NAME, SITE_URL } from "@/lib/seo/schema";
 
 export const SITE = {
-  name: "QuickToolz",
+  name: SITE_NAME,
   /** Derived from SITE_URL so the canonical host is defined in exactly one place. */
   url: SITE_URL,
   domain: SITE_URL.replace(/^https?:\/\//, ""),
@@ -48,7 +48,7 @@ export const SITE = {
 } as const;
 
 /** ISO date these documents were last reviewed. Update when you edit them. */
-export const LEGAL_LAST_UPDATED = "2026-08-02";
+export const LEGAL_LAST_UPDATED = "2026-12-03";
 
 export function formatLegalDate(iso: string): string {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {

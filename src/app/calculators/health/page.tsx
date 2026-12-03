@@ -1,28 +1,12 @@
-import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { CATEGORIES_CONFIG } from "@/lib/categories.config";
 import CategoryPage from "@/components/category/CategoryPage";
 import { HEALTH_INDEX_FAQS } from "@/lib/calc/subcategory.faqs";
 
-export const metadata: Metadata = {
-  title: "Health Calculators — BMI & Calorie",
-  description: "Calculate your Body Mass Index (BMI), BMR, daily calorie needs, and macronutrients online. Free health calculators with instant results.",
-  alternates: {
-    canonical: "https://www.quicktoolz.tech/calculators/health",
-  },
-  openGraph: {
-    title: "Health Calculators — BMI & Calorie Calculator | QuickToolz",
-    description: "Calculate your Body Mass Index (BMI), BMR, daily calorie needs, and macronutrients online. Free health calculators with instant results.",
-    url: "https://www.quicktoolz.tech/calculators/health",
-    siteName: "QuickToolz",
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Health Calculators — BMI & Calorie Calculator | QuickToolz",
-    description: "Calculate your Body Mass Index (BMI), BMR, daily calorie needs, and macronutrients online. Free health calculators with instant results.",
-  },
-};
+const title = "Health Calculators — BMI & Daily Calories";
+const description = "Calculate adult BMI from weight and height, or estimate daily calorie needs from your activity level. See each tool’s inputs and limitations.";
+
+export const metadata = buildPageMetadata(title, description, "/calculators/health");
 
 export default function HealthCalculatorsPage() {
   return (
@@ -31,8 +15,13 @@ export default function HealthCalculatorsPage() {
         ...CATEGORIES_CONFIG["calculators"],
         faqs: HEALTH_INDEX_FAQS,
         h1: "Health Calculators",
-        title: "Health Calculators — BMI & Calorie Calculators",
-        shortDesc: "Estimate daily calorie intake, track body mass index (BMI), and monitor health metrics accurately.",
+        title,
+        description,
+        shortDesc: "Estimate adult body mass index or daily energy needs and review the assumptions used in the result.",
+        aboutHtml: `
+          <p>The <a href="/calculators/health/bmi-calculator">BMI calculator</a> uses weight and height. Its result is a screening measure and does not distinguish muscle from fat.</p>
+          <p>The <a href="/calculators/health/calorie-calculator">calorie calculator</a> also asks for age and activity level. The result is an estimate of daily energy needs, which can vary from person to person.</p>
+        `,
       }}
       path="/calculators/health"
       initialSubcategory="health"

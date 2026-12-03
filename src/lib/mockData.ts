@@ -8,7 +8,6 @@ export interface Tool {
   isPopular: boolean;
   collection: "calculators" | "developer" | "seo" | null;
   dateAdded: string; // YYYY-MM-DD
-  monthlyUses: string;
   isImplemented?: boolean;
 }
 
@@ -95,7 +94,40 @@ export const CATEGORIES: Category[] = [
 ];
 
 export const TOOLS: Tool[] = [
+  {
+    slug: "compress-image-to-100kb",
+    name: "Compress Image to 100 KB",
+    description: "Fit JPG, PNG or WebP uploads under a 100 KB limit with a verified JPEG or WebP download.",
+    category: "Image Tools",
+    categorySlug: "image-tools",
+    iconName: "ImageDown",
+    isPopular: false,
+    collection: null,
+    dateAdded: "2026-12-03",
+  },
+  {
+    slug: "data-converter",
+    name: "Data Storage Converter",
+    description: "Convert bytes, KB, MB, GB and TB, or calculate binary KiB, MiB and GiB values.",
+    category: "Developer Tools",
+    categorySlug: "developer-tools",
+    iconName: "Database",
+    isPopular: false,
+    collection: "developer",
+    dateAdded: "2026-12-03",
+  },
   // Calculators
+  {
+    slug: "gst-calculator",
+    name: "GST Calculator",
+    description: "Add or remove Indian GST and calculate CGST and SGST or UTGST, or IGST.",
+    category: "Calculators",
+    categorySlug: "calculators/finance",
+    iconName: "Percent",
+    isPopular: false,
+    collection: "calculators",
+    dateAdded: "2026-12-03",
+  },
   {
     slug: "typing-test",
     name: "Typing Test",
@@ -106,7 +138,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "calculators",
     dateAdded: "2026-06-23",
-    monthlyUses: "32.4K uses/mo",
   },
   {
     slug: "emi-calculator",
@@ -118,7 +149,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "calculators",
     dateAdded: "2026-06-21",
-    monthlyUses: "28.5K uses/mo",
   },
   {
     slug: "loan-calculator",
@@ -130,7 +160,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "calculators",
     dateAdded: "2026-06-21",
-    monthlyUses: "16.4K uses/mo",
   },
   {
     slug: "bmi-calculator",
@@ -142,7 +171,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "calculators",
     dateAdded: "2026-06-23",
-    monthlyUses: "22.4K uses/mo",
   },
   {
     slug: "calorie-calculator",
@@ -154,7 +182,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "calculators",
     dateAdded: "2026-06-23",
-    monthlyUses: "18.6K uses/mo",
   },
   {
     slug: "gpa-calculator",
@@ -166,7 +193,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "calculators",
     dateAdded: "2026-06-23",
-    monthlyUses: "20.1K uses/mo",
   },
   {
     slug: "cgpa-calculator",
@@ -178,7 +204,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "calculators",
     dateAdded: "2026-06-23",
-    monthlyUses: "24.2K uses/mo",
   },
   {
     slug: "age-calculator",
@@ -190,7 +215,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "calculators",
     dateAdded: "2026-03-10",
-    monthlyUses: "12.4K uses/mo",
   },
   {
     slug: "sip-calculator",
@@ -202,7 +226,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "calculators",
     dateAdded: "2026-04-12",
-    monthlyUses: "8.2K uses/mo",
   },
   {
     slug: "compound-interest-calculator",
@@ -214,7 +237,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "calculators",
     dateAdded: "2026-06-21",
-    monthlyUses: "9.5K uses/mo",
   },
   {
     slug: "retirement-calculator",
@@ -226,7 +248,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "calculators",
     dateAdded: "2026-06-24",
-    monthlyUses: "11.2K uses/mo",
   },
   {
     slug: "swp-calculator",
@@ -238,7 +259,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "calculators",
     dateAdded: "2026-06-24",
-    monthlyUses: "12.4K uses/mo",
   },
   {
     slug: "net-worth-calculator",
@@ -250,7 +270,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "calculators",
     dateAdded: "2026-06-24",
-    monthlyUses: "15.6K uses/mo",
   },
   {
     slug: "break-even-calculator",
@@ -262,7 +281,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "calculators",
     dateAdded: "2026-06-24",
-    monthlyUses: "14.2K uses/mo",
   },
   {
     slug: "percentage-calculator",
@@ -274,7 +292,6 @@ export const TOOLS: Tool[] = [
     isPopular: false,
     collection: "calculators",
     dateAdded: "2026-06-18",
-    monthlyUses: "4.5K uses/mo",
     isImplemented: false,
   },
 
@@ -289,7 +306,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-06-25",
-    monthlyUses: "28.4K uses/mo",
     isImplemented: true,
   },
   {
@@ -302,7 +318,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-06-26",
-    monthlyUses: "31.2K uses/mo",
     isImplemented: true,
   },
   {
@@ -315,7 +330,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-06-27",
-    monthlyUses: "42.8K uses/mo",
     isImplemented: true,
   },
   {
@@ -328,7 +342,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-06-28",
-    monthlyUses: "22.1K uses/mo",
     isImplemented: true,
   },
   {
@@ -341,7 +354,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-06-29",
-    monthlyUses: "35.6K uses/mo",
     isImplemented: true,
   },
   {
@@ -354,7 +366,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-06-30",
-    monthlyUses: "48.2K uses/mo",
     isImplemented: true,
   },
   {
@@ -367,7 +378,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-07-01",
-    monthlyUses: "51.8K uses/mo",
     isImplemented: true,
   },
   {
@@ -380,7 +390,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-07-02",
-    monthlyUses: "39.4K uses/mo",
     isImplemented: true,
   },
   {
@@ -393,7 +402,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-07-03",
-    monthlyUses: "44.1K uses/mo",
     isImplemented: true,
   },
   {
@@ -406,7 +414,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-07-04",
-    monthlyUses: "41.6K uses/mo",
     isImplemented: true,
   },
   {
@@ -419,7 +426,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-07-05",
-    monthlyUses: "47.3K uses/mo",
     isImplemented: true,
   },
   {
@@ -432,7 +438,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-07-06",
-    monthlyUses: "56.4K uses/mo",
     isImplemented: true,
   },
   {
@@ -445,7 +450,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-07-07",
-    monthlyUses: "62.1K uses/mo",
     isImplemented: true,
   },
   {
@@ -458,7 +462,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-07-08",
-    monthlyUses: "59.8K uses/mo",
     isImplemented: true,
   },
   {
@@ -471,7 +474,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-07-09",
-    monthlyUses: "38.5K uses/mo",
     isImplemented: true,
   },
   {
@@ -484,7 +486,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-07-10",
-    monthlyUses: "54.2K uses/mo",
     isImplemented: true,
   },
   {
@@ -497,7 +498,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-07-11",
-    monthlyUses: "71.9K uses/mo",
     isImplemented: true,
   },
   {
@@ -510,7 +510,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-07-12",
-    monthlyUses: "83.4K uses/mo",
     isImplemented: true,
   },
   {
@@ -523,7 +522,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-07-13",
-    monthlyUses: "67.8K uses/mo",
     isImplemented: true,
   },
   {
@@ -536,7 +534,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-07-14",
-    monthlyUses: "79.1K uses/mo",
     isImplemented: true,
   },
   {
@@ -544,12 +541,11 @@ export const TOOLS: Tool[] = [
     name: "ROI Calculator",
     description: "Calculate Return on Investment, annualized gains, and marketing ROAS with interactive growth charts.",
     category: "Calculators",
-    categorySlug: "calculators",
+    categorySlug: "calculators/finance",
     iconName: "TrendingUp",
     isPopular: true,
     collection: "calculators",
     dateAdded: "2026-07-15",
-    monthlyUses: "88.4K uses/mo",
     isImplemented: true,
   },
   {
@@ -557,12 +553,11 @@ export const TOOLS: Tool[] = [
     name: "Profit Margin Calculator",
     description: "Calculate gross, operating, and net profit margins alongside markup percentage breakdowns.",
     category: "Calculators",
-    categorySlug: "calculators",
+    categorySlug: "calculators/finance",
     iconName: "PieChart",
     isPopular: true,
     collection: "calculators",
     dateAdded: "2026-07-16",
-    monthlyUses: "92.1K uses/mo",
     isImplemented: true,
   },
   {
@@ -575,7 +570,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-07-17",
-    monthlyUses: "104.5K uses/mo",
     isImplemented: true,
   },
   {
@@ -588,7 +582,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-07-18",
-    monthlyUses: "73.2K uses/mo",
     isImplemented: true,
   },
   {
@@ -601,7 +594,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-07-19",
-    monthlyUses: "81.9K uses/mo",
     isImplemented: true,
   },
   {
@@ -614,7 +606,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-02-01",
-    monthlyUses: "38.1K uses/mo",
     isImplemented: false,
   },
   {
@@ -627,7 +618,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-05-18",
-    monthlyUses: "24.6K uses/mo",
     isImplemented: false,
   },
   {
@@ -640,7 +630,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "developer",
     dateAdded: "2026-05-20",
-    monthlyUses: "18.9K uses/mo",
     isImplemented: false,
   },
   {
@@ -653,7 +642,6 @@ export const TOOLS: Tool[] = [
     isPopular: false,
     collection: null,
     dateAdded: "2026-06-19",
-    monthlyUses: "5.2K uses/mo",
     isImplemented: false,
   },
 
@@ -668,7 +656,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "seo",
     dateAdded: "2026-01-15",
-    monthlyUses: "14.2K uses/mo",
   },
   {
     slug: "faq-schema-generator",
@@ -680,7 +667,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "seo",
     dateAdded: "2026-06-18",
-    monthlyUses: "8.4K uses/mo",
   },
   {
     slug: "breadcrumb-schema-generator",
@@ -692,7 +678,6 @@ export const TOOLS: Tool[] = [
     isPopular: false,
     collection: "seo",
     dateAdded: "2026-06-19",
-    monthlyUses: "6.1K uses/mo",
   },
   {
     slug: "meta-title-generator",
@@ -704,7 +689,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "seo",
     dateAdded: "2026-06-20",
-    monthlyUses: "11.2K uses/mo",
   },
   {
     slug: "meta-description-generator",
@@ -716,7 +700,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "seo",
     dateAdded: "2026-06-21",
-    monthlyUses: "14.5K uses/mo",
   },
   {
     slug: "open-graph-generator",
@@ -728,7 +711,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "seo",
     dateAdded: "2026-06-23",
-    monthlyUses: "16.8K uses/mo",
   },
   {
     slug: "twitter-card-generator",
@@ -740,7 +722,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "seo",
     dateAdded: "2026-06-23",
-    monthlyUses: "12.4K uses/mo",
   },
   {
     slug: "robots-txt-generator",
@@ -752,7 +733,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "seo",
     dateAdded: "2026-05-02",
-    monthlyUses: "9.8K uses/mo",
   },
   {
     slug: "meta-tag-generator",
@@ -764,7 +744,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "seo",
     dateAdded: "2026-05-10",
-    monthlyUses: "11.5K uses/mo",
     isImplemented: false,
   },
   {
@@ -777,7 +756,6 @@ export const TOOLS: Tool[] = [
     isPopular: false,
     collection: null,
     dateAdded: "2026-06-20",
-    monthlyUses: "6.4K uses/mo",
   },
   {
     slug: "canonical-tag-checker",
@@ -789,7 +767,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: "seo",
     dateAdded: "2026-06-23",
-    monthlyUses: "7.8K uses/mo",
   },
 
   // Data Tools
@@ -803,7 +780,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-04-18",
-    monthlyUses: "7.8K uses/mo",
     isImplemented: false,
   },
   
@@ -818,7 +794,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-03-25",
-    monthlyUses: "15.3K uses/mo",
   },
   {
     slug: "case-converter",
@@ -830,7 +805,6 @@ export const TOOLS: Tool[] = [
     isPopular: false,
     collection: null,
     dateAdded: "2026-06-12",
-    monthlyUses: "6.1K uses/mo",
   },
   {
     slug: "character-counter",
@@ -842,7 +816,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-06-21",
-    monthlyUses: "12.4K uses/mo",
   },
   {
     slug: "merge-pdf",
@@ -854,7 +827,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-06-21",
-    monthlyUses: "24.5K uses/mo",
   },
   {
     slug: "split-pdf",
@@ -866,7 +838,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-06-21",
-    monthlyUses: "19.8K uses/mo",
   },
   {
     slug: "pdf-to-jpg",
@@ -878,7 +849,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-06-22",
-    monthlyUses: "22.1K uses/mo",
   },
   {
     slug: "jpg-to-pdf",
@@ -890,7 +860,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-06-23",
-    monthlyUses: "15.3K uses/mo",
   },
   {
     slug: "extract-pdf-pages",
@@ -902,7 +871,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-07-10",
-    monthlyUses: "18.2K uses/mo",
     isImplemented: true,
   },
   {
@@ -915,7 +883,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-07-10",
-    monthlyUses: "16.4K uses/mo",
     isImplemented: true,
   },
   {
@@ -928,7 +895,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-07-10",
-    monthlyUses: "22.5K uses/mo",
     isImplemented: true,
   },
   {
@@ -941,7 +907,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-07-10",
-    monthlyUses: "14.8K uses/mo",
     isImplemented: true,
   },
   {
@@ -954,7 +919,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-07-10",
-    monthlyUses: "32.1K uses/mo",
     isImplemented: true,
   },
   {
@@ -967,7 +931,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-07-10",
-    monthlyUses: "45.2K uses/mo",
     isImplemented: true,
   },
   // Image Tools
@@ -981,7 +944,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-06-24",
-    monthlyUses: "28.5K uses/mo",
   },
   {
     slug: "image-resizer",
@@ -993,7 +955,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-06-24",
-    monthlyUses: "24.2K uses/mo",
   },
   {
     slug: "image-converter",
@@ -1005,7 +966,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-06-24",
-    monthlyUses: "18.4K uses/mo",
   },
   {
     slug: "image-cropper",
@@ -1017,7 +977,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-07-20",
-    monthlyUses: "38.2K uses/mo",
     isImplemented: true,
   },
   {
@@ -1030,7 +989,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-07-21",
-    monthlyUses: "29.4K uses/mo",
     isImplemented: true,
   },
   {
@@ -1043,7 +1001,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-07-22",
-    monthlyUses: "31.9K uses/mo",
     isImplemented: true,
   },
   {
@@ -1056,7 +1013,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-07-23",
-    monthlyUses: "47.5K uses/mo",
     isImplemented: true,
   },
   {
@@ -1069,7 +1025,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-07-24",
-    monthlyUses: "34.1K uses/mo",
     isImplemented: true,
   },
   {
@@ -1082,7 +1037,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-07-25",
-    monthlyUses: "52.8K uses/mo",
     isImplemented: true,
   },
   {
@@ -1095,7 +1049,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-07-26",
-    monthlyUses: "41.2K uses/mo",
     isImplemented: true,
   },
   {
@@ -1108,7 +1061,6 @@ export const TOOLS: Tool[] = [
     isPopular: true,
     collection: null,
     dateAdded: "2026-07-27",
-    monthlyUses: "44.6K uses/mo",
     isImplemented: true,
   }
 ];

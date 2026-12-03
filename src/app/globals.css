@@ -197,3 +197,10 @@
   animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+
+.home-hero {
+  background:
+    radial-gradient(ellipse at 80% 26%, #e7e8ff 0, transparent 54%),
+    radial-gradient(circle, #cbd2e885 1px, transparent 1px) 0 0 / 22px 22px,
+    #f7f9ff;
+}

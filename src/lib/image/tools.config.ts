@@ -20,9 +20,9 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
     applicationCategory: "MultimediaApplication",
     features: [
       "Batch compression",
-      "Quality slider with live preview",
+      "Adjustable quality or maximum file size",
       "Before and after size comparison",
-      "Optional resizing",
+      "Automatic resizing in file size mode",
     ],
     steps: [
       {
@@ -30,8 +30,8 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
         text: "Drop in one or many. JPG, PNG, WebP, AVIF, GIF and BMP are all accepted.",
       },
       {
-        name: "Choose a quality level",
-        text: "80% is the usual sweet spot for photos. Lower it further if the file still needs to be smaller.",
+        name: "Choose a quality level or file size limit",
+        text: "Choose quality to control the amount of compression. For a strict upload cap, set a maximum size and choose JPEG or WebP.",
       },
       {
         name: "Compare the result",
@@ -160,7 +160,46 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
           "No. Decoding and re-encoding happen in your browser using the canvas API, so the images never leave your device and no account is needed.",
       },
     ],
-    relatedSlugs: ["image-converter", "image-resizer", "webp-converter", "avif-converter"],
+    relatedSlugs: ["compress-image-to-100kb", "image-resizer", "image-converter", "webp-converter"],
+  },
+
+  "compress-image-to-100kb": {
+    slug: "compress-image-to-100kb",
+    name: "Compress Image to 100 KB",
+    title: "Compress Image to 100 KB — Free JPG & WebP Tool",
+    description: "Make an image 100 KB or smaller. Upload a JPG, PNG or WebP, check the output size, and download a JPEG or WebP right in your browser.",
+    h1: "Compress Image to 100 KB",
+    intro: "Reduce an image to 100 KB or smaller for a form, email, or upload. The tool checks the encoded file size before offering the download and may resize the image when reducing quality alone cannot meet the limit.",
+    iconName: "ImageDown",
+    applicationCategory: "MultimediaApplication",
+    features: ["100 KB limit preselected", "Verified output size", "JPEG and WebP output", "Batch downloads"],
+    steps: [
+      { name: "Add an image", text: "Choose the original photo or screenshot. You can add several images to apply the limit to each one." },
+      { name: "Check the format and limit", text: "The maximum is set to 100 KB. Choose JPEG for a JPG-only form or WebP if the destination supports it and you need transparency." },
+      { name: "Compress and check the result", text: "Review the new file size and dimensions. Zoom in on text or faces before using the download." },
+    ],
+    examples: [
+      { title: "Photo for an application form", input: "A large phone photo with a 100 KB upload cap and JPG required", output: "A JPEG at or below 100,000 bytes when the tool can meet the limit", explanation: "Check the form’s minimum dimensions and make sure facial detail stays clear." },
+      { title: "Screenshot with transparent areas", input: "A PNG with transparency and a 100 KB limit", output: "A WebP file with transparency if the selected browser supports WebP export", explanation: "Choose JPEG only if the site requires it. JPEG fills transparent areas with white." },
+    ],
+    benefits: [
+      { title: "A checked limit", description: "The tool measures the actual output bytes. If it cannot meet the limit, it shows an error before offering a download." },
+      { title: "Results for each image", description: "Compare each file’s size and dimensions, then download the images individually or as a ZIP." },
+    ],
+    limitations: [
+      "Some forms specify minimum dimensions as well as a file size cap. Check the displayed width and height before uploading.",
+      "Large reductions can make small text or fine detail softer. Keep the source file so you can try other settings.",
+      "Animated input becomes a still image. The target-size feature exports JPEG or WebP.",
+    ],
+    keyTakeaways: ["The limit is 100,000 bytes per image by default.", "Check the output format and dimensions against the upload form."],
+    faqs: [
+      { id: "exact-size", question: "Will the file be exactly 100 KB?", answer: "The result can be any size up to 100,000 bytes. A smaller file leaves room under the upload cap." },
+      { id: "kb-kib", question: "Is 100 KB the same as 100 KiB?", answer: "100 KB is 100,000 bytes. 100 KiB is 102,400 bytes. A file below the stricter 100,000-byte limit fits either cap." },
+      { id: "source-format", question: "Can I compress a PNG for a JPG-only form?", answer: "Yes. Add the PNG and select JPEG. Transparent areas are filled with white." },
+      { id: "dimensions", question: "Will the original image dimensions stay the same?", answer: "The tool first adjusts JPEG or WebP quality at the original dimensions. It scales the image down if the file still exceeds the limit." },
+      { id: "privacy", question: "Where does image compression happen?", answer: "Your browser processes and downloads the image on your device." },
+    ],
+    relatedSlugs: ["image-compressor", "image-resizer", "image-converter", "webp-converter"],
   },
 
   "image-converter": {

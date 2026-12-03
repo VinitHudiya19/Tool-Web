@@ -246,9 +246,9 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
           "Add as many questions as your page genuinely has. Nothing is capped or gated.",
       },
       {
-        title: "Answer-engine ready",
+        title: "Matches your FAQ content",
         description:
-          "The same clean question-and-answer structure that search engines read is what AI answer engines quote from.",
+          "Each question and its visible answer are paired in the generated markup.",
       },
       {
         title: "Private",
@@ -279,7 +279,7 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
         id: "still-worth-it",
         question: "Is FAQ schema still worth adding in 2026?",
         answer:
-          "Yes, though for different reasons than before. Google restricted FAQ rich results to authoritative government and health sites in 2023, so expect no expanded listing. The markup still helps search engines and AI answer engines parse the page reliably.",
+          "Google retired FAQ rich results in May 2026. Use FAQPage markup when you need a machine-readable version of questions and answers already visible on the page.",
       },
       {
         id: "must-be-visible",
@@ -498,7 +498,7 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
     name: "Meta Title Generator",
     title: "Meta Title Generator — SEO Title Tag Tool",
     description:
-      "Generate SEO title tags from your keyword and see exactly where Google truncates each one, measured in pixels rather than characters.",
+      "Draft SEO title tags from a keyword and compare their estimated display widths in a search preview. Copy a draft and tailor it to your page.",
     h1: "Meta Title Generator",
     intro:
       "A meta title, or title tag, is the clickable headline shown for your page in search results. This tool generates title options from your keyword and measures each one in pixels — which is how Google actually decides where to cut a title, not by counting characters. Titles that fit are marked; ones that will be truncated show where the cut falls.",

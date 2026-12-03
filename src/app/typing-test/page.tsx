@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import Link from "next/link";
 import { AlertCircle, Check, ChevronRight } from "lucide-react";
 
@@ -8,7 +8,6 @@ import JsonLd from "@/components/seo/JsonLd";
 import CategoryFaq from "@/components/category/CategoryFaq";
 import { ToolIcon } from "@/components/ui/ToolCard";
 import {
-  absoluteUrl,
   buildBreadcrumbSchema,
   buildFAQPageSchema,
   buildHowToSchema,
@@ -32,24 +31,7 @@ const TITLE = "Typing Test — Free Online WPM Speed Test";
 const DESCRIPTION =
   "Test your typing speed and accuracy free. Get WPM, accuracy, consistency and a per-second speed chart. Works on desktop and mobile, no sign-up.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: absoluteUrl(PATH) },
-  openGraph: {
-    title: `${TITLE} | QuickToolz`,
-    description: DESCRIPTION,
-    url: absoluteUrl(PATH),
-    siteName: "QuickToolz",
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${TITLE} | QuickToolz`,
-    description: DESCRIPTION,
-  },
-};
+export const metadata = buildPageMetadata(TITLE, DESCRIPTION, PATH);
 
 export default function TypingTestPage() {
   // Related tools come from the registry so these links cannot rot.

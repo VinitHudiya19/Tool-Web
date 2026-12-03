@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Search, X } from "lucide-react";
 
 import ToolCard from "@/components/ui/ToolCard";
+import { searchTools } from "@/lib/categories/search";
 import type { Tool } from "@/lib/mockData";
 
 export interface ToolGroup {
@@ -19,8 +20,8 @@ export interface ToolGroup {
  * The groups are passed in already built on the server, so the full directory
  * is in the initial HTML and this island only narrows what is displayed.
  */
-export default function AllToolsExplorer({ groups }: { groups: ToolGroup[] }) {
-  const [query, setQuery] = useState("");
+export default function AllToolsExplorer({ groups, initialQuery }: { groups: ToolGroup[]; initialQuery: string }) {
+  const [query, setQuery] = useState(initialQuery);
 
   const totalTools = useMemo(
     () => groups.reduce((sum, group) => sum + group.tools.length, 0),
@@ -34,12 +35,7 @@ export default function AllToolsExplorer({ groups }: { groups: ToolGroup[] }) {
     return groups
       .map((group) => ({
         ...group,
-        tools: group.tools.filter(
-          (tool) =>
-            tool.name.toLowerCase().includes(search) ||
-            tool.description.toLowerCase().includes(search) ||
-            tool.category.toLowerCase().includes(search),
-        ),
+        tools: searchTools(group.tools, search),
       }))
       .filter((group) => group.tools.length > 0);
   }, [groups, query]);

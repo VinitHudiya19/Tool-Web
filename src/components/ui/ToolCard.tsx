@@ -1,13 +1,205 @@
 import Link from "next/link";
-import * as Icons from "lucide-react";
+import {
+  ArrowRight,
+  HelpCircle,
+  Activity,
+  AlignHorizontalDistributeCenter,
+  AlignLeft,
+  AppWindow,
+  ArrowRightLeft,
+  Banknote,
+  Barcode,
+  Binary,
+  BookOpen,
+  Braces,
+  Briefcase,
+  Calculator,
+  Calendar,
+  CalendarClock,
+  ChevronsRight,
+  Clock,
+  Code,
+  Code2,
+  Crop,
+  Database,
+  Edit,
+  EyeOff,
+  FileArchive,
+  FileCode,
+  FileCode2,
+  FileDiff,
+  FileImage,
+  FileJson,
+  FileOutput,
+  FileSignature,
+  FileSpreadsheet,
+  FileText,
+  FilterX,
+  Fingerprint,
+  Flame,
+  GitCompare,
+  Globe,
+  GraduationCap,
+  Grid,
+  Hash,
+  Heading,
+  Image,
+  ImageDown,
+  ImagePlus,
+  Images,
+  Key,
+  Keyboard,
+  Landmark,
+  Layout,
+  LayoutGrid,
+  Link as LinkIcon,
+  Link2,
+  ListFilter,
+  Lock,
+  Map,
+  Merge,
+  MessageCircleQuestion,
+  Minimize2,
+  Network,
+  Palette,
+  PenLine,
+  Percent,
+  PieChart,
+  PiggyBank,
+  Pipette,
+  QrCode,
+  Receipt,
+  ReceiptText,
+  Repeat,
+  Scale,
+  Scaling,
+  ScanBarcode,
+  Scissors,
+  Search,
+  Settings,
+  Share2,
+  ShieldAlert,
+  ShieldOff,
+  Sparkles,
+  Stamp,
+  TableProperties,
+  Terminal,
+  Trash2,
+  TreePine,
+  TrendingDown,
+  TrendingUp,
+  Type,
+  Umbrella,
+  Unlock,
+  Wallet,
+  Wand2,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
+import { getToolPath } from "@/lib/categories/tool-path";
+
+const icons: Record<string, LucideIcon> = {
+  Activity,
+  AlignHorizontalDistributeCenter,
+  AlignLeft,
+  AppWindow,
+  ArrowRightLeft,
+  Banknote,
+  Barcode,
+  Binary,
+  BookOpen,
+  Braces,
+  Briefcase,
+  Calculator,
+  Calendar,
+  CalendarClock,
+  ChevronsRight,
+  Clock,
+  Code,
+  Code2,
+  Crop,
+  Database,
+  Edit,
+  EyeOff,
+  FileArchive,
+  FileCode,
+  FileCode2,
+  FileDiff,
+  FileImage,
+  FileJson,
+  FileOutput,
+  FileSignature,
+  FileSpreadsheet,
+  FileText,
+  FilterX,
+  Fingerprint,
+  Flame,
+  GitCompare,
+  Globe,
+  GraduationCap,
+  Grid,
+  Hash,
+  Heading,
+  Image,
+  ImageDown,
+  ImagePlus,
+  Images,
+  Key,
+  Keyboard,
+  Landmark,
+  Layout,
+  LayoutGrid,
+  Link: LinkIcon,
+  Link2,
+  ListFilter,
+  Lock,
+  Map,
+  Merge,
+  MessageCircleQuestion,
+  Minimize2,
+  Network,
+  Palette,
+  PenLine,
+  Percent,
+  PieChart,
+  PiggyBank,
+  Pipette,
+  QrCode,
+  Receipt,
+  ReceiptText,
+  Repeat,
+  Scale,
+  Scaling,
+  ScanBarcode,
+  Scissors,
+  Search,
+  Settings,
+  Share2,
+  ShieldAlert,
+  ShieldOff,
+  Sparkles,
+  Stamp,
+  TableProperties,
+  Terminal,
+  Trash2,
+  TreePine,
+  TrendingDown,
+  TrendingUp,
+  Twitter: Share2,
+  Type,
+  Umbrella,
+  Unlock,
+  Wallet,
+  Wand2,
+  Zap,
+};
 
 /** Resolves a Lucide icon by name, falling back when the name is unknown. */
 export function ToolIcon({ name, size = 20 }: { name: string; size?: number }) {
-  const icons = Icons as unknown as Record<string, Icons.LucideIcon | undefined>;
   const IconComponent = icons[name];
 
   if (!IconComponent) {
-    return <Icons.HelpCircle size={size} />;
+    return <HelpCircle size={size} />;
   }
   return <IconComponent size={size} />;
 }
@@ -21,11 +213,6 @@ interface ToolCardProps {
   iconName: string;
   compact?: boolean;
   showBadge?: boolean;
-  /**
-   * Real usage figure, when one is available. Omitted rather than invented —
-   * the design system forbids placeholder statistics.
-   */
-  monthlyUses?: string;
 }
 
 const CATEGORY_STYLE_MAP: Record<
@@ -114,7 +301,6 @@ export default function ToolCard({
   iconName,
   compact = false,
   showBadge = false,
-  monthlyUses,
 }: ToolCardProps) {
   const styles = CATEGORY_STYLE_MAP[categorySlug] || CATEGORY_STYLE_MAP[categorySlug.split("/")[0]] || {
     bg: "bg-slate-50",
@@ -128,7 +314,8 @@ export default function ToolCard({
 
   return (
     <Link
-      href={slug === "typing-test" ? "/typing-test" : `/${categorySlug}/${slug}`}
+      href={getToolPath({ slug, categorySlug })}
+      prefetch={false}
       className={`group relative flex flex-col justify-between h-full border border-border-custom bg-bg rounded-custom-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-custom-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 ${
         styles.hoverBorder
       } ${compact ? "p-4 gap-3" : "p-7 gap-5"}`}
@@ -165,8 +352,7 @@ export default function ToolCard({
           {category}
         </span>
         <div className="flex items-center gap-1 text-[12px] text-text-2 group-hover:text-primary transition-colors font-medium">
-          {monthlyUses && <span>{monthlyUses}</span>}
-          <Icons.ArrowRight size={14} className="transform transition-transform group-hover:translate-x-0.5 duration-200" />
+          <ArrowRight size={14} className="transform transition-transform group-hover:translate-x-0.5 duration-200" />
         </div>
       </div>
     </Link>

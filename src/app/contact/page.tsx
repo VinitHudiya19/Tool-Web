@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import Link from "next/link";
 
 import Header from "@/components/ui/Header";
@@ -19,24 +19,7 @@ import { ChevronRight } from "lucide-react";
 const PATH = "/contact";
 const DESCRIPTION = `Contact ${SITE.name} about a bug, a tool request, a privacy question or advertising. We reply within ${SITE.responseTimeDays}.`;
 
-export const metadata: Metadata = {
-  title: "Contact Us — Report a Bug or Request a Tool",
-  description: DESCRIPTION,
-  alternates: { canonical: `${SITE.url}${PATH}` },
-  openGraph: {
-    title: `Contact Us | ${SITE.name}`,
-    description: DESCRIPTION,
-    url: `${SITE.url}${PATH}`,
-    siteName: SITE.name,
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary",
-    title: `Contact Us | ${SITE.name}`,
-    description: DESCRIPTION,
-  },
-};
+export const metadata = buildPageMetadata("Contact Us — Report a Bug or Request a Tool", DESCRIPTION, PATH);
 
 const FAQS = [
   {

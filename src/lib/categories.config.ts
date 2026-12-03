@@ -90,101 +90,101 @@ export const CATEGORIES_CONFIG: Record<string, CategoryConfig> = {
     slug: "seo-tools",
     name: "SEO Tools",
     title: "SEO Tools — Schema Markup & Meta Tags",
-    description: "Boost your website search visibility with our free structured data schema generators, meta tag optimizers, and crawlability tools.",
+    description: "Generate JSON-LD, preview title tags and meta descriptions, check canonical URLs, and create robots.txt or XML sitemaps. Free SEO tools.",
     h1: "SEO Tools",
-    shortDesc: "Optimize your site for search crawlers and generative engines. Create valid JSON-LD schemas and meta tag descriptions instantly.",
+    shortDesc: "Create JSON-LD and metadata, preview search snippets and social cards, or check how a public URL declares its canonical.",
     color: "amber",
     iconName: "Search",
     subcategories: [],
     aboutHtml: `
-      <p>Search Engine Optimization (SEO) tools are specialized web utilities that help website owners, developers, and marketers audit and improve their site's visibility on search results. In the era of Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO), having structured data and clear meta descriptions is vital for ensuring your pages are crawled, indexed, and cited by search engines like Google and AI systems like Gemini.</p>
-      <p>Our SEO suite focuses on giving you exact, standard-compliant markup and metadata code. Generate nested FAQ schemas, format breadcrumb lists, check canonical tags, and simulate social media snippets in real time.</p>
+      <p>These SEO tools help you prepare and review the tags and files that describe a website. Check which canonical URL a page declares, generate an XML sitemap from a list of URLs, or build JSON-LD for content such as articles and products.</p>
+      <p>Use the title and description previews to compare wording before you publish. Google can use other text from the page to generate the title link and snippet for a particular search.</p>
     `,
     benefits: [
       {
-        title: "Valid Schema Generation",
-        description: "Generate structured data schemas in standard JSON-LD formats that pass the Google Rich Results Test.",
+        title: "Generate JSON-LD",
+        description: "Choose a schema type that matches the visible content of your page and copy the generated markup.",
       },
       {
-        title: "Google SERP Simulator",
-        description: "Preview how your meta title and description will actually look on search result pages before publishing.",
+        title: "Preview your metadata",
+        description: "Compare title and description drafts in an approximate search preview, or check how social cards lay out.",
       },
       {
-        title: "Crawlability Protection",
-        description: "Validate robots.txt, build sitemaps, and check canonical links to prevent duplicate indexing issues.",
+        title: "Check crawl signals",
+        description: "Inspect a canonical tag and build XML sitemaps or robots.txt rules for public pages.",
       },
     ],
     faqs: [
       {
-        question: "What is a JSON-LD schema?",
-        answer: "JSON-LD (JavaScript Object Notation for Linked Data) is the schema format recommended by Google to provide structured information about a page's content, enabling rich search snippets.",
+        question: "What is JSON-LD?",
+        answer: "JSON-LD is a structured data format. It lets you describe content such as an article, a product, or a breadcrumb trail using named properties.",
       },
       {
-        question: "Do these SEO tools require registration?",
-        answer: "No. All tools are completely free, open, and instantly usable without creating an account or paying fees.",
+        question: "What does the canonical tag checker report?",
+        answer: "It fetches the public page URL you enter and reports its declared canonical URL, redirect path, and any canonical tag issues it can detect.",
       },
       {
-        question: "How do I add schema markup to my website?",
-        answer: "Generate the schema using our tools, copy the JSON-LD script code block, and paste it directly into the HTML <head> section of your web page.",
+        question: "Can an SEO preview show my exact Google snippet?",
+        answer: "The preview estimates how the title and description might fit. Google chooses what to display based on the page and the search query.",
       },
       {
-        question: "Will these tools work for blogs, local businesses, and products?",
-        answer: "Yes, our Schema Generator supports 14 different schema types including Article, Product, LocalBusiness, FAQPage, Event, and Organization.",
+        question: "Does Google still show FAQ rich results?",
+        answer: "Google retired FAQ rich results in May 2026. You can still publish useful questions and answers on the page and use FAQPage markup for consumers that support it.",
       },
       {
-        question: "Why are meta tags important?",
-        answer: "Meta tags (titles and descriptions) tell search engines what your page is about and serve as the clickable headings and snippets that draw users from search result pages.",
+        question: "Should XML sitemaps contain redirects?",
+        answer: "Include the preferred, indexable URLs you want search engines to discover. List the destination URL when a page has permanently moved.",
       },
     ],
   },
   "developer-tools": {
     slug: "developer-tools",
     name: "Developer Tools",
-    title: "Developer Tools — Format, Decode & Convert",
-    description: "Format raw JSON files, inspect JSON Web Tokens, parse complex cron schedules, and test regular expressions entirely in your browser.",
+    title: "Free Developer Tools — Format Code, Convert Data",
+    description: "Format HTML, CSS, JavaScript and SQL, compare JSON, convert CSV, or encode Base64. Use free developer tools in your browser.",
     h1: "Developer Tools",
-    shortDesc: "An array of client-side developer utilities designed to make formatting, debugging, parsing, and testing strings hassle-free.",
+    shortDesc: "Format code, inspect JSON, convert data, and generate QR codes in your browser.",
     color: "purple",
     iconName: "Code",
     subcategories: [],
     aboutHtml: `
-      <p>Developer tools are utility programs that aid software engineers in writing, debugging, formatting, and analyzing data and code. Instead of opening a heavy IDE or writing script snippets, developer utilities provide web-based playgrounds for testing regex patterns, decoding auth tokens (JWT), formatting JSON arrays, or inspecting cron expressions.</p>
-      <p>To support a secure developer workflow, all processing is performed locally on the client-side. Your secrets, database keys, and JWT payloads are never sent over the network, keeping your credentials safe and isolated.</p>
+      <p>Developer tools help you inspect, format, and convert code and data. Use the JSON Viewer to expand nested data or JSON Compare to see what changed between two versions.</p>
+      <p>Use the code formatters to reindent HTML, CSS, JavaScript, SQL, or XML. For data exports, convert rows from CSV to JSON, or turn an array of flat JSON objects into CSV.</p>
     `,
     benefits: [
       {
-        title: "Local Safe Parsing",
-        description: "All formatters, decoders, and regex matchers process data locally. No server requests, no leaks.",
+        title: "Inspect and compare JSON",
+        description: "Expand objects and arrays in JSON Viewer, or use JSON Compare to find added, removed, and changed values.",
       },
       {
-        title: "Syntax Highlighting",
-        description: "View clean, colored syntax representations of code arrays that enhance readability.",
+        title: "Convert structured data",
+        description: "Exchange tabular data between spreadsheets and applications with CSV to JSON and JSON to CSV.",
       },
       {
-        title: "Time-saving Presets",
-        description: "Quick-access templates and examples speed up debugging and expression composition.",
+        title: "Work locally",
+        description: "The code and data you enter are processed in your browser.",
       },
     ],
     faqs: [
       {
-        question: "Is it safe to paste JWT tokens or JSON keys into these tools?",
-        answer: "Yes. Unlike other online utilities, all decoding, formatting, and string manipulation takes place entirely within your browser window. No data is sent over the internet.",
+        question: "How do I open a large JSON object?",
+        answer: "Paste it into JSON Viewer and expand the keys you need to inspect. Your browser’s memory determines how much data it can handle.",
       },
       {
-        question: "What is a JSON Web Token (JWT) decoder?",
-        answer: "A JWT decoder splits a token into its three base components (Header, Payload, and Signature) and decodes the Base64URL encoding so you can view claims and expiry dates.",
+        question: "How can I compare two JSON objects?",
+        answer: "Paste each version into JSON Compare. It shows which values were added, removed, or changed.",
       },
       {
-        question: "How does the Cron Expression Parser work?",
-        answer: "It parses standard 5- or 6-field cron expressions and translates them into plain-English schedules along with lists of upcoming execution times.",
+        question: "What does Base64 encoding do?",
+        answer: "Base64 represents bytes as text. Use the Base64 Encoder to encode or decode text. It provides no encryption.",
       },
       {
-        question: "Can I format minified JSON files?",
-        answer: "Yes, our JSON formatter parses minified code, structures the indentation levels, checks syntax validity, and outputs a copyable, beautified layout.",
+        question: "Which code languages can I format?",
+        answer: "QuickToolz has formatters for HTML, CSS, JavaScript, SQL, and XML. Each one provides controls for the formats it supports.",
       },
       {
-        question: "Is there a limit on input file sizes?",
-        answer: "No hard limits, though very large text strings (above 5MB) may temporarily lag browser tabs depending on your local machine's memory capacity.",
+        question: "Can I convert my spreadsheet export to JSON?",
+        answer: "Export the sheet as CSV, then open CSV to JSON. Use the first row as column headers to give each JSON property a meaningful name.",
       },
     ],
   },
@@ -243,9 +243,9 @@ export const CATEGORIES_CONFIG: Record<string, CategoryConfig> = {
     slug: "pdf-tools",
     name: "PDF Tools",
     title: "PDF Tools — Merge, Split & Compress",
-    description: "Merge multiple PDFs, extract pages, compress sizes, and convert JPG to PDF online. Fully secure browser processing — no server uploads.",
+    description: "Merge PDF files, split or extract pages, reduce file size, and convert JPGs to PDF. Free PDF tools that process files in your browser.",
     h1: "PDF Tools",
-    shortDesc: "Organize, crop, scale, and compress your PDF document files. Fast processing performed entirely inside your browser.",
+    shortDesc: "Merge, split, compress, convert, and edit PDFs directly in your browser.",
     color: "coral",
     iconName: "FileSpreadsheet",
     subcategories: [],

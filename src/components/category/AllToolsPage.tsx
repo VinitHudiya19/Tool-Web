@@ -5,6 +5,7 @@ import Header from "@/components/ui/Header";
 import Footer from "@/components/ui/Footer";
 import CategoryCard from "@/components/ui/CategoryCard";
 import CategoryFaq from "@/components/category/CategoryFaq";
+import { getToolPath } from "@/lib/categories/tool-path";
 import JsonLd from "@/components/seo/JsonLd";
 import {
   absoluteUrl,
@@ -28,22 +29,22 @@ const FAQS = [
   {
     question: "Is every tool here free?",
     answer:
-      "Yes. Every tool is free with no account, no daily limit, no watermark and no paid tier. There is nothing to unlock.",
+      "Yes. Every tool is free to use without an account or a subscription. File and input size limits are listed on the relevant tools.",
   },
   {
     question: "Do my files or text get uploaded?",
     answer:
-      "Almost never. Nearly every tool runs entirely in your browser, so your data stays on your device. The few that need a server say so on the page itself, and those files are deleted as soon as the response is sent.",
+      "PDF, image and text tools process your inputs in your browser. The Canonical Tag Checker sends the public page URL you enter to our server to read its tags.",
   },
   {
     question: "Do the tools work offline?",
     answer:
-      "Browser-based tools keep working once the page has loaded — you can disconnect and carry on. Tools that need a server are the exception and will tell you when they cannot reach it.",
+      "Some tools can keep working after the page and its resources have loaded. The Canonical Tag Checker needs an internet connection to reach the page you want to check.",
   },
   {
     question: "Can I use these on a phone?",
     answer:
-      "Yes. Every page is built mobile-first and works down to a 375px screen, including the file-based PDF and image tools.",
+      "Yes. You can open the tools in a mobile browser. Large files may take longer on devices with limited memory.",
   },
   {
     question: "Do I need to install anything?",
@@ -63,7 +64,7 @@ const FAQS = [
  * Server-rendered so every tool name, description and link is in the initial
  * HTML, with only the search box hydrating on the client.
  */
-export default function AllToolsPage() {
+export default function AllToolsPage({ query }: { query: string }) {
   const categories = getActiveCategories();
   const totalTools = getTotalToolCount();
 
@@ -106,11 +107,7 @@ export default function AllToolsPage() {
         position: index + 1,
         name: tool.name,
         description: tool.description,
-        url: absoluteUrl(
-          tool.slug === "typing-test"
-            ? "/typing-test"
-            : `/${tool.categorySlug}/${tool.slug}`,
-        ),
+        url: absoluteUrl(getToolPath(tool)),
       })),
     },
     buildFAQPageSchema(FAQS, PATH),
@@ -118,7 +115,7 @@ export default function AllToolsPage() {
 
   return (
     <>
-      <JsonLd schema={schema} />
+      {!query && <JsonLd schema={schema} />}
 
       <div className="flex min-h-screen flex-col">
         <Header />
@@ -151,14 +148,14 @@ export default function AllToolsPage() {
 
               <p className="max-w-[70ch] text-base leading-relaxed text-text-2">
                 Every tool on {SITE_NAME}, grouped by category. All {totalTools} are
-                free, need no account, and run in your browser. Search below, or
+                free and need no account. Search below, or
                 jump straight to a category.
               </p>
             </div>
           </section>
 
           <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:px-8">
-            <AllToolsExplorer groups={groups} />
+            <AllToolsExplorer key={query} groups={groups} initialQuery={query} />
 
             <section className="border-t border-border-custom py-14">
               <div className="mb-8">

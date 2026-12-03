@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import Link from "next/link";
 
 import LegalPage, { type LegalSection } from "@/components/legal/LegalPage";
@@ -6,26 +6,9 @@ import { SITE } from "@/lib/site.config";
 
 const PATH = "/privacy";
 const DESCRIPTION =
-  "How QuickToolz handles your data: every tool runs in your browser, what the server logs contain, and your privacy rights.";
+  "Learn how QuickToolz processes files on your device, how the Canonical Tag Checker handles public URLs, and what site analytics collect.";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy — What We Do With Your Data",
-  description: DESCRIPTION,
-  alternates: { canonical: `${SITE.url}${PATH}` },
-  openGraph: {
-    title: `Privacy Policy | ${SITE.name}`,
-    description: DESCRIPTION,
-    url: `${SITE.url}${PATH}`,
-    siteName: SITE.name,
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary",
-    title: `Privacy Policy | ${SITE.name}`,
-    description: DESCRIPTION,
-  },
-};
+export const metadata = buildPageMetadata("Privacy Policy — What We Do With Your Data", DESCRIPTION, PATH);
 
 /**
  * The policy is written to match how the site actually works.
@@ -48,8 +31,7 @@ const SECTIONS: LegalSection[] = [
             name, address or payment details.
           </li>
           <li>
-            Every tool runs entirely inside your browser. The files, text and
-            numbers you enter are never transmitted to us.
+            File editing, text processing and calculations happen in your browser.
           </li>
           <li>
             The only exception is the <strong>Canonical Tag Checker</strong>,
@@ -81,7 +63,7 @@ const SECTIONS: LegalSection[] = [
         <ul>
           <li>
             <strong>Standard server logs</strong> — your IP address, browser and
-            operating system, the page requested and the referring page. These
+            operating system, the page requested (which can include a tool search query), and the referring page. These
             are generated automatically by the web server and are used to keep
             the site running and to block abusive traffic.
           </li>
@@ -128,11 +110,6 @@ const SECTIONS: LegalSection[] = [
           which asks our server to fetch a public URL you supply so it can read
           the tags that page returns. No file is uploaded and the URL is not kept
           after the check completes.
-        </p>
-        <p>
-          If a document is sensitive enough that you would rather it never left
-          your device at all, use the Lossless compression level and avoid the
-          unlock tool.
         </p>
       </>
     ),

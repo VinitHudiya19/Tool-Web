@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import Link from "next/link";
 
 import LegalPage, { type LegalSection } from "@/components/legal/LegalPage";
@@ -8,24 +8,7 @@ const PATH = "/terms";
 const DESCRIPTION =
   "The terms for using QuickToolz: what you may do with the tools and their output, what we do and do not guarantee, and the limits of our liability.";
 
-export const metadata: Metadata = {
-  title: "Terms of Service — Using QuickToolz",
-  description: DESCRIPTION,
-  alternates: { canonical: `${SITE.url}${PATH}` },
-  openGraph: {
-    title: `Terms of Service | ${SITE.name}`,
-    description: DESCRIPTION,
-    url: `${SITE.url}${PATH}`,
-    siteName: SITE.name,
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary",
-    title: `Terms of Service | ${SITE.name}`,
-    description: DESCRIPTION,
-  },
-};
+export const metadata = buildPageMetadata("Terms of Service", DESCRIPTION, PATH);
 
 const SECTIONS: LegalSection[] = [
   {

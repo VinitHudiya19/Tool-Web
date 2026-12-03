@@ -5,6 +5,7 @@ import Header from "@/components/ui/Header";
 import Footer from "@/components/ui/Footer";
 import CategoryCard from "@/components/ui/CategoryCard";
 import { ToolIcon } from "@/components/ui/ToolCard";
+import { getToolPath } from "@/lib/categories/tool-path";
 import JsonLd from "@/components/seo/JsonLd";
 import {
   absoluteUrl,
@@ -98,11 +99,7 @@ export default function CategoryPage({
         position: index + 1,
         name: tool.name,
         description: tool.description,
-        url: absoluteUrl(
-          tool.slug === "typing-test"
-            ? "/typing-test"
-            : `/${tool.categorySlug}/${tool.slug}`,
-        ),
+        url: absoluteUrl(getToolPath(tool)),
       })),
     },
     buildFAQPageSchema(config.faqs, path),
@@ -217,7 +214,7 @@ export default function CategoryPage({
 
             {/* Definition-first explainer */}
             <section className="border-t border-border-custom py-14">
-              <SectionHead eyebrow="Overview" title={`About ${config.name.toLowerCase()}`} />
+              <SectionHead eyebrow="Overview" title={`About ${config.h1.toLowerCase()}`} />
               <div
                 className="max-w-[75ch] space-y-4 text-base leading-relaxed text-text-2 [&_a]:text-primary [&_a]:underline [&_strong]:font-semibold [&_strong]:text-text-custom"
                 dangerouslySetInnerHTML={{ __html: config.aboutHtml }}
@@ -250,8 +247,9 @@ export default function CategoryPage({
               <ul className="grid max-w-[85ch] grid-cols-1 gap-3 sm:grid-cols-2">
                 {[
                   `${SITE_NAME} offers ${listedTools.length} free ${config.name.toLowerCase()}, with no account or installation.`,
-                  "Every tool runs in your browser, so your data stays on your device.",
-                  "There are no usage limits, watermarks or paid tiers.",
+                  config.slug === "seo-tools"
+                    ? "The Canonical Tag Checker fetches the public URL you submit. Other tools in this category work in your browser."
+                    : "These tools process the data you enter in your browser.",
                   "Each tool page includes step-by-step instructions and worked examples.",
                 ].map((point) => (
                   <li

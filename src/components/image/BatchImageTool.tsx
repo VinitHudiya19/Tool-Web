@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Download, Play } from "lucide-react";
 
 import { decodeImage, describeImageError } from "@/lib/image/decode";
-import { canEncode, convertImage, fitWithin } from "@/lib/image/encode";
+import { canEncode, compressImageToLimit, convertImage, fitWithin } from "@/lib/image/encode";
 import {
   downloadAsZip,
   downloadBlob,
@@ -27,6 +27,9 @@ import {
   ToolShell,
   useObjectUrls,
 } from "./ui";
+
+const DEFAULT_FORMATS = OUTPUT_FORMATS.map((format) => format.id);
+const TARGET_FORMATS = ["jpeg", "webp"] as const;
 
 export type BatchMode = "compress" | "convert" | "resize";
 
@@ -60,15 +63,17 @@ type ResizeMode = "width" | "height" | "percent";
 export default function BatchImageTool({
   mode,
   /** Formats offered. Defaults to all four. */
-  formats = OUTPUT_FORMATS.map((format) => format.id),
+  formats = DEFAULT_FORMATS,
   defaultFormat,
   /** Adds a "keep original format" option, used by the compressor and resizer. */
   allowKeepFormat = false,
+  defaultTargetKb,
 }: {
   mode: BatchMode;
   formats?: OutputFormat[];
   defaultFormat: OutputFormat;
   allowKeepFormat?: boolean;
+  defaultTargetKb?: number;
 }) {
   const urls = useObjectUrls();
 
@@ -81,6 +86,10 @@ export default function BatchImageTool({
   const [status, setStatus] = useState("");
 
   const [format, setFormat] = useState<string>(allowKeepFormat ? "keep" : defaultFormat);
+  const [useTargetLimit, setUseTargetLimit] = useState(defaultTargetKb !== undefined);
+  const [targetKb, setTargetKb] = useState(String(defaultTargetKb ?? 100));
+  const [targetFormat, setTargetFormat] = useState<"jpeg" | "webp">("jpeg");
+  const activeTargetLimit = mode === "compress" && useTargetLimit;
   const [quality, setQuality] = useState(mode === "compress" ? 80 : 85);
 
   const [resizeMode, setResizeMode] = useState<ResizeMode>("width");
@@ -108,6 +117,8 @@ export default function BatchImageTool({
     };
   }, [formats]);
 
+  const targetBytes = Number(targetKb) * 1000;
+  const targetIsValid = Number.isSafeInteger(Number(targetKb)) && targetBytes >= 1000 && targetBytes <= MAX_IMAGE_BYTES;
   const totalSize = sources.reduce((sum, source) => sum + source.file.size, 0);
 
   const addFiles = async (fileList: FileList) => {
@@ -194,7 +205,7 @@ export default function BatchImageTool({
   }, [mode, sources, resizeMode, resizeValue]);
 
   const run = async () => {
-    if (sources.length === 0) return;
+    if (sources.length === 0 || (activeTargetLimit && !targetIsValid)) return;
 
     setIsWorking(true);
     setError("");
@@ -213,18 +224,21 @@ export default function BatchImageTool({
         // Yield so the progress bar can repaint between images.
         await new Promise((resolve) => setTimeout(resolve, 0));
 
-        const chosen: OutputFormat =
-          format === "keep" ? formatOfFile(source.file, defaultFormat) : (format as OutputFormat);
+        const chosen: OutputFormat = activeTargetLimit
+          ? targetFormat
+          : format === "keep" ? formatOfFile(source.file, defaultFormat) : (format as OutputFormat);
 
         const spec = getFormat(chosen);
         const size = targetSize(source);
 
-        const { blob, width, height } = await convertImage(source.file, {
-          format: chosen,
-          quality: quality / 100,
-          width: size?.width,
-          height: size?.height,
-        });
+        const { blob, width, height } = activeTargetLimit
+          ? await compressImageToLimit(source.file, targetFormat, targetBytes)
+          : await convertImage(source.file, {
+              format: chosen,
+              quality: quality / 100,
+              width: size?.width,
+              height: size?.height,
+            });
 
         produced.push({
           sourceId: source.id,
@@ -406,62 +420,104 @@ export default function BatchImageTool({
             </fieldset>
           )}
 
-          {/* Format and quality */}
-          <fieldset className="space-y-4 border-t border-border-custom pt-4">
-            <legend className="text-xs font-semibold uppercase tracking-wider text-text-2">
-              Output
-            </legend>
+          {mode === "compress" && (
+            <label className="flex items-center gap-2 text-sm font-medium text-text-custom">
+              <input
+                type="checkbox"
+                checked={useTargetLimit}
+                onChange={(event) => setUseTargetLimit(event.target.checked)}
+                className="h-4 w-4 accent-primary"
+              />
+              Set a maximum file size
+            </label>
+          )}
 
-            <div className="flex flex-wrap gap-1.5">
-              {allowKeepFormat && (
-                <FormatChip
-                  isActive={format === "keep"}
-                  onClick={() => setFormat("keep")}
-                  label="Keep original"
+          {activeTargetLimit ? (
+              <fieldset className="space-y-3 border-t border-border-custom pt-4">
+                <legend className="text-xs font-semibold uppercase tracking-wider text-text-2">File size limit</legend>
+                <div>
+                  <label htmlFor="max-image-kb" className="mb-1.5 block text-sm font-medium text-text-2">Maximum size per image (KB)</label>
+                  <input
+                    id="max-image-kb"
+                    type="number"
+                    min={1}
+                    max={Math.floor(MAX_IMAGE_BYTES / 1000)}
+                    step={1}
+                    value={targetKb}
+                    onChange={(event) => setTargetKb(event.target.value)}
+                    className="h-11 w-full max-w-[220px] rounded-custom-sm border border-border-custom bg-bg px-3 text-sm text-text-custom"
+                    aria-invalid={!targetIsValid}
+                    aria-describedby="max-image-hint"
+                  />
+                </div>
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Output format">
+                  {TARGET_FORMATS.filter((id) => supported[id] !== false).map((id) => (
+                    <FormatChip key={id} isActive={targetFormat === id} onClick={() => setTargetFormat(id)} label={getFormat(id).label} />
+                  ))}
+                </div>
+                <p id="max-image-hint" className="text-xs leading-relaxed text-text-2">
+                  {targetIsValid
+                    ? "The tool may lower quality or resize the image to stay under the limit. JPEG replaces transparent areas with white."
+                    : `Enter a whole number between 1 and ${Math.floor(MAX_IMAGE_BYTES / 1000).toLocaleString()} KB.`}
+                </p>
+              </fieldset>
+            ) : (
+            <fieldset className="space-y-4 border-t border-border-custom pt-4">
+              <legend className="text-xs font-semibold uppercase tracking-wider text-text-2">
+                Output
+              </legend>
+
+              <div className="flex flex-wrap gap-1.5">
+                {allowKeepFormat && (
+                  <FormatChip
+                    isActive={format === "keep"}
+                    onClick={() => setFormat("keep")}
+                    label="Keep original"
+                  />
+                )}
+                {availableFormats.map((id) => (
+                  <FormatChip
+                    key={id}
+                    isActive={format === id}
+                    onClick={() => setFormat(id)}
+                    label={getFormat(id).label}
+                  />
+                ))}
+              </div>
+
+              {formats.some((id) => supported[id] === false) && (
+                <p className="text-xs text-text-2">
+                  {formats
+                    .filter((id) => supported[id] === false)
+                    .map((id) => getFormat(id).label)
+                    .join(" and ")}{" "}
+                  are hidden because this browser cannot create them.
+                </p>
+              )}
+
+              {format !== "png" && (
+                <Slider
+                  id="quality"
+                  label="Quality"
+                  value={quality}
+                  min={30}
+                  max={100}
+                  suffix="%"
+                  onChange={setQuality}
+                  hint={
+                    quality >= 90
+                      ? "Near-original quality. Larger files."
+                      : quality >= 70
+                        ? "Usually indistinguishable from the original."
+                        : "Visible artefacts on detailed images."
+                  }
                 />
               )}
-              {availableFormats.map((id) => (
-                <FormatChip
-                  key={id}
-                  isActive={format === id}
-                  onClick={() => setFormat(id)}
-                  label={getFormat(id).label}
-                />
-              ))}
-            </div>
-
-            {formats.some((id) => supported[id] === false) && (
-              <p className="text-xs text-text-2">
-                {formats
-                  .filter((id) => supported[id] === false)
-                  .map((id) => getFormat(id).label)
-                  .join(" and ")}{" "}
-                are hidden because this browser cannot create them.
-              </p>
-            )}
-
-            {format !== "png" && (
-              <Slider
-                id="quality"
-                label="Quality"
-                value={quality}
-                min={30}
-                max={100}
-                suffix="%"
-                onChange={setQuality}
-                hint={
-                  quality >= 90
-                    ? "Near-original quality. Larger files."
-                    : quality >= 70
-                      ? "Usually indistinguishable from the original."
-                      : "Visible artefacts on detailed images."
-                }
-              />
-            )}
-          </fieldset>
+            </fieldset>
+          )}
 
           <div className="flex flex-col gap-3 border-t border-border-custom pt-4 sm:flex-row sm:items-center">
-            <ActionButton onClick={run} icon={<Play size={16} aria-hidden="true" />}>
+            <ActionButton onClick={run} disabled={activeTargetLimit && (!targetIsValid || supported[targetFormat] === false)} icon={<Play size={16} aria-hidden="true" />}>
               {mode === "compress"
                 ? "Compress"
                 : mode === "resize"
