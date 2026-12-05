@@ -101,7 +101,10 @@ export default function ProtectTool() {
 
       const encrypted = await encryptPDF(new Uint8Array(buffer), password, {
         algorithm: "AES-256",
+        // The library otherwise uses the open password for owner access too.
+        ownerPassword: crypto.randomUUID(),
         ...permissions,
+        allowHighQualityPrint: permissions.allowPrinting,
       });
 
       setResult(new Blob([encrypted as BlobPart], { type: "application/pdf" }));
@@ -294,8 +297,8 @@ export default function ProtectTool() {
               ))}
             </div>
             <p className="mt-2 text-xs text-text-2">
-              Permissions are honoured by mainstream readers but are not a hard barrier.
-              The open password is the real protection.
+              PDF readers that support these permissions apply them after the
+              document opens. The open password controls access to the file.
             </p>
           </fieldset>
 

@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Loader2, Sparkles } from "lucide-react";
 
 import { ActionButton, ErrorBanner, ToolShell } from "@/components/image/ui";
 import SvgInput from "@/components/image/SvgInput";
 import { CodeOutput } from "@/components/seo-tools/ui";
+import { svgImageMarkup } from "@/lib/image/decode";
 import { downloadBlob, formatBytes } from "@/lib/image/files";
 
 interface Optimised {
@@ -24,7 +25,7 @@ const OPTIONS = [
   {
     id: "removeMetadata",
     label: "Remove metadata",
-    hint: "Titles, layer names and file paths",
+    hint: "Information in the SVG metadata element",
   },
   {
     id: "cleanupNumericValues",
@@ -217,24 +218,29 @@ export default function SvgOptimizerTool() {
 }
 
 /**
- * Renders SVG markup in a sandboxed frame.
- *
- * An SVG can carry scripts, so it is never injected into this page's DOM —
- * a sandboxed iframe with no allow-scripts keeps it inert.
+ * The browser's image mode keeps SVG scripts and external references inert.
  */
 function SvgPreview({ label, markup }: { label: string; markup: string }) {
-  const document = `<!doctype html><html><body style="margin:0;display:flex;align-items:center;justify-content:center;height:100vh;background:transparent">${markup}</body></html>`;
+  const imageRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const image = imageRef.current;
+    if (!image) return;
+    const url = URL.createObjectURL(new Blob([svgImageMarkup(markup)], { type: "image/svg+xml" }));
+    image.src = url;
+    return () => URL.revokeObjectURL(url);
+  }, [markup]);
 
   return (
     <figure className="rounded-custom-sm border border-border-custom bg-surface p-3">
       <figcaption className="mb-2 text-xs font-semibold uppercase tracking-wider text-text-2">
         {label}
       </figcaption>
-      <iframe
-        title={`${label} SVG preview`}
-        sandbox=""
-        srcDoc={document}
-        className="h-40 w-full rounded bg-white"
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        ref={imageRef}
+        alt={`${label} SVG preview`}
+        className="h-40 w-full rounded bg-white object-contain"
       />
     </figure>
   );

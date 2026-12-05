@@ -25,8 +25,7 @@ import type { CompressionLevel } from "@/lib/pdf/localOps";
 type Level = CompressionLevel;
 
 /**
- * The trade-off is stated on each option rather than buried in the result:
- * only the lossless level keeps text selectable.
+ * Image-based levels can trade selectable text for a smaller file.
  */
 const LEVELS = [
   {
@@ -34,9 +33,9 @@ const LEVELS = [
     title: "Lossless",
     description: "Text stays selectable · smallest gain",
   },
-  { id: "balanced" as const, title: "Balanced", description: "Good quality · pages become images" },
-  { id: "strong" as const, title: "Strong", description: "Email friendly · pages become images" },
-  { id: "maximum" as const, title: "Maximum", description: "Screen only · pages become images" },
+  { id: "balanced" as const, title: "Balanced", description: "Higher image detail" },
+  { id: "strong" as const, title: "Strong", description: "Less detail for smaller scans" },
+  { id: "maximum" as const, title: "Maximum", description: "Lowest image detail" },
 ];
 
 export default function CompressTool() {
@@ -132,7 +131,7 @@ export default function CompressTool() {
           title={grew ? "Already well optimised" : "Compression complete"}
           summary={
             grew
-              ? "This PDF is already efficient — compressing it would not make it smaller, so your original is unchanged."
+              ? "This setting produced no savings. Download the original or try another level."
               : `${formatBytes(saved)} smaller than the original. ${result.note}`
           }
           stats={[
@@ -156,7 +155,15 @@ export default function CompressTool() {
           downloadLabel={grew ? "Download original" : "Download compressed PDF"}
           onReset={handleReset}
           resetLabel="Compress another PDF"
-        />
+        >
+          <button
+            type="button"
+            onClick={() => setResult(null)}
+            className="rounded-md px-3 py-2 text-sm font-semibold text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            Change compression level
+          </button>
+        </ResultPanel>
       </ToolShell>
     );
   }
@@ -188,17 +195,14 @@ export default function CompressTool() {
           <p className="rounded-custom-sm border border-border-custom bg-surface p-3 text-xs leading-relaxed text-text-2">
             {level === "lossless" ? (
               <>
-                Rebuilds the document from its parsed objects, dropping metadata,
-                orphaned objects and old revisions. Text stays selectable. On a file
-                that is mostly scanned images the saving is small — the other levels
-                exist for those.
+                Rebuilds the document and keeps selectable text and vector graphics.
+                This setting usually saves less space on scans.
               </>
             ) : (
               <>
-                Each page is re-encoded as an image, which is what makes a scanned
-                document dramatically smaller. The trade-off is that text stops being
-                selectable or searchable. If the result would not actually be smaller
-                than a lossless rebuild, the lossless version is returned instead.
+                Tries converting pages to JPEG images to reduce file size. Text on
+                those pages becomes part of the image. If a lossless rebuild is
+                smaller, the tool uses it instead.
               </>
             )}
           </p>

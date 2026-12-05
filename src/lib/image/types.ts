@@ -31,7 +31,7 @@ export const OUTPUT_FORMATS: FormatSpec[] = [
     extension: "jpg",
     supportsTransparency: false,
     isLossy: true,
-    hint: "Smallest for photos. No transparency.",
+    hint: "Widely compatible for photos. Fills transparent areas with white.",
   },
   {
     id: "png",
@@ -40,7 +40,7 @@ export const OUTPUT_FORMATS: FormatSpec[] = [
     extension: "png",
     supportsTransparency: true,
     isLossy: false,
-    hint: "Lossless with transparency. Larger files.",
+    hint: "Lossless with transparency. Photos may produce larger files.",
   },
   {
     id: "webp",
@@ -49,7 +49,7 @@ export const OUTPUT_FORMATS: FormatSpec[] = [
     extension: "webp",
     supportsTransparency: true,
     isLossy: true,
-    hint: "Smaller than JPEG and PNG. Supported everywhere modern.",
+    hint: "Supports transparency, with adjustable quality.",
   },
   {
     id: "avif",
@@ -58,7 +58,7 @@ export const OUTPUT_FORMATS: FormatSpec[] = [
     extension: "avif",
     supportsTransparency: true,
     isLossy: true,
-    hint: "Smallest of all. Slower to encode, newer browsers only.",
+    hint: "Supports transparency. Export depends on the browser.",
   },
 ];
 

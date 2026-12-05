@@ -10,7 +10,7 @@ import {
   useObjectUrls,
 } from "@/components/image/ui";
 import SvgInput from "@/components/image/SvgInput";
-import { readSvgSize } from "@/lib/image/decode";
+import { readSvgSize, svgImageMarkup } from "@/lib/image/decode";
 import { downloadBlob, formatBytes } from "@/lib/image/files";
 
 type SizeMode = "scale" | "width";
@@ -56,16 +56,16 @@ export default function SvgToPngTool() {
       const factor = Number.parseFloat(scale);
       if (!Number.isFinite(factor) || factor <= 0) return null;
       return {
-        width: Math.round(intrinsic.width * factor),
-        height: Math.round(intrinsic.height * factor),
+        width: Math.max(1, Math.round(intrinsic.width * factor)),
+        height: Math.max(1, Math.round(intrinsic.height * factor)),
       };
     }
 
     const width = Number.parseFloat(targetWidth);
     if (!Number.isFinite(width) || width <= 0) return null;
     return {
-      width: Math.round(width),
-      height: Math.round((intrinsic.height / intrinsic.width) * width),
+      width: Math.max(1, Math.round(width)),
+      height: Math.max(1, Math.round((intrinsic.height / intrinsic.width) * width)),
     };
   }, [intrinsic, sizeMode, scale, targetWidth]);
 
@@ -87,13 +87,8 @@ export default function SvgToPngTool() {
     setError("");
 
     try {
-      // Namespace is required for the blob to decode as an image.
-      const markup = source.includes("xmlns=")
-        ? source
-        : source.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
-
       const svgUrl = URL.createObjectURL(
-        new Blob([markup], { type: "image/svg+xml;charset=utf-8" }),
+        new Blob([svgImageMarkup(source)], { type: "image/svg+xml;charset=utf-8" }),
       );
 
       try {

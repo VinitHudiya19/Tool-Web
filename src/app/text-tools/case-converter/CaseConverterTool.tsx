@@ -84,7 +84,7 @@ export default function CaseConverterTool() {
 
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <span className="text-sm font-medium text-text-2">Output</span>
+            <label htmlFor="case-output" className="text-sm font-medium text-text-2">Output</label>
             {output && (
               <button
                 type="button"
@@ -99,6 +99,7 @@ export default function CaseConverterTool() {
           </div>
 
           <textarea
+            id="case-output"
             readOnly
             value={output}
             rows={10}

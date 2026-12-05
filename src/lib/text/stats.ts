@@ -83,7 +83,8 @@ const EMPTY: TextStatistics = {
 function normaliseWord(word: string): string {
   return word
     .toLocaleLowerCase()
-    .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+    .normalize("NFC")
+    .replace(/^[^\p{L}\p{N}\p{M}]+|[^\p{L}\p{N}\p{M}]+$/gu, "");
 }
 
 export function analyseText(
@@ -93,15 +94,20 @@ export function analyseText(
   const { locale = "en", topWordCount = 10 } = options;
 
   if (!text || !text.trim()) {
-    // Line count is still meaningful for whitespace-only input.
-    return { ...EMPTY, codeUnits: text.length, lines: text ? countLines(text) : 0 };
+    return {
+      ...EMPTY,
+      characters: countGraphemes(text),
+      codeUnits: text.length,
+      lines: text ? countLines(text) : 0,
+    };
   }
 
   const words = toWords(text, locale);
   const sentences = toSentences(text);
 
-  const sentenceWordCounts = sentences.map(
-    (sentence) => toWords(sentence, locale).length,
+  const longestSentenceWords = sentences.reduce(
+    (longest, sentence) => Math.max(longest, toWords(sentence, locale).length),
+    0,
   );
 
   const frequency = new Map<string, number>();
@@ -131,8 +137,7 @@ export function analyseText(
       sentences.length > 0
         ? Math.round((words.length / sentences.length) * 10) / 10
         : 0,
-    longestSentenceWords:
-      sentenceWordCounts.length > 0 ? Math.max(...sentenceWordCounts) : 0,
+    longestSentenceWords,
     topWords,
   };
 }

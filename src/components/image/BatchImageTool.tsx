@@ -49,6 +49,7 @@ interface Result {
   height: number;
   previewUrl: string;
   originalSize: number;
+  usedSizeLimit: boolean;
 }
 
 type ResizeMode = "width" | "height" | "percent";
@@ -85,7 +86,7 @@ export default function BatchImageTool({
   const [progress, setProgress] = useState(0);
   const [status, setStatus] = useState("");
 
-  const [format, setFormat] = useState<string>(allowKeepFormat ? "keep" : defaultFormat);
+  const [format, setFormat] = useState<OutputFormat | "keep">(allowKeepFormat ? "keep" : defaultFormat);
   const [useTargetLimit, setUseTargetLimit] = useState(defaultTargetKb !== undefined);
   const [targetKb, setTargetKb] = useState(String(defaultTargetKb ?? 100));
   const [targetFormat, setTargetFormat] = useState<"jpeg" | "webp">("jpeg");
@@ -119,11 +120,18 @@ export default function BatchImageTool({
 
   const targetBytes = Number(targetKb) * 1000;
   const targetIsValid = Number.isSafeInteger(Number(targetKb)) && targetBytes >= 1000 && targetBytes <= MAX_IMAGE_BYTES;
+  const resizeValueIsValid = Number.isFinite(Number(resizeValue)) && Number(resizeValue) > 0;
+  const availableFormats = formats.filter((id) => supported[id] !== false);
+  const fallbackFormat = availableFormats.find((id) => id === "jpeg") ?? availableFormats.at(0);
+  const outputFormat = format === "keep" || availableFormats.includes(format) ? format : fallbackFormat;
+  const cannotRun = activeTargetLimit
+    ? !targetIsValid || supported[targetFormat] === false
+    : !fallbackFormat || (mode === "resize" && !resizeValueIsValid);
   const totalSize = sources.reduce((sum, source) => sum + source.file.size, 0);
 
   const addFiles = async (fileList: FileList) => {
     setError("");
-    const accepted: Source[] = [];
+    const accepted: Omit<Source, "previewUrl">[] = [];
 
     for (const file of Array.from(fileList)) {
       const problem = validateImage(file);
@@ -139,7 +147,6 @@ export default function BatchImageTool({
           file,
           width: decoded.width,
           height: decoded.height,
-          previewUrl: urls.create(file),
         });
         decoded.release();
       } catch (cause) {
@@ -150,14 +157,14 @@ export default function BatchImageTool({
 
     const combined = totalSize + accepted.reduce((sum, item) => sum + item.file.size, 0);
     if (combined > MAX_BATCH_BYTES) {
-      accepted.forEach((item) => urls.release(item.previewUrl));
       setError(
         `Those images total ${formatBytes(combined)}. The batch limit is ${formatBytes(MAX_BATCH_BYTES)}.`,
       );
       return;
     }
 
-    setSources((current) => [...current, ...accepted]);
+    const newSources = accepted.map((item) => ({ ...item, previewUrl: urls.create(item.file) }));
+    setSources((current) => [...current, ...newSources]);
   };
 
   const removeSource = (id: string) => {
@@ -176,7 +183,7 @@ export default function BatchImageTool({
   const targetSize = (source: Source): { width: number; height: number } | null => {
     if (mode !== "resize") return null;
 
-    const value = Number.parseFloat(resizeValue);
+    const value = Number(resizeValue);
     if (!Number.isFinite(value) || value <= 0) return null;
 
     if (resizeMode === "percent") {
@@ -205,7 +212,7 @@ export default function BatchImageTool({
   }, [mode, sources, resizeMode, resizeValue]);
 
   const run = async () => {
-    if (sources.length === 0 || (activeTargetLimit && !targetIsValid)) return;
+    if (sources.length === 0 || cannotRun) return;
 
     setIsWorking(true);
     setError("");
@@ -224,9 +231,13 @@ export default function BatchImageTool({
         // Yield so the progress bar can repaint between images.
         await new Promise((resolve) => setTimeout(resolve, 0));
 
-        const chosen: OutputFormat = activeTargetLimit
+        const originalFormat = formatOfFile(source.file, fallbackFormat ?? defaultFormat);
+        const chosen = activeTargetLimit
           ? targetFormat
-          : format === "keep" ? formatOfFile(source.file, defaultFormat) : (format as OutputFormat);
+          : outputFormat === "keep"
+            ? (availableFormats.includes(originalFormat) ? originalFormat : fallbackFormat)
+            : outputFormat;
+        if (!chosen) throw new Error("Choose a supported output format.");
 
         const spec = getFormat(chosen);
         const size = targetSize(source);
@@ -248,6 +259,7 @@ export default function BatchImageTool({
           height,
           previewUrl: urls.create(blob),
           originalSize: source.file.size,
+          usedSizeLimit: activeTargetLimit,
         });
       }
 
@@ -282,11 +294,15 @@ export default function BatchImageTool({
     );
   }
 
-  const availableFormats = formats.filter((id) => supported[id] !== false);
-
   return (
     <ToolShell>
       <ErrorBanner message={error} onDismiss={() => setError("")} />
+
+      {sources.length === 0 && supported[defaultFormat] === false && !allowKeepFormat && (
+        <p className="rounded-lg bg-amber-50 px-3 py-2.5 text-sm text-amber-900">
+          {getFormat(defaultFormat).label} export is unavailable in this browser. You can still open compatible images and save them in a supported format.
+        </p>
+      )}
 
       {sources.length === 0 ? (
         <ImageDropzone
@@ -331,6 +347,11 @@ export default function BatchImageTool({
                           originalBytes={result.originalSize}
                           newBytes={result.blob.size}
                         />
+                        {result.usedSizeLimit && (
+                          <span className="text-xs tabular-nums text-text-2">
+                            {result.blob.size.toLocaleString()} bytes
+                          </span>
+                        )}
                       </span>
                     ) : (
                       <span className="text-xs tabular-nums text-text-2">
@@ -406,9 +427,12 @@ export default function BatchImageTool({
                   type="number"
                   min={1}
                   value={resizeValue}
+                  aria-invalid={!resizeValueIsValid}
+                  aria-describedby={!resizeValueIsValid ? "resize-value-error" : undefined}
                   onChange={(event) => setResizeValue(event.target.value)}
                   className="h-12 w-full max-w-[220px] rounded-custom-sm border border-border-custom bg-bg px-3.5 text-sm text-text-custom focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20"
                 />
+                {!resizeValueIsValid && <p id="resize-value-error" className="mt-2 text-xs text-red-700">Enter a value greater than zero.</p>}
               </div>
 
               {willUpscale && (
@@ -470,15 +494,15 @@ export default function BatchImageTool({
               <div className="flex flex-wrap gap-1.5">
                 {allowKeepFormat && (
                   <FormatChip
-                    isActive={format === "keep"}
+                    isActive={outputFormat === "keep"}
                     onClick={() => setFormat("keep")}
-                    label="Keep original"
+                    label="Keep format when supported"
                   />
                 )}
                 {availableFormats.map((id) => (
                   <FormatChip
                     key={id}
-                    isActive={format === id}
+                    isActive={outputFormat === id}
                     onClick={() => setFormat(id)}
                     label={getFormat(id).label}
                   />
@@ -491,11 +515,14 @@ export default function BatchImageTool({
                     .filter((id) => supported[id] === false)
                     .map((id) => getFormat(id).label)
                     .join(" and ")}{" "}
-                  are hidden because this browser cannot create them.
+                  export is unavailable in this browser.
                 </p>
               )}
 
-              {format !== "png" && (
+              {outputFormat === "keep" && fallbackFormat && (
+                <p className="text-xs text-text-2">Files that cannot be saved in their original format are exported as {getFormat(fallbackFormat).label}.</p>
+              )}
+              {outputFormat && outputFormat !== "png" && (
                 <Slider
                   id="quality"
                   label="Quality"
@@ -506,9 +533,9 @@ export default function BatchImageTool({
                   onChange={setQuality}
                   hint={
                     quality >= 90
-                      ? "Near-original quality. Larger files."
+                      ? "Higher quality usually produces larger files."
                       : quality >= 70
-                        ? "Usually indistinguishable from the original."
+                        ? "Compare file size and detail before downloading."
                         : "Visible artefacts on detailed images."
                   }
                 />
@@ -517,7 +544,7 @@ export default function BatchImageTool({
           )}
 
           <div className="flex flex-col gap-3 border-t border-border-custom pt-4 sm:flex-row sm:items-center">
-            <ActionButton onClick={run} disabled={activeTargetLimit && (!targetIsValid || supported[targetFormat] === false)} icon={<Play size={16} aria-hidden="true" />}>
+            <ActionButton onClick={run} disabled={cannotRun} icon={<Play size={16} aria-hidden="true" />}>
               {mode === "compress"
                 ? "Compress"
                 : mode === "resize"
@@ -533,7 +560,7 @@ export default function BatchImageTool({
                   downloadAsZip(
                     results.map((result) => ({ name: result.name, blob: result.blob })),
                     "images.zip",
-                  )
+                  ).catch(() => setError("Could not create the ZIP. Download each image separately."))
                 }
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-custom-sm border border-border-custom bg-bg px-6 text-sm font-medium text-text-2 transition-colors hover:text-text-custom focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
               >

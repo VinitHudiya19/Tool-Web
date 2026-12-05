@@ -8,9 +8,9 @@
  *
  * Two pdf.js details make this possible and are worth stating plainly:
  *
- *   - `extractPages` rebuilds a document from parsed objects and accepts a
- *     password, so a protected PDF can be rewritten without its encryption
- *     while keeping real text. It is not a re-render.
+ *   - `extractPages` keeps selectable text. An export from one source
+ *     keeps encryption. Merging multiple sources creates an unencrypted document.
+ *
  *   - Rendering uses `intent: "print"`. The display path drives itself with
  *     requestAnimationFrame, which never fires in a background tab, so a
  *     display-intent render in a hidden tab hangs forever. Print intent also
@@ -82,22 +82,11 @@ async function rebuildLossless(
 ): Promise<Uint8Array> {
   const pdfjs = await loadPdfJs();
   const task = pdfjs.getDocument({ data: data.slice(), password });
-  const doc = await task.promise;
-
   try {
-    const extracted = (await (
-      doc as unknown as {
-        extractPages: (infos: unknown[]) => Promise<ArrayBuffer | Uint8Array | null>;
-      }
-    ).extractPages([
-      {
-        document: null,
-        pageIndices: Array.from({ length: doc.numPages }, (_, i) => i),
-      },
-    ])) as ArrayBuffer | Uint8Array | null;
-
+    const doc = await task.promise;
+    const extracted = await doc.extractPages([{ document: null }]);
     if (!extracted) throw new Error("The document could not be rebuilt.");
-    return extracted instanceof Uint8Array ? extracted : new Uint8Array(extracted);
+    return extracted;
   } finally {
     await task.destroy();
   }
@@ -263,31 +252,21 @@ export async function unlockPdf(
 
   const task = pdfjs.getDocument({ data: data.slice(), password });
 
-  let doc;
   try {
-    doc = await task.promise;
-  } catch (error) {
-    const name = (error as { name?: string }).name;
-    if (name === "PasswordException") {
-      // pdf.js distinguishes "needs one" from "that one was wrong".
-      const code = (error as { code?: number }).code;
-      throw new PdfPasswordRequired(code === 2 || Boolean(password));
+    const doc = await task.promise;
+    if ((await doc.getPermissions()) === null) {
+      return { bytes: data, pageCount: doc.numPages, neededPassword: false };
     }
-    throw error;
-  }
 
-  try {
-    const extracted = (await (
-      doc as unknown as {
-        extractPages: (infos: unknown[]) => Promise<ArrayBuffer | Uint8Array | null>;
-      }
-    ).extractPages([
-      {
-        document: null,
-        pageIndices: Array.from({ length: doc.numPages }, (_, i) => i),
-      },
-    ])) as ArrayBuffer | Uint8Array | null;
-
+    // A second source selects the unencrypted merge path. Exclude its only
+    // page so the exported document contains just the original pages.
+    const { PDFDocument } = await import("pdf-lib");
+    const blank = await PDFDocument.create();
+    blank.addPage([1, 1]);
+    const extracted = await doc.extractPages([
+      { document: null },
+      { document: await blank.save(), excludePages: [0] },
+    ]);
     if (!extracted) {
       throw new Error(
         "The document was opened but could not be rewritten. It may use a structure this tool does not support.",
@@ -295,10 +274,16 @@ export async function unlockPdf(
     }
 
     return {
-      bytes: extracted instanceof Uint8Array ? extracted : new Uint8Array(extracted),
+      bytes: extracted,
       pageCount: doc.numPages,
       neededPassword: Boolean(password),
     };
+  } catch (error) {
+    if ((error as { name?: string }).name === "PasswordException") {
+      const code = (error as { code?: number }).code;
+      throw new PdfPasswordRequired(code === 2 || Boolean(password));
+    }
+    throw error;
   } finally {
     await task.destroy();
   }

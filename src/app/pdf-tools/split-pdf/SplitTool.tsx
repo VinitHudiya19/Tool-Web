@@ -125,6 +125,7 @@ export default function SplitTool() {
       const baseName = file.name.replace(/\.pdf$/i, "");
 
       const results: SplitPart[] = [];
+      const occurrences = new Map<string, number>();
 
       for (const [index, group] of groups.entries()) {
         setProgress(Math.round(((index + 1) / groups.length) * 100));
@@ -143,9 +144,12 @@ export default function SplitTool() {
           group.length === 1
             ? `page-${group[0]}`
             : `pages-${group[0]}-${group[group.length - 1]}`;
+        const occurrence = (occurrences.get(label) ?? 0) + 1;
+        occurrences.set(label, occurrence);
+        const suffix = occurrence === 1 ? "" : `-${occurrence}`;
 
         results.push({
-          name: `${baseName}-${label}.pdf`,
+          name: `${baseName}-${label}${suffix}.pdf`,
           blob: new Blob([bytes as BlobPart], { type: "application/pdf" }),
           pageCount: group.length,
         });

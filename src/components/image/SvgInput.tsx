@@ -70,11 +70,11 @@ export default function SvgInput({
             if (file) void readFile(file);
             event.target.value = "";
           }}
-          className="sr-only"
+          className="peer sr-only"
         />
         <label
           htmlFor={inputId}
-          className={`flex cursor-pointer items-center justify-center gap-2 rounded-custom-sm border border-dashed px-4 py-4 text-sm font-medium transition-colors ${
+          className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed px-4 py-4 text-sm font-medium transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-primary peer-focus-visible:outline-offset-2 ${
             isDragOver
               ? "bg-[var(--cat-surface)] text-[var(--cat-accent)]"
               : "border-border-custom bg-surface text-text-2 hover:text-text-custom"

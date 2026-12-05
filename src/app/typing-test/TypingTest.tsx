@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Keyboard, RotateCcw } from "lucide-react";
 
 import type { QuoteLength, TestMode } from "@/lib/typing/words";
@@ -78,29 +78,6 @@ function TypingSession({ settings }: { settings: TypingSettings }) {
     const end = field.value.length;
     field.setSelectionRange(end, end);
   }, []);
-
-  // Restart shortcut, and Escape to abandon a run. Bound to the window so it
-  // works whether or not the hidden field currently holds focus.
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Tab") {
-        event.preventDefault();
-        reset();
-        // Focus has to be restored explicitly since Tab was suppressed.
-        requestAnimationFrame(focusInput);
-        return;
-      }
-
-      if (event.key === "Escape") {
-        event.preventDefault();
-        if (status === "running") stop();
-        else reset();
-      }
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [focusInput, reset, status, stop]);
 
   const modeLabel =
     settings.mode === "time"
@@ -180,7 +157,7 @@ function TypingSession({ settings }: { settings: TypingSettings }) {
           {/* No preventDefault here: suppressing the default pointer action
               stops iOS Safari from opening the on-screen keyboard. The textarea
               covers this area, so a tap focuses it natively. */}
-          <div className="relative cursor-text" onPointerDown={focusInput}>
+          <div className="relative cursor-text rounded-lg focus-within:ring-2 focus-within:ring-primary" onPointerDown={focusInput}>
             <WordsDisplay
               words={words}
               completed={completed}
@@ -198,6 +175,10 @@ function TypingSession({ settings }: { settings: TypingSettings }) {
               value={input}
               onChange={(event) => handleInput(event.target.value)}
               onKeyDown={(event) => {
+                if (event.key === "Escape" && status === "running") {
+                  event.preventDefault();
+                  stop();
+                }
                 if (event.key === "Backspace" && input.length === 0) {
                   if (handleBackspaceAtStart()) event.preventDefault();
                 }
@@ -241,7 +222,7 @@ function TypingSession({ settings }: { settings: TypingSettings }) {
             <p id="typing-help" className="text-xs text-text-2">
               The timer starts on your first keystroke.{" "}
               <span className="hidden sm:inline">
-                Press <Kbd>Tab</Kbd> for a new test, <Kbd>Esc</Kbd> to stop.
+                Press <Kbd>Esc</Kbd> while typing to end a run. Select Restart for a new test.
               </span>
             </p>
 

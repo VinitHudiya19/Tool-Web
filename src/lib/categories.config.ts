@@ -89,16 +89,16 @@ export const CATEGORIES_CONFIG: Record<string, CategoryConfig> = {
   "seo-tools": {
     slug: "seo-tools",
     name: "SEO Tools",
-    title: "SEO Tools — Schema Markup & Meta Tags",
-    description: "Generate JSON-LD, preview title tags and meta descriptions, check canonical URLs, and create robots.txt or XML sitemaps. Free SEO tools.",
+    title: "Free SEO Tools — Schema, Meta Tags & XML Sitemaps",
+    description: "Create JSON-LD and meta tags, preview search snippets and social cards, check canonical tags, and generate robots.txt or XML sitemaps.",
     h1: "SEO Tools",
     shortDesc: "Create JSON-LD and metadata, preview search snippets and social cards, or check how a public URL declares its canonical.",
     color: "amber",
     iconName: "Search",
     subcategories: [],
     aboutHtml: `
-      <p>These SEO tools help you prepare and review the tags and files that describe a website. Check which canonical URL a page declares, generate an XML sitemap from a list of URLs, or build JSON-LD for content such as articles and products.</p>
-      <p>Use the title and description previews to compare wording before you publish. Google can use other text from the page to generate the title link and snippet for a particular search.</p>
+      <p>Before publishing, draft a <a href="/seo-tools/meta-title-generator">title tag</a> and <a href="/seo-tools/meta-description-generator">meta description</a>, then use the <a href="/seo-tools/schema-generator">schema generator</a> to describe the content with JSON-LD. Google can choose different wording for different searches.</p>
+      <p>For a public page, check its declared canonical, add the preferred URL to your <a href="/seo-tools/sitemap-generator">XML sitemap</a>, and review the crawl rules in <a href="/seo-tools/robots-txt-generator">robots.txt</a>.</p>
     `,
     benefits: [
       {
@@ -191,47 +191,47 @@ export const CATEGORIES_CONFIG: Record<string, CategoryConfig> = {
   "text-tools": {
     slug: "text-tools",
     name: "Text Tools",
-    title: "Text Tools — Count Words & Convert Cases Online",
-    description: "Count words, sentences, and reading times, or convert string cases online. Fast, secure, browser-only text utility toolbox.",
+    title: "Free Text Tools — Word Count, Characters & Case",
+    description: "Count words and characters, estimate reading time, check an SMS length, or convert text to title case, uppercase, lowercase, and more.",
     h1: "Text Tools",
-    shortDesc: "Analyze word counts, check reading statistics, and format text layouts. Standard browser utilities for writers, editors, and students.",
+    shortDesc: "Check the length of a draft, see how many SMS segments a message needs, or change capitalization. Your browser processes the text.",
     color: "blue",
     iconName: "FileText",
     subcategories: [],
     aboutHtml: `
-      <p>Text tools help copywriters, students, and content creators edit, format, and audit string layouts. Common tasks like counting characters, tracking sentence structures, checking reading durations, or converting uppercase titles into camelCase require fast, dedicated editors.</p>
-      <p>Our text utilities require no internet connectivity. Type, paste, or format copy completely offline while maintaining formatting structures.</p>
+      <p>Use the <a href="/text-tools/word-counter">Word Counter</a> for an article or essay and the <a href="/text-tools/character-counter">Character Counter</a> for a short field or SMS draft. The <a href="/text-tools/case-converter">Case Converter</a> reformats headlines and code identifiers.</p>
+      <p>To measure how quickly you type a passage, use the <a href="/typing-test">Typing Speed Test</a> for WPM and accuracy.</p>
     `,
     benefits: [
       {
-        title: "Exact Analytics",
-        description: "Get detailed readouts of characters, words, sentences, spaces, and estimated reading speeds.",
+        title: "Count text as you edit",
+        description: "See words, characters with and without spaces, sentences, and paragraphs while you type or paste.",
       },
       {
-        title: "1-Click Case Toggles",
-        description: "Instantly convert copy between UPPERCASE, lowercase, Title Case, sentence case, and slugify formats.",
+        title: "Switch between prose and code styles",
+        description: "Change capitalization or convert identifiers to styles such as camelCase, snake_case, and kebab-case.",
       },
       {
-        title: "No Content Transmission",
-        description: "Your copy, emails, draft articles, and notes remain inside your browser, ensuring secrecy.",
+        title: "Estimate time and message length",
+        description: "See reading and speaking times for a draft, or check the encoding and segment count for an SMS.",
       },
     ],
     faqs: [
       {
         question: "How accurate is the reading time calculator?",
-        answer: "Reading speed is calculated using the average adult reading rate of 200 words per minute (WPM). Actual reading speeds may vary based on complexity.",
+        answer: "The Word Counter estimates silent reading at 238 words per minute and speaking at 130. Your pace can vary with the material and audience.",
       },
       {
         question: "Can I convert text cases in batch?",
-        answer: "Yes. Paste any block of text and select your target case; the tool will format the entire block instantly.",
+        answer: "Paste multiple lines and choose a style. Identifier styles such as snake_case convert each line separately.",
       },
       {
         question: "Does the word counter count punctuation?",
-        answer: "No, standard punctuation is stripped before counting words, but it is factored into the total character counts.",
+        answer: "Punctuation does not count as a word by itself. It is included in character totals, and the counter keeps contractions and hyphenated compounds together where possible.",
       },
       {
-        question: "Are there shortcuts for copying text?",
-        answer: "Yes, all text tools feature quick-access 'Copy' buttons that place the formatted text into your clipboard.",
+        question: "Why can an emoji count as more than one unit in an SMS?",
+        answer: "The character counter shows user-visible characters separately from SMS encoding units. An emoji can display as one character and use several units in the message.",
       },
       {
         question: "Is there support for markdown strings?",
@@ -242,94 +242,94 @@ export const CATEGORIES_CONFIG: Record<string, CategoryConfig> = {
   "pdf-tools": {
     slug: "pdf-tools",
     name: "PDF Tools",
-    title: "PDF Tools — Merge, Split & Compress",
-    description: "Merge PDF files, split or extract pages, reduce file size, and convert JPGs to PDF. Free PDF tools that process files in your browser.",
+    title: "Free PDF Tools — Merge, Compress, Convert & Edit",
+    description: "Merge PDFs, reduce file size, extract pages, convert JPGs to PDF, or edit a document. Ten free tools process your files in your browser.",
     h1: "PDF Tools",
-    shortDesc: "Merge, split, compress, convert, and edit PDFs directly in your browser.",
+    shortDesc: "Combine documents, shrink scans, and turn photos into a PDF. Your files are processed in your browser.",
     color: "coral",
     iconName: "FileSpreadsheet",
     subcategories: [],
     aboutHtml: `
-      <p>Portable Document Format (PDF) files are the standard for document sharing, but managing them often requires specialized editing tools. Tasks like compiling multiple invoices, extracting specific chapters, or optimizing sizes for email attachments can be tedious.</p>
-      <p>Most online converters upload your sensitive contracts and bills to a cloud server to process them. Our PDF utilities are engineered to run completely on the client side using JavaScript libraries. Your documents never leave your computer, protecting your identity and privacy.</p>
+      <p>Use <a href="/pdf-tools/extract-pdf-pages">Extract PDF Pages</a> to save chosen pages in one file, <a href="/pdf-tools/split-pdf">Split PDF</a> to make several files, or <a href="/pdf-tools/delete-pdf-pages">Delete PDF Pages</a> to keep everything except the pages you select.</p>
+      <p>Use <a href="/pdf-tools/pdf-to-jpg">PDF to JPG</a> when you need page images for a slide or an online form. For a document with a size limit, see the <a href="/blog/pdf-compress-free">PDF upload-size guide</a> for help choosing a compression setting.</p>
     `,
     benefits: [
       {
-        title: "Absolute Document Safety",
-        description: "Processing is completed entirely in your browser using pdf-lib. Your confidential documents are never uploaded.",
+        title: "Work without uploading your files",
+        description: "The tools read files from your device and process them in your browser. Downloads are separate copies.",
       },
       {
-        title: "Fast Local Merging & Splitting",
-        description: "Combine files or extract page selections instantly without waiting for slow upload/download cycles.",
+        title: "Check which pages go into the output",
+        description: "Reorder files before merging, or use thumbnails to check which pages to extract or remove.",
       },
       {
-        title: "Image Converter Integrations",
-        description: "Easily pack JPG/PNG images into clean, formatted multi-page PDFs, or extract pages as high-res JPGs.",
+        title: "Control image quality and page layout",
+        description: "Choose a page size and margins when making a PDF from photos. Choose JPG or PNG and a resolution preset when exporting pages as images.",
       },
     ],
     faqs: [
       {
-        question: "Is it safe to merge my bank statements or contracts here?",
-        answer: "Yes. Processing is completed entirely inside your browser's local sandbox memory. No file data is sent over the internet, making it 100% private.",
+        question: "Does QuickToolz upload my PDF files?",
+        answer: "The PDF tools process your files in your browser. The files you select and the passwords you enter are kept on your device.",
       },
       {
         question: "How do I merge multiple PDF files?",
-        answer: "Upload your PDFs, drag cards to reorder pages as needed, and click the Merge button to compile and download the output.",
+        answer: "Choose two or more PDFs, drag the files into order or use the arrow buttons, then select Merge PDF. The merge tool accepts up to 50 MB total.",
       },
       {
-        question: "Can I convert images to PDF?",
-        answer: "Yes, the JPG to PDF tool accepts multiple images, scales them to fit pages, and packs them into a single PDF document.",
+        question: "Which image formats can I convert to PDF?",
+        answer: "JPG to PDF accepts JPG, PNG, and WebP files. It places one image on each page in the order you choose.",
       },
       {
-        question: "Is there a file count limit for merging?",
-        answer: "You can merge up to 20 files at once, though total memory is dependent on your browser window capacity.",
+        question: "Should I split a PDF or extract its pages?",
+        answer: "Use Split PDF to create several files from one document. Use Extract PDF Pages to place all selected pages in one new file.",
       },
       {
-        question: "Why is the PDF compression step necessary?",
-        answer: "Compression removes redundant metadata and optimizes image resolutions inside the PDF, making the file small enough to share via email or upload to online portals.",
+        question: "How do I reduce PDF size while keeping text selectable?",
+        answer: "Choose the Lossless setting in Compress PDF. Its savings depend on how the document was built. The other settings can turn pages into JPEG images.",
       },
     ],
   },
   "image-tools": {
     slug: "image-tools",
     name: "Image Tools",
-    title: "Image Tools — Compress, Resize & Convert",
-    description: "Compress file sizes, resize dimensions, and convert images between JPG, PNG, WEBP, and GIF in your browser without uploading to any server.",
+    title: "Free Image Tools — Compress, Resize & Convert",
+    description: "Compress images, resize photos, crop to an aspect ratio, or convert between JPG, PNG, WebP, and AVIF. Process files in your browser.",
     h1: "Image Tools",
-    shortDesc: "Optimize web images, convert file formats, and scale dimensions. Safe local processing using the HTML5 Canvas API.",
+    shortDesc: "Shrink photos for uploads, resize and crop images, or convert them to another format. Your browser does the work.",
     color: "pink",
     iconName: "Image",
     subcategories: [],
     aboutHtml: `
-      <p>Images represent the bulk of web bandwidth consumption. Optimizing them by compressing size, scaling pixel dimensions, or converting to modern formats like WEBP is crucial for maintaining fast page speeds and conserving disk space.</p>
-      <p>Using the HTML5 Canvas API, our image suite handles conversions, crops, and compressions locally on your device. Easily process batches of up to 20 files, adjust quality factors, fill transparent PNG regions before JPG export, and download results as a consolidated ZIP file.</p>
+      <p>Use the <a href="/image-tools/image-compressor">Image Compressor</a> when the file is too large, the <a href="/image-tools/image-resizer">Image Resizer</a> when a form asks for a specific width or height, and the <a href="/image-tools/image-cropper">Image Cropper</a> when you need a square or a different aspect ratio.</p>
+      <p>Use the <a href="/image-tools/image-converter">Image Converter</a> to change file format. For vector artwork, the <a href="/image-tools/svg-optimizer">SVG Optimizer</a> keeps it scalable, while <a href="/image-tools/svg-to-png">SVG to PNG</a> exports it at a specific pixel size.</p>
     `,
     benefits: [
       {
-        title: "Secure Client-Only Canvas",
-        description: "Conversions are performed locally using HTML5 Canvas drawing, ensuring your private photos stay private.",
+        title: "Work on files in your browser",
+        description: "Choose files from your device, then download the results. QuickToolz processes the images locally.",
       },
       {
-        title: "Batch Compression & ZIP Download",
-        description: "Compress or convert multiple images simultaneously, then compile them into a single ZIP archive instantly.",
+        title: "Download a batch together",
+        description: "Compress, resize, or convert multiple images with the same settings and download them in one ZIP.",
       },
       {
-        title: "Modern Formats Support",
-        description: "Easily export files to WEBP to cut file sizes by 75%+ while preserving transparent backgrounds.",
+        title: "Keep transparent backgrounds",
+        description: "Choose PNG or WebP for logos and graphics with transparent areas. JPEG fills these areas with white.",
       },
     ],
     faqs: [
       {
-        question: "How does local image compression work?",
-        answer: "The browser loads the image and draws it onto a canvas. When exporting, it applies quality parameters to compress JPEG/WEBP data on the client side.",
+        question: "Should I compress, resize, or crop my image?",
+        answer: "Compress to reduce file size. Resize to change pixel dimensions and keep proportions. Crop to remove part of the image or fit a new aspect ratio.",
       },
       {
         question: "Can I convert transparent PNGs to JPG?",
-        answer: "Yes. Because JPG does not support transparency, our converter lets you choose a custom background color (white by default) to fill transparent areas.",
+        answer: "Yes. Converting a transparent PNG to JPG fills transparent areas with white. Choose PNG or WebP if the output needs transparency.",
       },
       {
-        question: "What is the benefit of WEBP conversion?",
-        answer: "WEBP images are typically 25% to 35% smaller than PNGs and JPGs at identical visual quality, which improves website load speeds.",
+        question: "Can I prepare several images for the same upload limit?",
+        answer: "Yes. Add them to the compressor and set a maximum size per image. Each download is checked against that limit. JPEG and WebP support this mode.",
       },
       {
         question: "Are my photos sent to any servers?",
@@ -337,7 +337,7 @@ export const CATEGORIES_CONFIG: Record<string, CategoryConfig> = {
       },
       {
         question: "Do the image tools handle animated GIFs?",
-        answer: "Yes, but only the first frame is converted since canvas-based conversion does not compile multi-frame GIF animations.",
+        answer: "The converter can open a GIF and export a single still image. For a moving result, keep the original GIF.",
       },
     ],
   },

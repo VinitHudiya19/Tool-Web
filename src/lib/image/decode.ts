@@ -76,22 +76,48 @@ function decodeViaImageElement(file: Blob): Promise<DecodedImage> {
  */
 export function readSvgSize(markup: string): { width: number; height: number } {
   const parsed = new DOMParser().parseFromString(markup, "image/svg+xml");
-  const svg = parsed.querySelector("svg");
+  const svg = parsed.documentElement;
 
-  if (!svg) return { width: 512, height: 512 };
+  if (svg.localName !== "svg") throw new Error("Enter valid SVG markup.");
 
-  const attrWidth = Number.parseFloat(svg.getAttribute("width") ?? "");
-  const attrHeight = Number.parseFloat(svg.getAttribute("height") ?? "");
-  if (Number.isFinite(attrWidth) && Number.isFinite(attrHeight)) {
+  const attrWidth = svgLengthInPixels(svg.getAttribute("width"));
+  const attrHeight = svgLengthInPixels(svg.getAttribute("height"));
+  if (attrWidth && attrHeight) {
     return { width: attrWidth, height: attrHeight };
   }
 
-  const viewBox = svg.getAttribute("viewBox")?.split(/[\s,]+/).map(Number);
-  if (viewBox?.length === 4 && viewBox.every(Number.isFinite)) {
-    return { width: viewBox[2], height: viewBox[3] };
+  const viewBox = svg.getAttribute("viewBox")?.trim().split(/[\s,]+/).map(Number);
+  if (viewBox?.length === 4 && viewBox.every(Number.isFinite) && viewBox[2] > 0 && viewBox[3] > 0) {
+    const ratio = viewBox[2] / viewBox[3];
+    return {
+      width: attrWidth ?? (attrHeight ? attrHeight * ratio : viewBox[2]),
+      height: attrHeight ?? (attrWidth ? attrWidth / ratio : viewBox[3]),
+    };
   }
 
-  return { width: 512, height: 512 };
+  return { width: attrWidth ?? 512, height: attrHeight ?? 512 };
+}
+
+const SVG_UNIT_SCALE: Record<string, number> = {
+  px: 1, in: 96, cm: 96 / 2.54, mm: 96 / 25.4, q: 96 / 101.6, pt: 96 / 72, pc: 16,
+};
+
+function svgLengthInPixels(value: string | null): number | undefined {
+  const match = value?.trim().match(/^([+\-]?(?:\d*\.\d+|\d+\.?)(?:e[+\-]?\d+)?)(px|in|cm|mm|q|pt|pc)?$/i);
+  if (!match) return undefined;
+  const pixels = Number(match[1]) * SVG_UNIT_SCALE[(match[2] ?? "px").toLowerCase()];
+  return Number.isFinite(pixels) && pixels > 0 ? pixels : undefined;
+}
+
+/** Inline SVG pasted from HTML may omit the namespace required by an image. */
+export function svgImageMarkup(markup: string): string {
+  const parsed = new DOMParser().parseFromString(markup, "image/svg+xml");
+  const root = parsed.documentElement;
+  if (root.localName === "svg" && !root.namespaceURI) {
+    root.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    return new XMLSerializer().serializeToString(root);
+  }
+  return markup;
 }
 
 /** Turns a decode failure into something a non-technical user can act on. */

@@ -1,14 +1,14 @@
 "use client";
 
-import { useId, useRef, useState, type ReactNode } from "react";
-import { AlertCircle, ImagePlus, Loader2, Plus, X } from "lucide-react";
+import { useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { AlertCircle, FolderOpen, ImagePlus, Loader2, Plus, X } from "lucide-react";
 
 import { formatBytes } from "@/lib/image/files";
 
 /** The bordered card every image tool's interface sits inside. */
 export function ToolShell({ children }: { children: ReactNode }) {
   return (
-    <div className="space-y-6 rounded-custom-md border border-border-custom bg-bg p-4 shadow-custom-sm sm:p-6">
+    <div className="min-w-0 space-y-6 rounded-2xl border border-[#e4e7f3] bg-white p-4 shadow-custom-sm sm:p-6">
       {children}
     </div>
   );
@@ -49,7 +49,7 @@ export function ErrorBanner({
 /**
  * The upload control shared by every image tool.
  *
- * A real label wrapping a file input, so it works by keyboard and is announced
+ * A label associated with a file input, so it works by keyboard and is announced
  * properly; drag-and-drop is layered on top for mouse users.
  */
 export function ImageDropzone({
@@ -97,7 +97,8 @@ export function ImageDropzone({
         // Reset so choosing the same file twice still fires a change.
         event.target.value = "";
       }}
-      className="sr-only"
+      aria-describedby={compact ? undefined : `${inputId}-hint`}
+      className="peer sr-only"
     />
   );
 
@@ -107,7 +108,7 @@ export function ImageDropzone({
         {input}
         <label
           htmlFor={inputId}
-          className={`flex cursor-pointer items-center justify-center gap-2 rounded-custom-sm border border-dashed px-4 py-3 text-sm font-medium transition-colors ${
+          className={`flex cursor-pointer items-center justify-center gap-2 rounded-custom-sm border border-dashed px-4 py-3 text-sm font-medium transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-primary peer-focus-visible:outline-offset-2 ${
             isDragOver
               ? "bg-[var(--cat-surface)] text-[var(--cat-accent)]"
               : "border-border-custom bg-surface text-text-2 hover:text-text-custom"
@@ -126,18 +127,21 @@ export function ImageDropzone({
       {input}
       <label
         htmlFor={inputId}
-        className={`flex cursor-pointer flex-col items-center gap-3 rounded-custom-md border-2 border-dashed px-6 py-12 text-center transition-colors ${
-          isDragOver ? "bg-[var(--cat-surface)]" : "border-border-custom bg-surface"
+        className={`group flex cursor-pointer flex-col items-center gap-2.5 rounded-xl border-2 border-dashed px-4 py-7 text-center transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-primary peer-focus-visible:outline-offset-2 sm:py-9 ${
+          isDragOver ? "bg-[var(--cat-surface)]" : "border-[#dce1ef] bg-[#f8f9ff] hover:border-[var(--cat-accent)]"
         } ${disabled ? "pointer-events-none opacity-50" : ""}`}
         style={isDragOver ? { borderColor: "var(--cat-accent)" } : undefined}
       >
-        <ImagePlus size={40} style={{ color: "var(--cat-accent)" }} aria-hidden="true" />
-        <span className="text-base font-semibold text-text-custom">{title}</span>
-        <span className="text-sm text-text-2">or click to browse your device</span>
-        <span className="text-[11px] font-medium uppercase tracking-wider text-text-2 opacity-70">
-          {hint}
+        <span className="flex size-12 items-center justify-center rounded-xl bg-[var(--cat-surface)] text-[var(--cat-accent)]" aria-hidden="true">
+          <ImagePlus size={24} />
+        </span>
+        <span className="text-lg font-semibold text-text-custom">{title}</span>
+        <span className="inline-flex min-h-11 items-center gap-2 rounded-custom-sm bg-[var(--cat-accent)] px-4 text-sm font-semibold text-white group-hover:bg-[var(--cat-accent-hover)]">
+          <FolderOpen size={16} aria-hidden="true" />
+          {multiple ? "Choose images" : "Choose an image"}
         </span>
       </label>
+      <p id={`${inputId}-hint`} className="mt-2 text-center text-xs text-text-2">{hint}</p>
     </div>
   );
 }
@@ -335,21 +339,19 @@ export function ImageCard({
 export function useObjectUrls() {
   const urls = useRef<Set<string>>(new Set());
 
-  const create = (blob: Blob): string => {
-    const url = URL.createObjectURL(blob);
-    urls.current.add(url);
-    return url;
-  };
-
-  const release = (url: string) => {
-    URL.revokeObjectURL(url);
-    urls.current.delete(url);
-  };
-
-  const releaseAll = () => {
-    urls.current.forEach((url) => URL.revokeObjectURL(url));
-    urls.current.clear();
-  };
-
-  return { create, release, releaseAll };
+  return useMemo(() => ({
+    create(blob: Blob): string {
+      const url = URL.createObjectURL(blob);
+      urls.current.add(url);
+      return url;
+    },
+    release(url: string) {
+      URL.revokeObjectURL(url);
+      urls.current.delete(url);
+    },
+    releaseAll() {
+      urls.current.forEach((url) => URL.revokeObjectURL(url));
+      urls.current.clear();
+    },
+  }), []);
 }

@@ -4,9 +4,8 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { AlertTriangle, Info, MessageSquare } from "lucide-react";
 
 import { ErrorBanner, StatCard, TextInput, ToolShell } from "@/components/text/ui";
-import { analyseText } from "@/lib/text/stats";
 import { segmentSms } from "@/lib/text/sms";
-import { truncateGraphemes } from "@/lib/text/segment";
+import { countGraphemes, countWords, truncateGraphemes } from "@/lib/text/segment";
 
 interface Preset {
   id: string;
@@ -21,37 +20,37 @@ const PRESETS: Preset[] = [
     id: "twitter-post",
     name: "X / Twitter post",
     limit: 280,
-    note: "Every link counts as 23 characters no matter how long it is.",
+    note: "Draft estimate. X uses its own weighting for links, emoji, and some scripts.",
   },
   {
     id: "instagram-caption",
     name: "Instagram caption",
     limit: 2200,
-    note: "The feed cuts the caption at 125 characters, so lead with the hook.",
+    note: "The feed may shorten the caption. Put essential details first.",
   },
   {
     id: "linkedin-post",
     name: "LinkedIn post",
     limit: 3000,
-    note: "Truncated at about 140 characters in the feed behind a “see more”.",
+    note: "The feed may show only the beginning of your post.",
   },
   {
     id: "meta-description",
     name: "Meta description",
     limit: 160,
-    note: "Google measures pixel width, so wide letters get cut before 160.",
+    note: "160 is a drafting guide. Search snippets vary by query and device.",
   },
   {
     id: "meta-title",
     name: "Page title",
     limit: 60,
-    note: "Titles past roughly 60 characters are truncated in search results.",
+    note: "60 is a drafting guide. The visible title depends on the text and available width.",
   },
   {
     id: "sms",
     name: "SMS",
     limit: 160,
-    note: "One emoji or curly quote drops the real limit to 70. See below.",
+    note: "The count below shows SMS units and message segments for the detected encoding.",
   },
   {
     id: "custom",
@@ -68,13 +67,19 @@ export default function CharacterCounterTool() {
   const [customLimit, setCustomLimit] = useState(500);
 
   const deferredText = useDeferredValue(text);
-  const stats = useMemo(() => analyseText(deferredText), [deferredText]);
+  const stats = useMemo(() => ({
+    characters: countGraphemes(deferredText),
+    charactersNoSpaces: countGraphemes(deferredText.replace(/\s/gu, "")),
+    codeUnits: deferredText.length,
+    words: countWords(deferredText),
+  }), [deferredText]);
   const sms = useMemo(() => segmentSms(deferredText), [deferredText]);
 
   const preset = PRESETS.find((entry) => entry.id === presetId) ?? PRESETS[0];
-  const limit = preset.id === "custom" ? customLimit : preset.limit;
+  const isSms = preset.id === "sms";
+  const limit = isSms ? sms.capacity : preset.id === "custom" ? customLimit : preset.limit;
 
-  const count = stats.characters;
+  const count = isSms ? sms.used : stats.characters;
   const remaining = limit - count;
   const percent = limit > 0 ? Math.min((count / limit) * 100, 100) : 0;
   const isOver = limit > 0 && count > limit;
@@ -159,6 +164,7 @@ export default function CharacterCounterTool() {
           <span className="text-2xl font-bold tabular-nums text-text-custom">
             {count.toLocaleString()}
             <span className="text-base font-medium text-text-2"> / {limit.toLocaleString()}</span>
+            {isSms && <span className="ml-1 text-sm font-medium text-text-2">SMS units</span>}
           </span>
           <span
             className={`text-sm font-semibold tabular-nums ${
@@ -178,7 +184,7 @@ export default function CharacterCounterTool() {
           />
         </div>
 
-        {isOver && (
+        {isOver && !isSms && (
           <details className="mt-2">
             <summary className="cursor-pointer text-xs font-semibold text-red-600">
               Show the text trimmed to {limit.toLocaleString()} characters

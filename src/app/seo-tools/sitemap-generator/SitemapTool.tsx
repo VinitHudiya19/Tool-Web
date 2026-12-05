@@ -12,10 +12,10 @@ import {
   TextInput,
   ToolShell,
 } from "@/components/seo-tools/ui";
-import { isAbsoluteUrl } from "@/lib/seo-tools/jsonLd";
 
 /** Caps from the sitemap protocol. */
 const MAX_URLS = 50_000;
+const MAX_XML_BYTES = 50 * 1024 * 1024;
 
 const FREQUENCIES = [
   { value: "", label: "Omit (recommended)" },
@@ -28,9 +28,10 @@ const FREQUENCIES = [
   { value: "never", label: "never" },
 ];
 
-const PRIORITIES = ["1.0", "0.9", "0.8", "0.7", "0.6", "0.5", "0.4", "0.3"].map(
-  (value) => ({ value, label: value }),
-);
+const PRIORITIES = [
+  { value: "", label: "Omit (recommended)" },
+  ...["1.0", "0.9", "0.8", "0.7", "0.6", "0.5", "0.4", "0.3"].map((value) => ({ value, label: value })),
+];
 
 /**
  * Escapes a URL for XML.
@@ -53,6 +54,17 @@ interface ParsedUrls {
   duplicates: string[];
 }
 
+function sitemapUrl(value: string): URL | null {
+  if (!/^https?:\/\//i.test(value)) return null;
+  try {
+    const url = new URL(value);
+    if (url.username || url.password || url.href.includes("#") || url.href.length >= 2048) return null;
+    return url;
+  } catch {
+    return null;
+  }
+}
+
 function parseUrls(input: string): ParsedUrls {
   const seen = new Set<string>();
   const valid: string[] = [];
@@ -60,13 +72,15 @@ function parseUrls(input: string): ParsedUrls {
   const duplicates: string[] = [];
 
   for (const line of input.split("\n")) {
-    const url = line.trim();
-    if (!url) continue;
+    const raw = line.trim();
+    if (!raw) continue;
 
-    if (!isAbsoluteUrl(url)) {
-      invalid.push(url);
+    const parsed = sitemapUrl(raw);
+    if (!parsed) {
+      invalid.push(raw);
       continue;
     }
+    const url = parsed.href;
 
     if (seen.has(url)) {
       duplicates.push(url);
@@ -82,46 +96,41 @@ function parseUrls(input: string): ParsedUrls {
 
 export default function SitemapTool() {
   const [urlText, setUrlText] = useState("");
-  const [lastmod, setLastmod] = useState(() => new Date().toISOString().slice(0, 10));
+  const [lastmod, setLastmod] = useState("");
   const [changefreq, setChangefreq] = useState("");
-  const [priority, setPriority] = useState("0.8");
-  const [homepagePriority, setHomepagePriority] = useState(true);
+  const [priority, setPriority] = useState("");
+  const [homepagePriority, setHomepagePriority] = useState(false);
 
   const parsed = useMemo(() => parseUrls(urlText), [urlText]);
+  const overCount = parsed.valid.length > MAX_URLS;
 
-  const xml = useMemo(() => {
-    if (parsed.valid.length === 0) return "";
+  const { xml, overSize } = useMemo(() => {
+    if (parsed.valid.length === 0 || overCount) return { xml: "", overSize: false };
 
-    const entries = parsed.valid.slice(0, MAX_URLS).map((url) => {
+    const entries = parsed.valid.map((url) => {
       const lines = [`  <url>`, `    <loc>${escapeXml(url)}</loc>`];
 
       if (lastmod.trim()) lines.push(`    <lastmod>${lastmod.trim()}</lastmod>`);
       if (changefreq) lines.push(`    <changefreq>${changefreq}</changefreq>`);
 
-      // The homepage is conventionally the most important page on a site.
-      let value = priority;
-      if (homepagePriority) {
-        try {
-          if (new URL(url).pathname === "/") value = "1.0";
-        } catch {
-          // Already validated, so this cannot realistically fire.
-        }
-      }
-      lines.push(`    <priority>${value}</priority>`);
+      const location = new URL(url);
+      const isHomepage = location.pathname === "/" && !location.search;
+      const value = homepagePriority && isHomepage ? "1.0" : priority;
+      if (value) lines.push(`    <priority>${value}</priority>`);
 
       lines.push(`  </url>`);
       return lines.join("\n");
     });
 
-    return [
+    const output = [
       '<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
       ...entries,
       "</urlset>",
     ].join("\n");
-  }, [parsed.valid, lastmod, changefreq, priority, homepagePriority]);
-
-  const overLimit = parsed.valid.length > MAX_URLS;
+    const exceedsSize = new Blob([output]).size > MAX_XML_BYTES;
+    return { xml: exceedsSize ? "" : output, overSize: exceedsSize };
+  }, [parsed.valid, lastmod, changefreq, priority, homepagePriority, overCount]);
 
   return (
     <ToolShell>
@@ -141,7 +150,7 @@ export default function SitemapTool() {
       </Field>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <Field id="lastmod" label="Last modified" hint="Use the real date content changed.">
+        <Field id="lastmod" label="Last modified" hint="Optional. Enter a date only if every listed page last changed on that date.">
           <TextInput id="lastmod" type="date" value={lastmod} onChange={setLastmod} />
         </Field>
 
@@ -154,7 +163,7 @@ export default function SitemapTool() {
           />
         </Field>
 
-        <Field id="priority" label="Default priority" hint="Relative within your own site.">
+        <Field id="priority" label="Default priority" hint="Google ignores this field.">
           <Select
             id="priority"
             value={priority}
@@ -174,27 +183,26 @@ export default function SitemapTool() {
         <span>
           Give the homepage priority 1.0
           <span className="mt-0.5 block text-xs text-text-2">
-            Any URL whose path is just / is treated as the homepage.
+            Applies to the site root without a query string.
           </span>
         </span>
       </label>
 
       {/* Validation feedback */}
-      {(parsed.invalid.length > 0 || parsed.duplicates.length > 0 || overLimit) && (
+      {(parsed.invalid.length > 0 || parsed.duplicates.length > 0 || overCount || overSize) && (
         <div role="status" className="space-y-2">
-          {overLimit && (
+          {overCount && (
             <Notice tone="error">
-              {parsed.valid.length.toLocaleString()} URLs exceeds the{" "}
-              {MAX_URLS.toLocaleString()} limit for one sitemap. Only the first{" "}
-              {MAX_URLS.toLocaleString()} are included — split the rest into
-              additional sitemaps and list them in a sitemap index.
+              One sitemap can include {MAX_URLS.toLocaleString()} URLs. Split the{" "}
+              {parsed.valid.length.toLocaleString()} URLs into multiple sitemaps.
             </Notice>
           )}
+          {overSize && <Notice tone="error">The XML exceeds the 50 MB sitemap limit. Split the URLs into smaller lists.</Notice>}
 
           {parsed.invalid.length > 0 && (
             <Notice tone="error">
-              {parsed.invalid.length} line{parsed.invalid.length === 1 ? "" : "s"} skipped
-              — not absolute URLs:{" "}
+              {parsed.invalid.length} line{parsed.invalid.length === 1 ? "" : "s"} skipped.
+              Use full HTTP or HTTPS URLs under 2,048 characters without fragments or credentials.{" "}
               <span className="font-mono">
                 {parsed.invalid.slice(0, 3).join(", ")}
                 {parsed.invalid.length > 3 && " …"}
@@ -216,7 +224,7 @@ export default function SitemapTool() {
           <>
             <p aria-live="polite" className="mb-3 text-sm text-text-2">
               <strong className="font-semibold text-text-custom">
-                {Math.min(parsed.valid.length, MAX_URLS).toLocaleString()} URL
+                {parsed.valid.length.toLocaleString()} URL
                 {parsed.valid.length === 1 ? "" : "s"}
               </strong>{" "}
               included.
@@ -233,9 +241,9 @@ export default function SitemapTool() {
               it in Search Console.
             </p>
           </>
-        ) : (
+        ) : !overCount && !overSize ? (
           <EmptyState message="Paste at least one absolute URL to generate the sitemap." />
-        )}
+        ) : null}
       </div>
     </ToolShell>
   );

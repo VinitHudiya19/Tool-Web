@@ -10,12 +10,12 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
   "image-compressor": {
     slug: "image-compressor",
     name: "Image Compressor",
-    title: "Image Compressor — Reduce Image Size Free",
+    title: "Image Compressor — Reduce Image File Size",
     description:
-      "Compress JPG, PNG and WebP images in your browser. Set a quality level or a target size and see exactly how much you saved.",
+      "Compress JPG, PNG, and WebP images. Compare sizes, adjust quality, or set a maximum file size per image before downloading.",
     h1: "Image Compressor",
     intro:
-      "Compressing an image reduces its file size by storing the picture less precisely, usually with no difference you can see at normal viewing size. Drop images in, choose how hard to compress, and download the results. Everything runs in your browser, so nothing is uploaded.",
+      "Reduce an image’s file size for sharing or uploading. Adjust the quality yourself or set a size limit and check the result before downloading.",
     iconName: "Minimize2",
     applicationCategory: "MultimediaApplication",
     features: [
@@ -166,10 +166,12 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
   "compress-image-to-100kb": {
     slug: "compress-image-to-100kb",
     name: "Compress Image to 100 KB",
-    title: "Compress Image to 100 KB — Free JPG & WebP Tool",
-    description: "Make an image 100 KB or smaller. Upload a JPG, PNG or WebP, check the output size, and download a JPEG or WebP right in your browser.",
+    title: "Compress Image to 100 KB — JPG & WebP",
+    description:
+      "Shrink your photo or screenshot to 100 KB or less. Check the final size in bytes and download a JPEG or WebP for your upload.",
     h1: "Compress Image to 100 KB",
-    intro: "Reduce an image to 100 KB or smaller for a form, email, or upload. The tool checks the encoded file size before offering the download and may resize the image when reducing quality alone cannot meet the limit.",
+    intro:
+      "Prepare a photo or screenshot for a 100 KB upload limit. The tool checks the encoded file size and can reduce the dimensions when adjusting quality alone is insufficient.",
     iconName: "ImageDown",
     applicationCategory: "MultimediaApplication",
     features: ["100 KB limit preselected", "Verified output size", "JPEG and WebP output", "Batch downloads"],
@@ -205,12 +207,12 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
   "image-converter": {
     slug: "image-converter",
     name: "Image Converter",
-    title: "Image Converter — JPG, PNG, WebP & AVIF",
+    title: "Image Converter — Convert JPG, PNG, WebP & AVIF",
     description:
-      "Convert images between JPG, PNG, WebP and AVIF in your browser. Batch convert, control quality, and download as a ZIP.",
+      "Convert images to JPG, PNG, WebP, or AVIF where supported. Adjust quality and download results individually or as a ZIP.",
     h1: "Image Converter",
     intro:
-      "Converting an image changes the format it is stored in — JPEG, PNG, WebP or AVIF — without changing what the picture shows. Each format has different strengths: JPEG for photos, PNG for transparency, WebP and AVIF for the smallest files. Drop images in, pick a target format, and download.",
+      "Convert one image or a batch to the same format. Choose JPG for wide compatibility, PNG for lossless output, or WebP or AVIF when your browser supports export.",
     iconName: "Repeat",
     applicationCategory: "MultimediaApplication",
     features: [
@@ -255,9 +257,9 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
       {
         title: "Anything to WebP",
         input: "JPEG at 85%, WebP at 85%",
-        output: "Typically 25–35% smaller",
+        output: "A WebP file with a size you can compare",
         explanation:
-          "WebP compresses better than JPEG at the same visual quality and is supported by every current browser.",
+          "Compare the exported file size and visible detail at your chosen WebP quality.",
       },
     ],
     benefits: [
@@ -304,7 +306,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
         id: "which-format",
         question: "Which image format should I use?",
         answer:
-          "WebP for almost everything on the web — it is smaller than JPEG and PNG and universally supported. JPEG for maximum compatibility with older software, PNG when you need transparency or pixel-exact graphics, AVIF when you want the smallest possible file.",
+          "Use JPEG for compatibility with older software and PNG for lossless graphics or transparency. Try WebP or AVIF for web photos and compare the actual size and detail.",
       },
       {
         id: "transparency",
@@ -322,7 +324,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
         id: "avif",
         question: "Should I use AVIF?",
         answer:
-          "AVIF produces the smallest files, often 20–30% below WebP at the same quality. Encoding is much slower and not every browser can create AVIF, though most can display it. Use it when file size matters more than encode time.",
+          "AVIF can reduce file size for photos. Availability depends on the browser doing the encoding. Compare the result with WebP before replacing your source file.",
       },
       {
         id: "quality-loss",
@@ -361,12 +363,12 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
   "image-resizer": {
     slug: "image-resizer",
     name: "Image Resizer",
-    title: "Image Resizer — Resize Images Online Free",
+    title: "Image Resizer — Change Width, Height or Percentage",
     description:
-      "Resize images by pixels or percentage, with the aspect ratio locked. Batch resize and download as a ZIP. Runs in your browser.",
+      "Resize images by width, height, or percentage while keeping their proportions. Preview pixel dimensions and download one image or a ZIP.",
     h1: "Image Resizer",
     intro:
-      "Resizing changes an image's pixel dimensions — useful when a photo is far larger than the space it will be shown in. Enter a width, a height or a percentage and the aspect ratio is kept for you. Resizing down also makes the file dramatically smaller, which is usually the real goal.",
+      "Set a width, height, or scale percentage and keep your image in proportion. Check the new pixel dimensions before resizing one photo or an entire batch.",
     iconName: "Scaling",
     applicationCategory: "MultimediaApplication",
     features: [
@@ -517,12 +519,12 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
   "webp-converter": {
     slug: "webp-converter",
     name: "WebP Converter",
-    title: "WebP Converter — Convert Images to WebP Free",
+    title: "WebP Converter — JPG and PNG to WebP or Back",
     description:
-      "Convert JPG and PNG images to WebP, or WebP back to JPG and PNG. Batch convert with quality control, all in your browser.",
+      "Convert JPG or PNG to WebP, or turn WebP into JPG or PNG. Adjust quality and download one image or a batch ZIP.",
     h1: "WebP Converter",
     intro:
-      "WebP is an image format that produces smaller files than JPEG and PNG at the same visual quality, typically 25–35% smaller. Every current browser supports it. Convert images to WebP to speed up a website, or convert WebP back to JPG or PNG when older software cannot open it.",
+      "Convert JPG and PNG images to WebP, or convert a WebP to JPG or PNG for another app. Compare the output size and choose PNG or WebP when you need transparency.",
     iconName: "FileImage",
     applicationCategory: "MultimediaApplication",
     features: [
@@ -606,7 +608,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
       "Images are limited to 25 MB each.",
     ],
     keyTakeaways: [
-      "WebP files are typically 25–35% smaller than equivalent JPEGs.",
+      "WebP supports lossy compression and transparent areas.",
       "WebP supports transparency, so it can replace PNG as well as JPEG.",
       "Every current browser displays WebP; some older desktop software does not.",
       "Conversion runs entirely in your browser.",
@@ -622,7 +624,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
         id: "how-much-smaller",
         question: "How much smaller are WebP files?",
         answer:
-          "Usually 25–35% smaller than a JPEG of the same visual quality, and often far smaller than PNG for photographic content. The exact saving depends on the image.",
+          "WebP can produce smaller files for photos. The saving depends on the image and the encoder settings, so compare the tool’s before-and-after sizes.",
       },
       {
         id: "support",
@@ -658,7 +660,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
         id: "vs-avif",
         question: "Is AVIF better than WebP?",
         answer:
-          "AVIF compresses better still, often 20–30% below WebP. It encodes much more slowly and fewer browsers can create it, so WebP remains the more practical default today.",
+          "Both support transparency, and savings vary with the image and settings. If your browser offers both formats, compare the actual output from each.",
       },
       {
         id: "privacy",
@@ -673,12 +675,12 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
   "avif-converter": {
     slug: "avif-converter",
     name: "AVIF Converter",
-    title: "AVIF Converter — Convert Images to AVIF Free",
+    title: "AVIF Converter — Convert AVIF to JPG or PNG",
     description:
-      "Convert JPG, PNG and WebP images to AVIF, the smallest modern image format, or convert AVIF back for compatibility.",
+      "Open AVIF images and export them as JPG, PNG, or WebP. Convert to AVIF when your browser supports AVIF encoding.",
     h1: "AVIF Converter",
     intro:
-      "AVIF is currently the most efficient widely-supported image format, producing files roughly 20–30% smaller than WebP and around half the size of JPEG at the same quality. It supports transparency and high dynamic range. The trade-off is slower encoding and patchier support for creating files.",
+      "Convert an AVIF image to JPG, PNG, or WebP. The tool also offers AVIF output when your browser can encode it.",
     iconName: "ImageDown",
     applicationCategory: "MultimediaApplication",
     features: [
@@ -732,7 +734,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
       {
         title: "The smallest files available",
         description:
-          "Typically 20–30% below WebP and around half the size of JPEG at matched visual quality.",
+          "Compare the exported size and keep the version that preserves the detail you need.",
       },
       {
         title: "Degrades gracefully",
@@ -747,7 +749,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
       {
         title: "Transparency and wide colour",
         description:
-          "AVIF carries an alpha channel and supports high dynamic range, which JPEG cannot.",
+          "AVIF and PNG support transparent areas. Choose PNG when you need lossless output and the destination accepts it.",
       },
       {
         title: "Runs in your browser",
@@ -772,19 +774,19 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
         id: "what-is",
         question: "What is AVIF?",
         answer:
-          "An image format derived from the AV1 video codec. It compresses far more efficiently than JPEG or WebP and supports transparency, animation and high dynamic range.",
+          "AVIF is an image format based on AV1 that supports transparency. QuickToolz exports a still image when AVIF encoding is available.",
       },
       {
         id: "how-much-smaller",
         question: "How much smaller is AVIF?",
         answer:
-          "Roughly 20–30% smaller than WebP and around half the size of JPEG at comparable visual quality. Photographs with smooth gradients benefit most.",
+          "The difference depends on the image and quality setting. Try both output formats and compare the new sizes and visible detail.",
       },
       {
         id: "support",
         question: "Which browsers support AVIF?",
         answer:
-          "Chrome, Firefox, Safari and Edge all display AVIF. Creating AVIF in the browser is less universal, which is why this tool tests your browser before offering it as an output.",
+          "Decoding and encoding have separate support. If AVIF is missing from the output options, try JPG, PNG, or WebP. If your browser can decode the AVIF file, it can still display the preview.",
       },
       {
         id: "why-slow",
@@ -820,7 +822,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
         id: "privacy",
         question: "Does AVIF encoding happen on a server?",
         answer:
-          "No. AVIF encoding is done by your browser's own image pipeline. Nothing is uploaded, so the only limit is your machine's memory rather than an upload quota.",
+          "No. AVIF encoding is done by your browser's own image pipeline. The batch converter accepts up to 25 MB per image and 100 MB total.",
       },
     ],
     relatedSlugs: ["webp-converter", "image-converter", "image-compressor", "image-resizer"],
@@ -829,12 +831,12 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
   "image-cropper": {
     slug: "image-cropper",
     name: "Image Cropper",
-    title: "Image Cropper — Crop Images Online Free",
+    title: "Image Cropper — Crop Photos to Square or 16:9",
     description:
-      "Crop images to any aspect ratio with a drag handle and live preview. Presets for square, 16:9 and social sizes. Runs in your browser.",
+      "Crop a photo with an adjustable selection or choose a ratio like 1:1, 4:5, or 16:9. Check the pixel dimensions before downloading.",
     h1: "Image Cropper",
     intro:
-      "Cropping cuts away part of an image to change its framing or its shape. Drag the crop box over the area you want, or pick a preset ratio such as square or 16:9, and download the result. Unlike resizing, cropping removes content rather than scaling everything down.",
+      "Keep just the part of the image you need. Drag the crop box freely or lock it to a ratio such as 1:1 for a profile image or 16:9 for a header.",
     iconName: "Crop",
     applicationCategory: "MultimediaApplication",
     features: [
@@ -984,12 +986,12 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
   "image-watermark": {
     slug: "image-watermark",
     name: "Image Watermark",
-    title: "Add Watermark to Image — Free Online Tool",
+    title: "Watermark Image — Add a Text Watermark to Photos",
     description:
-      "Add a text watermark to your images with control over position, size, colour and opacity. Batch apply and download as a ZIP.",
+      "Add a text watermark to one or more images. Adjust placement, size, color, opacity, and rotation, then download your files.",
     h1: "Image Watermark",
     intro:
-      "A watermark is text or a mark placed over an image to identify its owner or mark it as a draft. This tool overlays text you choose, with control over position, size, colour, opacity and rotation, then writes it permanently into the downloaded file.",
+      "Add your name, copyright notice, or a draft label to one image or a batch. Preview the watermark and adjust its position, size, opacity, or rotation before downloading.",
     iconName: "Stamp",
     applicationCategory: "MultimediaApplication",
     features: [
@@ -1066,7 +1068,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
       },
     ],
     limitations: [
-      "Text watermarks only — image and logo watermarks are not supported.",
+      "Choose text such as a name, copyright notice, or draft label.",
       "A watermark deters casual copying but can be removed by someone determined, especially a small corner mark.",
       "The watermark is permanent in the download. Keep your originals.",
       "Images are limited to 25 MB each.",
@@ -1106,7 +1108,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
         id: "logo",
         question: "Can I use my logo instead of text?",
         answer:
-          "Not in this version — text only. For a logo watermark, place the image manually in an editor, or export your logo as text-like initials.",
+          "This tool adds text. Use your name, brand initials, or a short label for the watermark.",
       },
       {
         id: "batch",
@@ -1139,12 +1141,12 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
   "metadata-remover": {
     slug: "metadata-remover",
     name: "Image Metadata Remover",
-    title: "Remove Image Metadata — Strip EXIF Free",
+    title: "Image Metadata Remover — Remove EXIF & GPS Data",
     description:
-      "Strip EXIF and location data from photos before sharing them. See exactly what your image reveals, then remove it in your browser.",
+      "Check photos for EXIF details such as camera data and GPS coordinates. Export a new JPG or PNG without the original metadata.",
     h1: "Image Metadata Remover",
     intro:
-      "Photos carry hidden metadata called EXIF: the camera and phone model, the exact date and time, camera settings, and often the GPS coordinates where the photo was taken. This tool shows you what is there and produces a clean copy with it removed, without changing how the picture looks.",
+      "See which EXIF details can be read from your image, including camera information and GPS coordinates when present. Download a re-encoded JPG or PNG without the original metadata.",
     iconName: "ShieldOff",
     applicationCategory: "SecurityApplication",
     features: [
@@ -1295,12 +1297,12 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
   "ico-generator": {
     slug: "ico-generator",
     name: "ICO Generator",
-    title: "ICO Generator — Create Favicon Files Free",
+    title: "ICO Generator — Create a Favicon from an Image",
     description:
-      "Turn any image into a multi-size .ico favicon. Generates 16, 32, 48 and 64 pixel versions in one file, in your browser.",
+      "Make a favicon with 16, 32, 48, and 64 pixel versions in one ICO file. Preview each size and keep transparent areas.",
     h1: "ICO Generator",
     intro:
-      "An ICO file is the format browsers expect for a favicon, and it can hold several sizes in one file so the browser picks the right one. Upload a square image and this generator produces a multi-size .ico containing 16, 32, 48 and 64 pixel versions, ready to drop at your site root.",
+      "Create one .ico file with four sizes for a browser favicon or desktop icon. Preview the smallest version before downloading to check whether your design is still readable.",
     iconName: "AppWindow",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -1450,12 +1452,12 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
   "svg-optimizer": {
     slug: "svg-optimizer",
     name: "SVG Optimizer",
-    title: "SVG Optimizer — Minify SVG Files Free",
+    title: "SVG Optimizer — Minify SVG Files and Markup",
     description:
-      "Clean and minify SVG files. Removes editor cruft, comments and hidden metadata while keeping the graphic identical.",
+      "Optimize an SVG file or pasted markup with SVGO. Compare previews and file sizes before copying or downloading the SVG.",
     h1: "SVG Optimizer",
     intro:
-      "SVG files exported from design tools carry a great deal of invisible overhead: editor metadata, comments, unused definitions and needlessly precise numbers. Optimising strips all of it while leaving the graphic pixel-identical, commonly cutting file size by half or more.",
+      "Reduce SVG file size while keeping the result as a vector. Paste markup or choose an SVG file, review the before-and-after previews, then copy or download the output.",
     iconName: "FileCode2",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -1538,7 +1540,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
       "Very large SVGs may take a moment to process.",
     ],
     keyTakeaways: [
-      "Editor-exported SVGs are typically half metadata that browsers ignore.",
+      "Editor exports can contain comments and metadata that are unnecessary for display.",
       "Optimising removes it without changing the rendered graphic.",
       "Small icons benefit most, since fixed overhead is a larger share of the file.",
       "Always check the side-by-side comparison before publishing.",
@@ -1548,7 +1550,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
         id: "what-is",
         question: "What does optimising an SVG do?",
         answer:
-          "It removes everything the browser does not need to draw the graphic: editor metadata, comments, empty groups, unused definitions and excessive decimal precision. The rendered result is unchanged.",
+          "SVGO can remove comments, metadata, empty groups, and unused definitions, and shorten numeric values. Compare the preview before replacing original artwork.",
       },
       {
         id: "how-much",
@@ -1605,12 +1607,12 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
   "svg-to-png": {
     slug: "svg-to-png",
     name: "SVG to PNG",
-    title: "SVG to PNG Converter — Free & High Quality",
+    title: "SVG to PNG Converter — Set Width or Scale",
     description:
-      "Convert SVG files to PNG at any resolution. Set an exact size or scale factor, keep or flatten transparency, all in your browser.",
+      "Convert an SVG file or pasted markup to PNG. Set the pixel width or scale, choose a transparent or solid background, and preview the result.",
     h1: "SVG to PNG",
     intro:
-      "SVG is a vector format that scales to any size without losing sharpness, but many places — email, older software, social platforms — accept only bitmaps. Converting to PNG rasterises the vector at a resolution you choose. Because SVG has no fixed pixel size, you decide how large the output should be.",
+      "Export an SVG as a PNG at a set width or scale. Keep the background transparent for logos, or fill it with a color for slides and other documents.",
     iconName: "ImagePlus",
     applicationCategory: "MultimediaApplication",
     features: [
@@ -1626,7 +1628,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
       },
       {
         name: "Choose a resolution",
-        text: "Set an exact pixel width or a scale multiplier. Because SVG is vector, any size renders perfectly sharp.",
+        text: "Set a pixel width or scale multiplier. The tool keeps the SVG’s proportions and shows the target dimensions.",
       },
       {
         name: "Decide on the background",
@@ -1687,7 +1689,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
     ],
     limitations: [
       "PNG is a bitmap, so the result no longer scales freely. Render at the largest size you will need.",
-      "SVGs referencing external fonts or images may not render those parts, since the browser cannot always fetch them during conversion.",
+      "Use a self-contained SVG with embedded assets. Browser image rendering can omit external fonts and images.",
       "Scripted or interactive SVG becomes a static picture.",
       "Very large output sizes can exhaust browser memory.",
     ],
@@ -1759,12 +1761,12 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
   "color-picker": {
     slug: "color-picker",
     name: "Color Picker",
-    title: "Image Color Picker — Extract Colors & Palette",
+    title: "Image Color Picker — Get HEX, RGB, HSL & Palette",
     description:
-      "Pick colours from any image and extract its dominant palette. Get HEX, RGB and HSL values with one-click copying.",
+      "Pick a color from an image and copy its HEX, RGB, or HSL value. See the dominant palette and zoom in to sample a color.",
     h1: "Image Color Picker",
     intro:
-      "An image colour picker reads the exact colour of any pixel you click and extracts the palette that dominates the picture. Upload an image, click anywhere to sample a colour, and copy it as HEX, RGB or HSL — useful for matching a design to a photograph or pulling a palette from a reference.",
+      "Click or tap an image to sample a color and copy it as HEX, RGB, or HSL. Use the palette to see which colors appear most often.",
     iconName: "Pipette",
     applicationCategory: "DesignApplication",
     features: [
@@ -1857,7 +1859,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
         id: "how-works",
         question: "How does picking a colour from an image work?",
         answer:
-          "The image is drawn to a canvas and the pixel under your cursor is read directly, giving its exact red, green and blue values. Those are then expressed as HEX, RGB and HSL.",
+          "The tool reads the red, green, and blue values from the canvas preview. Large source images are scaled down before sampling.",
       },
       {
         id: "hex-rgb-hsl",

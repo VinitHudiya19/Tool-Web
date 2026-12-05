@@ -74,7 +74,7 @@ export default function ImageWatermarkTool() {
 
   const addFiles = async (files: FileList) => {
     setError("");
-    const accepted: Source[] = [];
+    const accepted: Omit<Source, "previewUrl">[] = [];
 
     for (const file of Array.from(files)) {
       const problem = validateImage(file);
@@ -90,7 +90,6 @@ export default function ImageWatermarkTool() {
           file,
           width: decoded.width,
           height: decoded.height,
-          previewUrl: urls.create(file),
         });
         decoded.release();
       } catch (cause) {
@@ -99,7 +98,8 @@ export default function ImageWatermarkTool() {
       }
     }
 
-    setSources((current) => [...current, ...accepted]);
+    const newSources = accepted.map((item) => ({ ...item, previewUrl: urls.create(item.file) }));
+    setSources((current) => [...current, ...newSources]);
   };
 
   /**
@@ -382,7 +382,7 @@ export default function ImageWatermarkTool() {
                   downloadAsZip(
                     results.map((result) => ({ name: result.name, blob: result.blob })),
                     "watermarked.zip",
-                  )
+                  ).catch(() => setError("Could not create the ZIP. Download each image separately."))
                 }
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-custom-sm border border-border-custom bg-bg px-6 text-sm font-medium text-text-2 transition-colors hover:text-text-custom focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
               >

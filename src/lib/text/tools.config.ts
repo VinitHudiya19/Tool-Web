@@ -1,4 +1,5 @@
 import type { SeoToolConfig } from "@/lib/seo-tools/types";
+import { TYPING_TOOL } from "./typing.config";
 
 /**
  * Content for the text tool pages.
@@ -7,15 +8,16 @@ import type { SeoToolConfig } from "@/lib/seo-tools/types";
  * and one set of schema builders serve them all.
  */
 export const TEXT_TOOLS: Record<string, SeoToolConfig> = {
+  "typing-test": TYPING_TOOL,
   "word-counter": {
     slug: "word-counter",
     name: "Word Counter",
-    title: "Word Counter — Count Words & Reading Time",
+    title: "Word Counter — Count Words & Estimate Reading Time",
     description:
-      "Count words, sentences and paragraphs as you type, with reading time and the words you lean on most. Runs in your browser.",
+      "Count words, characters, sentences, and paragraphs as you type. Check estimated reading and speaking times or load a plain text file.",
     h1: "Word Counter",
     intro:
-      "A word counter reports how many words, sentences and paragraphs a piece of writing contains, and estimates how long it takes to read aloud or in silence. This one counts sentences using the Unicode text rules, so an abbreviation like “Dr.” or a price like 9.99 does not get mistaken for the end of a sentence. Everything is measured in your browser as you type.",
+      "Count words in a draft and see its character count, sentences, and paragraphs update as you edit. Check the estimated time to read it silently or aloud.",
     iconName: "AlignLeft",
     applicationCategory: "UtilitiesApplication",
     features: [
@@ -157,18 +159,18 @@ export const TEXT_TOOLS: Record<string, SeoToolConfig> = {
           "No. The text stays in the page and is never transmitted, stored or logged. Closing the tab discards it, which is what you want for an unpublished draft or anything under embargo.",
       },
     ],
-    relatedSlugs: ["character-counter", "case-converter"],
+    relatedSlugs: ["character-counter", "case-converter", "typing-test"],
   },
 
   "character-counter": {
     slug: "character-counter",
     name: "Character Counter",
-    title: "Character Counter — Live Limits for Posts & SMS",
+    title: "Character Counter — Count Characters & SMS Segments",
     description:
-      "Count characters against Twitter, Instagram, SMS and meta tag limits. Counts emoji as one character, the way readers see them.",
+      "Count characters with or without spaces. Check draft limits and see how emoji or special characters affect SMS encoding and segment count.",
     h1: "Character Counter",
     intro:
-      "A character counter measures text against a length limit — a social post, a meta description, a text message. The catch is that a single emoji is two units to JavaScript and eleven for a family emoji, so most counters report a number no reader would recognise. This one counts what people actually see, and shows the underlying units separately for the systems that bill by them.",
+      "Count the characters people see and compare them with UTF-16 code units. Choose a draft limit or switch to SMS to see encoding units and segment count.",
     iconName: "Hash",
     applicationCategory: "UtilitiesApplication",
     features: [
@@ -193,7 +195,7 @@ export const TEXT_TOOLS: Record<string, SeoToolConfig> = {
       },
       {
         name: "For a text message, read the segments",
-        text: "One non-GSM character switches the whole message to UCS-2 and cuts the limit from 160 to 70. The segment count shows how many messages will actually be billed.",
+        text: "Characters outside GSM-7 switch the estimate to 16-bit encoding. The tool shows typical SMS units and segments. Billing rules can vary by provider.",
       },
     ],
     examples: [
@@ -295,7 +297,7 @@ export const TEXT_TOOLS: Record<string, SeoToolConfig> = {
         id: "meta-description",
         question: "What length should a meta description be?",
         answer:
-          "Around 150 to 160 characters. Google measures the rendered width in pixels rather than counting characters, so a description full of wide letters can be cut earlier — treat 160 as a ceiling, not a target.",
+          "About 150 to 160 characters can be a starting point. Google’s displayed snippet varies with the query, device, and available width. Put the central detail early.",
       },
       {
         id: "custom-limit",
@@ -310,18 +312,18 @@ export const TEXT_TOOLS: Record<string, SeoToolConfig> = {
           "No. The text is counted in your browser and never transmitted. An embargoed announcement or an unsent message stays entirely on your machine.",
       },
     ],
-    relatedSlugs: ["word-counter", "case-converter"],
+    relatedSlugs: ["word-counter", "case-converter", "typing-test"],
   },
 
   "case-converter": {
     slug: "case-converter",
     name: "Case Converter",
-    title: "Case Converter — camelCase, snake_case & More",
+    title: "Case Converter — Title Case, UPPERCASE & camelCase",
     description:
-      "Convert text between UPPERCASE, Title Case, camelCase, snake_case and kebab-case. Splits existing camelCase properly and keeps accents.",
+      "Change capitalization or convert identifiers to camelCase, snake_case, and more. Preview, copy, or download the converted text.",
     h1: "Case Converter",
     intro:
-      "A case converter rewrites text in a different capitalisation style — sentence case for prose, camelCase or snake_case for code. Two things usually go wrong elsewhere: converting getUserName to snake_case gives getusername because the existing word boundaries are ignored, and any accented or non-Latin character is silently deleted. Both are handled correctly here.",
+      "Convert a headline to title case, change a paragraph to sentence case, or format a list of identifiers as snake_case. Copy the result or download a text file.",
     iconName: "Type",
     applicationCategory: "UtilitiesApplication",
     features: [
@@ -463,7 +465,7 @@ export const TEXT_TOOLS: Record<string, SeoToolConfig> = {
           "No. Every conversion is a string operation performed in the page. Internal field names or an unreleased product description never leave your browser.",
       },
     ],
-    relatedSlugs: ["word-counter", "character-counter"],
+    relatedSlugs: ["word-counter", "character-counter", "typing-test"],
   },
 };
 

@@ -6,7 +6,7 @@ import { AlertCircle, Check, Copy, Download } from "lucide-react";
 /** The bordered card every SEO tool's interface sits inside. */
 export function ToolShell({ children }: { children: ReactNode }) {
   return (
-    <div className="space-y-6 rounded-custom-md border border-border-custom bg-bg p-4 shadow-custom-sm sm:p-6">
+    <div className="min-w-0 space-y-6 rounded-2xl border border-[#e4e7f3] bg-white p-4 shadow-custom-sm sm:p-6">
       {children}
     </div>
   );

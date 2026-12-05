@@ -451,6 +451,13 @@ export default function EditTool() {
         onDeleteSelected={() => selectedId && deleteObject(selectedId)}
       />
 
+      {(tool === "whiteout" || tool === "edit-text") && (
+        <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          These edits cover the original content. The underlying text can still
+          be present in the downloaded PDF.
+        </p>
+      )}
+
       <input
         ref={imageInputRef}
         type="file"

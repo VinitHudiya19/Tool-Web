@@ -491,7 +491,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "color-picker",
     name: "Color Picker",
-    description: "Pick pixel colors from images with magnifying loupe, extract dominant palettes, and convert color values.",
+    description: "Sample colors from an image and copy HEX, RGB, or HSL values.",
     category: "Image Tools",
     categorySlug: "image-tools",
     iconName: "Pipette",
@@ -649,7 +649,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "schema-generator",
     name: "Schema Generator",
-    description: "Generate structured JSON-LD markup for articles, FAQs, products, and organizations.",
+    description: "Create JSON-LD for articles, products, local businesses, events, and more.",
     category: "SEO Tools",
     categorySlug: "seo-tools",
     iconName: "Search",
@@ -660,7 +660,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "faq-schema-generator",
     name: "FAQ Schema Generator",
-    description: "Generate structured FAQ JSON-LD schema markup for search visibility.",
+    description: "Create FAQPage JSON-LD from questions and answers visible on your page.",
     category: "SEO Tools",
     categorySlug: "seo-tools",
     iconName: "HelpCircle",
@@ -671,7 +671,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "breadcrumb-schema-generator",
     name: "Breadcrumb Schema Generator",
-    description: "Create breadcrumb schema lists to show hierarchy in Google Search results.",
+    description: "Describe the order of pages in a breadcrumb trail with JSON-LD.",
     category: "SEO Tools",
     categorySlug: "seo-tools",
     iconName: "Map",
@@ -682,7 +682,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "meta-title-generator",
     name: "Meta Title Generator",
-    description: "Write perfect titles for web pages matching Google's character lengths.",
+    description: "Generate title tag ideas and compare their estimated search result widths.",
     category: "SEO Tools",
     categorySlug: "seo-tools",
     iconName: "FileText",
@@ -693,7 +693,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "meta-description-generator",
     name: "Meta Description Generator",
-    description: "Create engaging meta descriptions that increase organic click-through rates.",
+    description: "Draft, edit, and preview a page’s meta description.",
     category: "SEO Tools",
     categorySlug: "seo-tools",
     iconName: "Search",
@@ -749,7 +749,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "sitemap-generator",
     name: "Sitemap Generator",
-    description: "Generate a valid XML sitemap from your URLs. Add URLs in bulk or one by one, set priority and change frequency, and download a ready-to-submit sitemap.xml.",
+    description: "Create sitemap.xml from a list of preferred URLs and review invalid entries.",
     category: "SEO Tools",
     categorySlug: "seo-tools",
     iconName: "Map",
@@ -760,7 +760,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "canonical-tag-checker",
     name: "Canonical Tag Checker",
-    description: "Check if any webpage has a canonical tag, whether it is self-referencing, and if there are redirect issues.",
+    description: "Check a public URL for declared canonicals and its redirect path.",
     category: "SEO Tools",
     categorySlug: "seo-tools",
     iconName: "Link",
@@ -798,7 +798,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "case-converter",
     name: "Case Converter",
-    description: "Convert string inputs to UPPERCASE, lowercase, Title Case, or camelCase.",
+    description: "Change capitalization or convert identifiers to camelCase, snake_case, and more.",
     category: "Text Tools",
     categorySlug: "text-tools",
     iconName: "Type",
@@ -809,7 +809,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "character-counter",
     name: "Character Counter",
-    description: "Count characters with and without spaces, and check social media limit constraints.",
+    description: "Count visible characters with or without spaces, and estimate SMS segments.",
     category: "Text Tools",
     categorySlug: "text-tools",
     iconName: "Hash",
@@ -888,7 +888,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "unlock-pdf",
     name: "Unlock PDF",
-    description: "Remove passwords and security restrictions from protected PDF files online.",
+    description: "Open an authorized PDF with its current password and save an unlocked copy.",
     category: "PDF Tools",
     categorySlug: "pdf-tools",
     iconName: "Unlock",
@@ -900,7 +900,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "protect-pdf",
     name: "Protect PDF",
-    description: "Secure your PDF documents with custom passwords and permissions.",
+    description: "Add an open password and choose printing, copying, and editing permissions.",
     category: "PDF Tools",
     categorySlug: "pdf-tools",
     iconName: "Lock",
@@ -912,7 +912,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "compress-pdf",
     name: "Compress PDF",
-    description: "Reduce PDF file sizes safely while preserving maximum visual quality.",
+    description: "Reduce PDF file size and compare results. Choose Lossless to keep selectable text.",
     category: "PDF Tools",
     categorySlug: "pdf-tools",
     iconName: "FileArchive",
@@ -924,7 +924,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "edit-pdf",
     name: "Edit PDF",
-    description: "Edit PDF files online for free. Add text, drawings, highlights, and annotations locally.",
+    description: "Correct visible text, fill a flat form, or add drawings and highlights.",
     category: "PDF Tools",
     categorySlug: "pdf-tools",
     iconName: "Edit",
@@ -937,7 +937,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "image-compressor",
     name: "Image Compressor",
-    description: "Compress JPG, PNG, and WEBP images online without losing quality. Adjust compression level and preview before/after in a split view.",
+    description: "Reduce image file size with a quality setting or a maximum size per file.",
     category: "Image Tools",
     categorySlug: "image-tools",
     iconName: "Image",
@@ -948,7 +948,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "image-resizer",
     name: "Image Resizer",
-    description: "Resize JPG, PNG, WEBP, and GIF images to exact pixel dimensions, percentage scale, or social media preset dimensions.",
+    description: "Resize by width, height, or percentage while keeping the image in proportion.",
     category: "Image Tools",
     categorySlug: "image-tools",
     iconName: "Scaling",
@@ -959,7 +959,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "image-converter",
     name: "Image Converter",
-    description: "Convert images between JPG, PNG, WEBP, and GIF formats online. Batch convert multiple files, adjust quality, and download instantly.",
+    description: "Convert images to JPG, PNG, WebP, or AVIF where supported.",
     category: "Image Tools",
     categorySlug: "image-tools",
     iconName: "ArrowRightLeft",
@@ -970,7 +970,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "image-cropper",
     name: "Image Cropper",
-    description: "Crop JPG, PNG, and WEBP images visually with ratio presets, custom selection boxes, and rotation.",
+    description: "Crop one image with free selection or presets such as 1:1 and 16:9.",
     category: "Image Tools",
     categorySlug: "image-tools",
     iconName: "Crop",
@@ -982,7 +982,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "image-watermark",
     name: "Image Watermark",
-    description: "Add text or logo watermarks to your images. Customise placement, opacity, rotation, and tile grids.",
+    description: "Add a text watermark and adjust its position, color, opacity, and rotation.",
     category: "Image Tools",
     categorySlug: "image-tools",
     iconName: "Sparkles",
@@ -1006,7 +1006,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "webp-converter",
     name: "WebP Converter",
-    description: "Convert JPG, PNG, and GIF images to optimized WebP format to speed up web pages.",
+    description: "Convert JPG or PNG to WebP, or convert WebP back to JPG or PNG.",
     category: "Image Tools",
     categorySlug: "image-tools",
     iconName: "FileImage",
@@ -1018,7 +1018,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "avif-converter",
     name: "AVIF Converter",
-    description: "Convert images to high-compression AVIF files in your browser, with an automatic check that your browser really produced AVIF.",
+    description: "Convert AVIF to JPG or PNG, or export AVIF when your browser supports it.",
     category: "Image Tools",
     categorySlug: "image-tools",
     iconName: "Zap",
@@ -1030,7 +1030,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "svg-optimizer",
     name: "SVG Optimizer",
-    description: "Optimize and minify SVG vectors to strip metadata, editor data, and reduce size autoritatively.",
+    description: "Minify an SVG file or pasted markup and compare before-and-after previews.",
     category: "Image Tools",
     categorySlug: "image-tools",
     iconName: "Code",
@@ -1042,7 +1042,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "svg-to-png",
     name: "SVG to PNG",
-    description: "Convert SVG vectors to high-resolution PNG images in your browser, at any scale or target width.",
+    description: "Turn SVG into PNG at a chosen width or scale, with an optional solid background.",
     category: "Image Tools",
     categorySlug: "image-tools",
     iconName: "FileOutput",
@@ -1054,7 +1054,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "ico-generator",
     name: "ICO Generator",
-    description: "Convert images to Windows ICO format with standard embedded sizes (16px to 256px) for favicons.",
+    description: "Create a favicon file with 16, 32, 48, and 64 pixel versions.",
     category: "Image Tools",
     categorySlug: "image-tools",
     iconName: "Grid",

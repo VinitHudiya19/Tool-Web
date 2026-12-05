@@ -14,22 +14,22 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
   "merge-pdf": {
     slug: "merge-pdf",
     name: "Merge PDF",
-    title: "Merge PDF — Combine PDF Files Online Free",
+    title: "Merge PDF — Combine PDF Files Online",
     description:
-      "Combine multiple PDFs into one file. Drag to set the page order, then download. Runs in your browser — no upload, no sign-up.",
+      "Combine two or more PDFs into one file. Drag to set the order or use the arrow buttons, then download. Up to 50 MB total in your browser.",
     h1: "Merge PDF",
     intro:
-      "Merging a PDF means joining two or more PDF files into a single document, one after another. Add your files, drag them into the order you want, and download the combined PDF. Pages are copied at full quality, so text stays selectable and images keep their original resolution.",
+      "Combine two or more PDF files into one document. Set the file order before merging so covers, reports, and appendices land on the right pages.",
     iconName: "Merge",
     applicationCategory: "BusinessApplication",
     processing: "browser",
     processingNote:
       "Merging runs entirely in your browser. Your files are never uploaded.",
     features: [
-      "Combine unlimited PDF files",
+      "Combine PDFs up to 50 MB total",
       "Drag to reorder before merging",
       "Lossless page copying",
-      "Works offline once loaded",
+      "Merge and download in your browser",
     ],
     steps: [
       {
@@ -127,7 +127,7 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
         id: "quality",
         question: "Does merging reduce quality?",
         answer:
-          "No. Pages are copied byte for byte rather than re-rendered. Images keep their original resolution and text remains selectable and searchable.",
+          "No. The tool copies pages without rendering them as images. Images keep their original resolution and selectable text stays selectable.",
       },
       {
         id: "order",
@@ -163,7 +163,7 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
         id: "time",
         question: "How long does merging take?",
         answer:
-          "Usually one to five seconds. Files close to the 50 MB limit can take around twenty seconds on an older phone.",
+          "Processing time depends on the number of pages, the files, and your device. Large scans may take longer on a phone.",
       },
       {
         id: "cost",
@@ -172,27 +172,18 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
           "No. The tool is free, adds no watermark, needs no account, and does not cap how many times you use it.",
       },
     ],
-    relatedSlugs: [
-      "split-pdf",
-      "compress-pdf",
-      "extract-pdf-pages",
-      "delete-pdf-pages",
-      "jpg-to-pdf",
-      "pdf-to-jpg",
-      "protect-pdf",
-      "edit-pdf",
-    ],
+    relatedSlugs: ["split-pdf", "extract-pdf-pages", "compress-pdf", "jpg-to-pdf"],
   },
 
   "split-pdf": {
     slug: "split-pdf",
     name: "Split PDF",
-    title: "Split PDF — Separate Pages Online Free",
+    title: "Split PDF — Separate Pages or Page Ranges",
     description:
-      "Split a PDF into single pages or custom ranges and download them individually or as a ZIP. Runs in your browser, no sign-up.",
+      "Split a PDF into one file per page or create a file for each range you enter. Download the results individually or as one ZIP.",
     h1: "Split PDF",
     intro:
-      "Splitting a PDF means breaking one document into several smaller PDFs. You can split every page into its own file, or cut the document into custom ranges such as 1-5 and 6-20. Each output keeps the original page quality.",
+      "Split one PDF into separate files. Choose one file per page or enter ranges such as 1–5 and 6–20 to create a PDF for each section.",
     iconName: "Scissors",
     applicationCategory: "BusinessApplication",
     processing: "browser",
@@ -312,13 +303,13 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
         id: "overlap",
         question: "What if my ranges overlap?",
         answer:
-          "Overlapping ranges are allowed and the same page will appear in more than one output file. The tool flags the overlap so it is not accidental.",
+          "Overlapping ranges are allowed. A page in both ranges appears in both output files.",
       },
       {
         id: "quality",
         question: "Do the split files lose quality?",
         answer:
-          "No. Pages are copied at full fidelity. A split page is byte-identical in content to the same page in the original.",
+          "The tool copies pages into new PDFs. Existing selectable text and image resolution are preserved.",
       },
       {
         id: "large",
@@ -339,27 +330,18 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
           "Each output carries its own copy of any shared resources, such as embedded fonts. Splitting a 10 MB file into ten parts can total more than 10 MB.",
       },
     ],
-    relatedSlugs: [
-      "merge-pdf",
-      "extract-pdf-pages",
-      "delete-pdf-pages",
-      "compress-pdf",
-      "pdf-to-jpg",
-      "jpg-to-pdf",
-      "protect-pdf",
-      "edit-pdf",
-    ],
+    relatedSlugs: ["extract-pdf-pages", "delete-pdf-pages", "merge-pdf", "pdf-to-jpg"],
   },
 
   "compress-pdf": {
     slug: "compress-pdf",
     name: "Compress PDF",
-    title: "Compress PDF — Reduce PDF File Size Free",
+    title: "Compress PDF — Reduce PDF File Size Online",
     description:
-      "Shrink a PDF so it fits an email or upload limit. Choose a quality level and see the exact size saved before you download.",
+      "Reduce PDF size for an email or upload limit. Compare the original and compressed sizes. Choose Lossless to preserve selectable text.",
     h1: "Compress PDF",
     intro:
-      "Compressing a PDF reduces its file size, usually by re-encoding the images inside it at a lower resolution. Pick a level, and the tool reports the original size, the new size and the percentage saved so you can judge the trade-off. Text and vector graphics stay sharp at every level.",
+      "Reduce PDF file size and compare the result before downloading. Choose Lossless to keep text selectable, or try a stronger setting for a scan.",
     iconName: "FileArchive",
     applicationCategory: "BusinessApplication",
     processing: "browser",
@@ -369,16 +351,16 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
       "Four compression levels",
       "Lossless mode that keeps text selectable",
       "Before and after size comparison",
-      "Text stays selectable",
+      "Returns the original if no smaller file is available",
     ],
     steps: [
       {
-        name: "Upload the PDF",
+        name: "Choose a PDF",
         text: "Drop a PDF onto the upload area or click to browse. The current file size is shown immediately.",
       },
       {
         name: "Pick a level",
-        text: "Lossless rebuilds the file and keeps text selectable. Balanced, Strong and Maximum re-encode each page as an image, trading searchable text for a much smaller file.",
+        text: "Lossless rebuilds the file and keeps text selectable. Balanced, Strong, and Maximum try encoding pages as JPEG images. The tool uses the lossless rebuild if it is smaller.",
       },
       {
         name: "Compress",
@@ -386,28 +368,28 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
       },
       {
         name: "Check the saving, then download",
-        text: "Compare the before and after sizes. If the saving is too small, try a stronger level; if the pages look soft, step back down.",
+        text: "Compare the before and after sizes. Choose Change compression level to try another setting with the same file.",
       },
     ],
     examples: [
       {
         title: "Scanned document that will not attach",
         input: "scan.pdf, 18.4 MB, Balanced",
-        output: "About 2-4 MB, comfortably under a 10 MB mail limit",
+        output: "A result you can compare with the 10 MB attachment limit",
         explanation:
           "Scans are photographs of paper. Lowering image resolution is where nearly all the saving comes from.",
       },
       {
         title: "Text-only document",
-        input: "invoice.pdf, 240 KB, Maximum",
-        output: "Roughly 230 KB — very little change",
+        input: "invoice.pdf, 240 KB, Lossless",
+        output: "A rebuilt copy or the original PDF if it is already smaller",
         explanation:
           "There are no photos to shrink. A PDF that is mostly text is already small, and compression has little left to remove.",
       },
       {
         title: "Keeping print quality",
         input: "brochure.pdf, 12 MB, Lossless",
-        output: "Around 11 MB with images untouched",
+        output: "A copy that preserves the image resolution and selectable text",
         explanation:
           "Lossless rebuilds the document from its parsed objects, dropping orphaned data and old revisions. Choose it when the PDF is going to a printer.",
       },
@@ -416,7 +398,7 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
       {
         title: "Real, measurable levels",
         description:
-          "Each level maps to a specific image resolution, so the difference between them is visible in the output size.",
+          "The three image-based settings use different render scales and JPEG quality levels.",
       },
       {
         title: "You see the result first",
@@ -424,9 +406,9 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
           "Original size, compressed size and percentage saved are shown before you commit to the download.",
       },
       {
-        title: "Text never gets blurry",
+        title: "Keep text selectable with Lossless",
         description:
-          "Only raster images are re-encoded. Text and vector graphics are left as they are and stay crisp at any zoom.",
+          "Lossless rebuilds the PDF and keeps text and vector graphics in their original form.",
       },
       {
         title: "A private option",
@@ -440,8 +422,8 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
       },
     ],
     limitations: [
-      "Levels other than Lossless re-encode each page as an image, so text stops being selectable and searchable in the result.",
-      "Strong compression can occasionally produce a larger file on an already-optimised PDF. When that happens the tool tells you and hands back your original.",
+      "When an image-based result is smaller, the downloaded pages are JPEG images and the text is no longer selectable or searchable.",
+      "If neither compression approach creates a smaller file, the result offers your original PDF for download.",
       "A PDF that is mostly text will barely shrink — there are no large images to re-encode.",
       "Maximum renders pages at 80% of natural size. Printed output at that level will look soft.",
       "Compression cannot be undone. Keep your original if you may need the full-resolution version.",
@@ -450,20 +432,20 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
       "Compression saves space mainly by lowering the resolution of embedded images.",
       "Balanced, Strong and Maximum render pages at roughly 150%, 110% and 80% of natural size before re-encoding them as JPEG.",
       "Scanned documents shrink dramatically; text-only PDFs barely change.",
-      "Text and vector graphics stay sharp at every level.",
+      "Lossless preserves text and vector graphics.",
     ],
     faqs: [
       {
         id: "how-works",
         question: "How does PDF compression actually work?",
         answer:
-          "Most of a large PDF is embedded images. Compression decodes those images, resamples them to a lower resolution and re-encodes them. Text and vector art are stored as instructions, not pixels, so they are left alone.",
+          "Lossless rebuilds the PDF to remove unused data. Balanced, Strong, and Maximum also try a JPEG image for each page, which can save more space on scans.",
       },
       {
         id: "levels",
         question: "Which level should I choose?",
         answer:
-          "Balanced for documents you will print, Strong for email and sharing, Maximum for screen-only reading. Use Lossless whenever the text must stay selectable.",
+          "Choose Lossless for selectable text or print detail. For scans, try Balanced first and compare the result with your size limit.",
       },
       {
         id: "no-change",
@@ -475,7 +457,7 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
         id: "quality-loss",
         question: "Will my text become blurry?",
         answer:
-          "No. Text is stored as font instructions rather than pixels, so it renders sharply at any zoom regardless of the level you pick. Only photographs and scans lose detail.",
+          "Text can look softer when a setting converts pages to JPEG images. Use Lossless to preserve the existing text and vector artwork.",
       },
       {
         id: "privacy",
@@ -493,7 +475,7 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
         id: "limit",
         question: "What is the file size limit?",
         answer:
-          "50 MB per file. If your document is larger, split it first, compress the parts, then merge them back together.",
+          "Compress PDF accepts one file up to 50 MB. Splitting and merging on QuickToolz also have a 50 MB limit.",
       },
       {
         id: "scanned",
@@ -505,30 +487,21 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
         id: "email",
         question: "What size do I need for email?",
         answer:
-          "Most mail providers cap attachments at 20-25 MB, and many corporate systems at 10 MB. The Balanced level usually brings a large scan under 10 MB.",
+          "Check the attachment limit for your email service or the recipient's system. Compare the final size with that limit before downloading.",
       },
     ],
-    relatedSlugs: [
-      "merge-pdf",
-      "split-pdf",
-      "pdf-to-jpg",
-      "jpg-to-pdf",
-      "delete-pdf-pages",
-      "extract-pdf-pages",
-      "protect-pdf",
-      "edit-pdf",
-    ],
+    relatedSlugs: ["split-pdf", "pdf-to-jpg", "jpg-to-pdf", "merge-pdf"],
   },
 
   "pdf-to-jpg": {
     slug: "pdf-to-jpg",
     name: "PDF to JPG",
-    title: "PDF to JPG — Convert PDF Pages to Images",
+    title: "PDF to JPG Converter — Export Pages as JPG or PNG",
     description:
-      "Turn PDF pages into JPG or PNG images at your chosen resolution. Preview each page, then download singly or as a ZIP.",
+      "Convert selected PDF pages to JPG or PNG. Choose a resolution, preview the images, and download individual pages or a ZIP.",
     h1: "PDF to JPG",
     intro:
-      "Converting a PDF to JPG renders each page as a flat image file. Choose which pages to convert, pick a resolution, and download the results as JPG or PNG. Use it when you need to paste a page into a slide deck, a document or a social post.",
+      "Turn PDF pages into JPG or PNG images. Pick the pages and resolution, then download the images you need for a slide, form, or document.",
     iconName: "Image",
     applicationCategory: "MultimediaApplication",
     processing: "browser",
@@ -547,7 +520,7 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
       },
       {
         name: "Choose pages and format",
-        text: "Convert every page or enter ranges like 1-4, 9. Pick JPG for photos and screenshots, PNG when you need a transparent or lossless image.",
+        text: "Convert every page or enter ranges like 1-4, 9. Pick JPG for photos and screenshots, PNG for lossless encoding of text and line art.",
       },
       {
         name: "Set the resolution",
@@ -676,27 +649,18 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
           "Rendering a page to a bitmap uses far more memory than copying it. A single high-resolution page can occupy tens of megabytes while being drawn, so the input limit is lower to keep the tool stable.",
       },
     ],
-    relatedSlugs: [
-      "jpg-to-pdf",
-      "compress-pdf",
-      "split-pdf",
-      "merge-pdf",
-      "extract-pdf-pages",
-      "delete-pdf-pages",
-      "edit-pdf",
-      "protect-pdf",
-    ],
+    relatedSlugs: ["jpg-to-pdf", "extract-pdf-pages", "split-pdf", "compress-pdf"],
   },
 
   "jpg-to-pdf": {
     slug: "jpg-to-pdf",
     name: "JPG to PDF",
-    title: "JPG to PDF — Convert Images to PDF Free",
+    title: "JPG to PDF Converter — Combine Images in One PDF",
     description:
-      "Turn JPG, PNG or WebP images into one PDF. Set page size, orientation and margins, reorder pages, then download.",
+      "Convert JPG, PNG, or WebP images into one PDF. Set the order, page size, orientation, and margins before downloading.",
     h1: "JPG to PDF",
     intro:
-      "Converting JPG to PDF places your images into a PDF document, one image per page. Add photos or scans, drag them into order, choose the page size and margins, and download a single PDF. It is the usual way to turn phone photos of paperwork into something you can email or file.",
+      "Turn photos and scans into one PDF, with one image per page. Set the order, page size, and margins before downloading.",
     iconName: "Images",
     applicationCategory: "MultimediaApplication",
     processing: "browser",
@@ -844,27 +808,18 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
           "This tool always produces a single PDF. To get separate files, convert them together and then run the result through the Split PDF tool.",
       },
     ],
-    relatedSlugs: [
-      "pdf-to-jpg",
-      "merge-pdf",
-      "compress-pdf",
-      "split-pdf",
-      "edit-pdf",
-      "protect-pdf",
-      "extract-pdf-pages",
-      "delete-pdf-pages",
-    ],
+    relatedSlugs: ["pdf-to-jpg", "merge-pdf", "compress-pdf", "edit-pdf"],
   },
 
   "extract-pdf-pages": {
     slug: "extract-pdf-pages",
     name: "Extract PDF Pages",
-    title: "Extract PDF Pages — Save Selected Pages",
+    title: "Extract PDF Pages — Save Selected Pages in One PDF",
     description:
-      "Pick the pages you want and save them as a new PDF. Click thumbnails or type ranges. Runs in your browser, no sign-up.",
+      "Choose PDF pages by thumbnail or page range and save them in a new PDF. The selected pages keep their original order.",
     h1: "Extract PDF Pages",
     intro:
-      "Extracting pages copies the pages you choose into a new PDF and leaves the original untouched. Select pages by clicking their thumbnails or by typing ranges such as 2-5, 9. The result is one file containing only those pages, in their original order and quality.",
+      "Save selected pages from a PDF in one new file. Click page thumbnails or enter a range such as 2–5, 9 to keep only those pages.",
     iconName: "FileOutput",
     applicationCategory: "BusinessApplication",
     processing: "browser",
@@ -1012,27 +967,18 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
           "Every thumbnail is a real render of that page, done in your browser. Pages appear progressively, and you can start selecting before the last one finishes.",
       },
     ],
-    relatedSlugs: [
-      "delete-pdf-pages",
-      "split-pdf",
-      "merge-pdf",
-      "compress-pdf",
-      "pdf-to-jpg",
-      "jpg-to-pdf",
-      "protect-pdf",
-      "edit-pdf",
-    ],
+    relatedSlugs: ["delete-pdf-pages", "split-pdf", "merge-pdf", "pdf-to-jpg"],
   },
 
   "delete-pdf-pages": {
     slug: "delete-pdf-pages",
     name: "Delete PDF Pages",
-    title: "Delete PDF Pages — Remove Pages Online",
+    title: "Delete PDF Pages — Remove Blank or Unwanted Pages",
     description:
-      "Remove blank or unwanted pages from a PDF. Click thumbnails to mark pages for deletion, then save the trimmed file.",
+      "Remove PDF pages by clicking thumbnails or entering page numbers. Review how many pages will remain and download the trimmed PDF.",
     h1: "Delete PDF Pages",
     intro:
-      "Deleting PDF pages produces a new PDF with the pages you marked removed. Click the thumbnails you do not want, or type their numbers, and download the trimmed document. The original file on your device stays as it was.",
+      "Remove blank or unwanted pages from a PDF. Select the pages to delete by thumbnail or page number, then download the pages you kept.",
     iconName: "Trash2",
     applicationCategory: "BusinessApplication",
     processing: "browser",
@@ -1180,27 +1126,18 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
           "Not while it is encrypted. Remove the password with Unlock PDF first, then delete pages from the unlocked copy.",
       },
     ],
-    relatedSlugs: [
-      "extract-pdf-pages",
-      "split-pdf",
-      "merge-pdf",
-      "compress-pdf",
-      "edit-pdf",
-      "pdf-to-jpg",
-      "jpg-to-pdf",
-      "protect-pdf",
-    ],
+    relatedSlugs: ["extract-pdf-pages", "split-pdf", "merge-pdf", "edit-pdf"],
   },
 
   "protect-pdf": {
     slug: "protect-pdf",
     name: "Protect PDF",
-    title: "Protect PDF — Add a Password Free",
+    title: "Password Protect PDF — Add a PDF Password",
     description:
-      "Encrypt a PDF with AES-256 and a password. Set printing and copying permissions, then download the protected file.",
+      "Password-protect your PDF with AES-256 encryption. Choose printing, copying, and editing permissions, then download the protected copy.",
     h1: "Protect PDF",
     intro:
-      "Protecting a PDF encrypts its contents so it cannot be opened without the password. This tool applies AES-256 encryption, the strongest option in the PDF specification, and can also restrict printing, copying and editing. Encryption happens in your browser, so neither the file nor the password is ever sent anywhere.",
+      "Add a password that readers must enter to open your PDF. Set printing, copying, editing, and commenting permissions before downloading.",
     iconName: "Lock",
     applicationCategory: "SecurityApplication",
     processing: "browser",
@@ -1208,7 +1145,7 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
       "Encryption runs in your browser. Neither your file nor your password is uploaded.",
     features: [
       "AES-256 encryption",
-      "Separate owner password",
+      "Password required to open the PDF",
       "Printing and copying permissions",
       "Password strength feedback",
     ],
@@ -1223,7 +1160,7 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
       },
       {
         name: "Choose permissions",
-        text: "Optionally allow or block printing, copying, editing and annotating, and set a separate owner password to control them.",
+        text: "Choose whether PDF readers should allow printing, copying, editing, or commenting.",
       },
       {
         name: "Encrypt and download",
@@ -1239,11 +1176,11 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
           "Send the password separately — by phone or message — rather than in the same email as the file.",
       },
       {
-        title: "A read-only handout",
-        input: "handout.pdf, owner password set, printing allowed, editing blocked",
-        output: "A PDF that opens freely but refuses edits in compliant readers",
+        title: "A handout students can print",
+        input: "handout.pdf, open password set, printing allowed, editing disabled",
+        output: "A password-protected PDF with printing allowed",
         explanation:
-          "With only an owner password set, anyone can open the file, but permissions restrict what they can do with it.",
+          "Readers enter the password to open the handout. Compatible PDF readers apply the selected permission settings.",
       },
       {
         title: "Payroll records for storage",
@@ -1267,7 +1204,7 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
       {
         title: "Permissions as well as passwords",
         description:
-          "Block printing, copying, editing or annotating independently of whether a password is needed to open the file.",
+          "Set permissions for readers who already know the open password.",
       },
       {
         title: "Strength feedback while typing",
@@ -1275,9 +1212,9 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
           "The strength meter shows immediately whether your password is long and varied enough to be worth using.",
       },
       {
-        title: "Works in every standard reader",
+        title: "Uses standard PDF encryption",
         description:
-          "Standard PDF encryption is understood by Acrobat, Preview, Chrome, Edge and mobile readers alike.",
+          "Open the saved file in your usual PDF reader to check the password prompt before sharing.",
       },
     ],
     limitations: [
@@ -1307,9 +1244,9 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
       },
       {
         id: "user-vs-owner",
-        question: "What is the difference between the user and owner password?",
+        question: "Can I set permissions without requiring an open password?",
         answer:
-          "The user password is required to open the document. The owner password governs permissions such as printing and editing. Setting only an owner password lets anyone open the file while still restricting what they can do.",
+          "Protect PDF requires an open password. The permission choices apply after the reader enters it.",
       },
       {
         id: "permissions-real",
@@ -1337,9 +1274,9 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
       },
       {
         id: "readers",
-        question: "Will the protected file open everywhere?",
+        question: "How can I check the password before sharing?",
         answer:
-          "Yes. This uses standard PDF encryption, so Acrobat, macOS Preview, Chrome, Edge and mobile readers all prompt for the password normally.",
+          "Download the file and open it in the reader you plan to use. Check that it prompts for the password and that your password opens it.",
       },
       {
         id: "content-change",
@@ -1348,27 +1285,18 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
           "No. Pages, text, images and formatting are unchanged. Only a security layer is added, so the file size grows very slightly.",
       },
     ],
-    relatedSlugs: [
-      "unlock-pdf",
-      "merge-pdf",
-      "compress-pdf",
-      "split-pdf",
-      "edit-pdf",
-      "extract-pdf-pages",
-      "delete-pdf-pages",
-      "jpg-to-pdf",
-    ],
+    relatedSlugs: ["unlock-pdf", "compress-pdf", "edit-pdf", "merge-pdf"],
   },
 
   "unlock-pdf": {
     slug: "unlock-pdf",
     name: "Unlock PDF",
-    title: "Unlock PDF — Remove PDF Password Free",
+    title: "Unlock PDF — Remove a Known PDF Password",
     description:
-      "Remove the password from a PDF you own. Text stays selectable and quality is unchanged. Enter the password to decrypt.",
+      "Use the current password to open a PDF you own or can modify. Save a copy that opens without a password. Processing stays in your browser.",
     h1: "Unlock PDF",
     intro:
-      "Unlocking a PDF removes its encryption so it opens without a password and can be edited, merged or printed normally. You need the current password — this tool decrypts a file you can already open, it does not guess or crack passwords. Decryption is lossless, so text stays selectable and pages keep their original quality.",
+      "Save an unlocked copy of a PDF you own or are authorized to modify. Enter the current open password when prompted.",
     iconName: "Unlock",
     applicationCategory: "SecurityApplication",
     processing: "browser",
@@ -1402,9 +1330,9 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
       {
         title: "A bank statement you keep re-typing the password for",
         input: "statement.pdf with an open password, correct password entered",
-        output: "An identical PDF that opens with no prompt",
+        output: "An unlocked PDF that opens without a prompt",
         explanation:
-          "Pages, text and layout are unchanged. Only the encryption layer is removed.",
+          "The tool rebuilds the pages from the decrypted PDF so selectable text stays selectable.",
       },
       {
         title: "A file that will not let you print",
@@ -1423,9 +1351,9 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
     ],
     benefits: [
       {
-        title: "Nothing is lost",
+        title: "Keep selectable text",
         description:
-          "Decryption rewrites the security layer only. Text stays selectable, images keep their resolution and the layout is identical.",
+          "The tool rebuilds pages from the decrypted file. It keeps selectable text and the original image resolution.",
       },
       {
         title: "Clears restrictions too",
@@ -1443,9 +1371,9 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
           "Encrypted PDFs cannot be merged, split or compressed. Unlocking is the step that makes those work.",
       },
       {
-        title: "Deleted right after",
+        title: "Work on your device",
         description:
-          "The file and password exist only for the length of the request and are not written to disk or logged.",
+          "The file is decrypted in your browser. Your password stays on your device.",
       },
     ],
     limitations: [
@@ -1477,19 +1405,19 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
         id: "quality",
         question: "Does unlocking reduce quality?",
         answer:
-          "No. Only the encryption layer is rewritten. Text stays selectable and searchable, images keep their resolution and the page layout is identical to the original.",
+          "No. The tool rebuilds the pages from their decrypted content. Selectable text and image resolution are preserved.",
       },
       {
         id: "how-lossless",
         question: "Does unlocking turn my text into an image?",
         answer:
-          "No. The document is rebuilt from its decrypted objects rather than re-rendered, so text stays selectable, links keep working and the file size stays close to the original. Nothing is rasterised.",
+          "The tool copies decrypted page content into a new file, which keeps selectable text and vector graphics. Check bookmarks and interactive elements in the new copy before sharing.",
       },
       {
         id: "legal",
-        question: "Is it legal to remove a PDF password?",
+        question: "Which files should I use with Unlock PDF?",
         answer:
-          "It is your own document, so removing protection you applied or were given access to is normal. Removing protection from a document you have no right to modify is not. Use it on files you own or are authorised to change.",
+          "Use this tool on documents you own or have permission to modify. Enter the current password if the document requires one.",
       },
       {
         id: "restrictions",
@@ -1516,34 +1444,25 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
           "Yes. Unlock the file, make your changes, then run it through Protect PDF to apply a fresh password and permission set.",
       },
     ],
-    relatedSlugs: [
-      "protect-pdf",
-      "merge-pdf",
-      "split-pdf",
-      "compress-pdf",
-      "edit-pdf",
-      "extract-pdf-pages",
-      "delete-pdf-pages",
-      "pdf-to-jpg",
-    ],
+    relatedSlugs: ["protect-pdf", "merge-pdf", "edit-pdf", "split-pdf"],
   },
 
   "edit-pdf": {
     slug: "edit-pdf",
     name: "Edit PDF",
-    title: "Edit PDF — Change Text in a PDF Free",
+    title: "Edit PDF Online — Add Text, Highlights & Signatures",
     description:
-      "Edit the text already in your PDF, add new text, sign, highlight and place images. Runs in your browser — no upload, no sign-up.",
+      "Correct visible text, fill a flat form, add highlights, or draw a signature. Preview and save your edited PDF in your browser.",
     h1: "Edit PDF",
     intro:
-      "A PDF editor lets you change the text already inside a PDF, add new text, draw, highlight, white out content and place images. Click any line on the page to edit it directly — the tool reads that line's font, size and colour so your replacement matches the text around it. Everything runs in your browser, so the document is never uploaded.",
+      "Correct visible text, fill a flat form, or add a highlight, image, or drawn signature. Preview the changes before saving a new PDF.",
     iconName: "PenLine",
     applicationCategory: "BusinessApplication",
     processing: "browser",
     processingNote:
       "Editing runs entirely in your browser. Your file is never uploaded.",
     features: [
-      "Edit existing PDF text in place",
+      "Correct visible text with a matched overlay",
       "Add text, images and signatures",
       "Draw, highlight and white out",
       "Undo, redo and page zoom",
@@ -1555,7 +1474,7 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
       },
       {
         name: "Click the text you want to change",
-        text: "Hover any line to outline it, click to edit, and type your replacement. The original font, size and colour are matched automatically.",
+        text: "Hover any line to outline it, click to edit, and type your replacement. The editor samples the text and background colors and uses the closest built-in font.",
       },
       {
         name: "Add anything else you need",
@@ -1570,7 +1489,7 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
       {
         title: "Fixing a wrong date in a contract",
         input: "Click the line reading '14 March 2025', type '18 March 2025'",
-        output: "The line is replaced in the same font, size and colour",
+        output: "The corrected date appears in the same position",
         explanation:
           "The tool covers the original text with the page's own background colour, then redraws your version on top, so the correction blends in.",
       },
@@ -1593,12 +1512,12 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
       {
         title: "Change text that is already there",
         description:
-          "Most free tools only let you stick a text box on top. This one reads the existing line and replaces it, matching the font, size and colour.",
+          "Click a line to prefill the editor. The replacement is drawn over the original with sampled colors and a matching built-in font.",
       },
       {
-        title: "Colours are sampled, not assumed",
+        title: "Sample the page colors",
         description:
-          "The page background and ink colour are read from the rendered page, so edits on coloured or shaded backgrounds do not leave white boxes.",
+          "The editor samples the background and ink colors around the selected text so the correction can blend in.",
       },
       {
         title: "Full undo and redo",
@@ -1625,7 +1544,7 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
       "Files are limited to 50 MB, and encrypted PDFs must be unlocked first.",
     ],
     keyTakeaways: [
-      "Existing PDF text can be edited in place; the font, size and colour are matched automatically.",
+      "Text corrections use an overlay with sampled colors and the closest built-in font.",
       "New text, drawings, highlights, whiteout and images can all be added on any page.",
       "Undo and redo work until you save, after which edits are permanent.",
       "Everything runs in your browser — the file is never uploaded.",
@@ -1633,7 +1552,7 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
     faqs: [
       {
         id: "edit-existing",
-        question: "Can I actually change the text that is already in my PDF?",
+        question: "How do I correct a line of text in a PDF?",
         answer:
           "Yes. Choose the Edit text tool and click any line — it becomes an input holding the original wording. The tool reads that line's font, size and colour, covers the original glyphs with the page's own background colour and redraws your replacement in their place.",
       },
@@ -1683,7 +1602,7 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
         id: "redaction",
         question: "Can I use whiteout to hide sensitive information?",
         answer:
-          "Whiteout covers content visually but the text underneath remains in the file and can still be copied out. To remove information properly, delete the whole page with the Delete PDF Pages tool.",
+          "Whiteout and text corrections cover the original content visually. The original text may still be selectable or searchable in the saved PDF. For sharing, remove the entire page if it contains information you need to omit.",
       },
       {
         id: "scripts",
@@ -1704,16 +1623,7 @@ export const PDF_TOOLS: Record<string, PdfToolConfig> = {
           "Yes. There is no account, no page limit, no watermark and no trial. The editor runs in your browser, so there are no per-file processing costs to pass on.",
       },
     ],
-    relatedSlugs: [
-      "merge-pdf",
-      "split-pdf",
-      "delete-pdf-pages",
-      "extract-pdf-pages",
-      "compress-pdf",
-      "protect-pdf",
-      "jpg-to-pdf",
-      "pdf-to-jpg",
-    ],
+    relatedSlugs: ["delete-pdf-pages", "jpg-to-pdf", "protect-pdf", "unlock-pdf"],
   },
 };
 

@@ -64,14 +64,19 @@ export async function downloadAsZip(
   const zip = new JSZip();
 
   // Duplicate names would silently overwrite each other inside the archive.
-  const used = new Map<string, number>();
+  const reserved = new Set(entries.map(({ name }) => name.toLowerCase()));
+  const used = new Set<string>();
   for (const entry of entries) {
-    const seen = used.get(entry.name) ?? 0;
-    used.set(entry.name, seen + 1);
-
-    const name =
-      seen === 0 ? entry.name : addSuffix(entry.name, String(seen + 1));
-    zip.file(name, entry.blob);
+    let name = entry.name;
+    if (used.has(name.toLowerCase())) {
+      let index = 2;
+      do {
+        name = addSuffix(entry.name, String(index));
+        index += 1;
+      } while (used.has(name.toLowerCase()) || reserved.has(name.toLowerCase()));
+    }
+    used.add(name.toLowerCase());
+    zip.file(name, await entry.blob.arrayBuffer());
   }
 
   const archive = await zip.generateAsync({ type: "blob" });

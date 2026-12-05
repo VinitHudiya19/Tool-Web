@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ChevronRight, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ChevronRight, ServerCog, ShieldCheck } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import Header from "@/components/ui/Header";
 import Footer from "@/components/ui/Footer";
@@ -20,15 +20,22 @@ import { BenefitsSection, ExamplesSection, FaqSection, HowToSection, Limitations
 const categories = {
   "developer-tools": { name: "Developer Tools", accent: "purple", privacy: "Code and files are processed in your browser." },
   "business-tools": { name: "Business Tools", accent: "teal", privacy: "Client details stay in your browser." },
+  "pdf-tools": { name: "PDF Tools", accent: "coral", privacy: "Your files are processed in your browser." },
+  "image-tools": { name: "Image Tools", accent: "pink", privacy: "Your images are processed in your browser." },
+  "text-tools": { name: "Text Tools", accent: "blue", privacy: "Your text is processed in your browser." },
+  "seo-tools": { name: "SEO Tools", accent: "amber", privacy: "Your browser generates the output." },
 };
 
-export default function UtilityToolPage({ categorySlug, tool, related, children }: {
+export default function UtilityToolPage({ categorySlug, tool, related, processing, children }: {
   categorySlug: keyof typeof categories;
   tool: SeoToolConfig;
   related: SeoToolConfig[];
+  processing?: { note: string; onServer: boolean };
   children: ReactNode;
 }) {
   const { name, accent, privacy } = categories[categorySlug];
+  const categoryLabel = /^(PDF|SEO) /.test(name) ? name.replace("Tools", "tools") : name.toLowerCase();
+  const ProcessingIcon = processing?.onServer ? ServerCog : ShieldCheck;
   const categoryPath = `/${categorySlug}`;
   const path = getToolPath({ slug: tool.slug, categorySlug });
   const crumbs = [{ name: "Home", path: "/" }, { name, path: categoryPath }, { name: tool.name, path }];
@@ -87,8 +94,8 @@ export default function UtilityToolPage({ categorySlug, tool, related, children 
                   ))}
                 </nav>
                 <p className="inline-flex items-center gap-2 text-sm text-[#495269]">
-                  <ShieldCheck size={16} className="shrink-0 text-[var(--cat-accent)]" aria-hidden="true" />
-                  {privacy}
+                  <ProcessingIcon size={16} className="shrink-0 text-[var(--cat-accent)]" aria-hidden="true" />
+                  {processing?.note ?? privacy}
                 </p>
               </div>
             </div>
@@ -104,9 +111,9 @@ export default function UtilityToolPage({ categorySlug, tool, related, children 
               <FaqSection title={`${tool.name} questions`} faqs={tool.faqs} />
               <section className="border-t border-border-custom py-10">
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-2xl font-bold tracking-tight text-[#14172e]">Related {name.toLowerCase()}</h2>
+                  <h2 className="text-2xl font-bold tracking-tight text-[#14172e]">Related {categoryLabel}</h2>
                   <Link href={categoryPath} prefetch={false} className="flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
-                    Browse {name.toLowerCase()} <ArrowUpRight size={16} aria-hidden="true" />
+                    Browse {categoryLabel} <ArrowUpRight size={16} aria-hidden="true" />
                   </Link>
                 </div>
                 <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

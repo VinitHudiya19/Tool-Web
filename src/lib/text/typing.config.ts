@@ -1,4 +1,4 @@
-/** On-page content for the typing test, kept apart from the interactive code. */
+import type { SeoToolConfig } from "@/lib/seo-tools/types";
 
 export const TYPING_STEPS = [
   {
@@ -7,7 +7,7 @@ export const TYPING_STEPS = [
   },
   {
     name: "Start typing",
-    text: "Click or tap the text and type. There is no countdown — the timer starts on your first keystroke.",
+    text: "Click or tap the text and type. The timer starts on your first keystroke.",
   },
   {
     name: "Correct as you go",
@@ -15,7 +15,7 @@ export const TYPING_STEPS = [
   },
   {
     name: "Read your result",
-    text: "You get WPM, accuracy, raw speed, consistency and a second-by-second speed chart. Press Tab for a fresh test.",
+    text: "You get WPM, accuracy, raw speed, consistency, and a second-by-second speed chart. Select Restart to try again.",
   },
 ];
 
@@ -66,7 +66,7 @@ export const TYPING_FAQS = [
     id: "shortcuts",
     question: "Are there keyboard shortcuts?",
     answer:
-      "Tab starts a fresh test at any time, and Escape ends a run early so you can see your result. Both work whether or not the text has focus.",
+      "Press Escape while typing to end a run early. Use Tab to move through the controls and select Restart for a new test.",
   },
   {
     id: "storage",
@@ -159,3 +159,27 @@ export const TYPING_EXAMPLES = [
       "The average looks fine, but the low consistency shows bursts and stalls — usually a sign of hunting for less familiar keys.",
   },
 ];
+
+export const TYPING_TOOL: SeoToolConfig = {
+  slug: "typing-test",
+  name: "Typing Test",
+  title: "Typing Speed Test — Check WPM & Accuracy",
+  description: "Check your typing speed and accuracy with a timed test, a set number of words, or a quote. See your WPM and track your personal best.",
+  h1: "Typing Speed Test",
+  intro: "Measure your typing speed in words per minute. Pick a timed test, a word count, or a quote to see your speed, accuracy, and progress as you type.",
+  iconName: "Keyboard",
+  applicationCategory: "EducationalApplication",
+  features: [
+    "Words per minute and accuracy",
+    "Timed, word-count, and quote modes",
+    "Per-second speed chart",
+    "Personal bests stored locally",
+  ],
+  steps: TYPING_STEPS,
+  examples: TYPING_EXAMPLES,
+  benefits: TYPING_BENEFITS,
+  limitations: TYPING_LIMITATIONS,
+  keyTakeaways: TYPING_TAKEAWAYS,
+  faqs: TYPING_FAQS,
+  relatedSlugs: ["word-counter", "character-counter", "case-converter"],
+};

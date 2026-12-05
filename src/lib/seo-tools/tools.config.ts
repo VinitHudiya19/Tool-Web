@@ -13,12 +13,12 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
   "schema-generator": {
     slug: "schema-generator",
     name: "Schema Generator",
-    title: "Schema Markup Generator — Free JSON-LD Tool",
+    title: "Schema Markup Generator — Create JSON-LD",
     description:
-      "Generate valid JSON-LD schema markup for articles, products, local business, events and more. Copy the code and paste it into your page.",
+      "Generate JSON-LD for articles, products, local businesses, events, and more. Fill in the fields and copy the script.",
     h1: "Schema Markup Generator",
     intro:
-      "Schema markup is structured data that tells search engines what a page is about, using a vocabulary from schema.org. This generator builds valid JSON-LD for the most common types — article, product, local business, event, recipe, person and organisation — from a short form. Fill in the fields, copy the script tag, and paste it into your page's HTML.",
+      "Choose the schema type that matches your page, then fill in the properties and copy the JSON-LD. Use values that describe the content visitors can see.",
     iconName: "Braces",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -174,12 +174,12 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
   "faq-schema-generator": {
     slug: "faq-schema-generator",
     name: "FAQ Schema Generator",
-    title: "FAQ Schema Generator — Free JSON-LD Tool",
+    title: "FAQ Schema Generator — Create FAQPage JSON-LD",
     description:
-      "Turn question and answer pairs into valid FAQPage JSON-LD. Add your FAQs, copy the script tag, and paste it into your page.",
+      "Turn visible questions and answers into FAQPage JSON-LD. Add, reorder, and preview entries before copying the script.",
     h1: "FAQ Schema Generator",
     intro:
-      "FAQPage schema is structured data that marks a list of questions and their answers so search engines can read them as a set. This generator turns your question and answer pairs into valid FAQPage JSON-LD. Add each pair, copy the script tag, and paste it into the page where those FAQs already appear.",
+      "Create FAQPage JSON-LD from questions and answers already on your page. Copy the generated script for systems that read FAQPage structured data.",
     iconName: "MessageCircleQuestion",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -258,14 +258,14 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
     ],
     limitations: [
       "The FAQs must be visible on the page. Marking up questions a visitor cannot see violates Google's guidelines.",
-      "Since 2023 Google shows FAQ rich results mainly for well-known government and health sites, so most pages will not get the expanded listing.",
+      "Google retired FAQ rich results in May 2026. Publish useful questions and answers for readers and add markup only when you need it for systems that read FAQPage.",
       "FAQPage is for your own questions and answers. Pages where users submit competing answers should use QAPage instead.",
       "Only one FAQPage block belongs on a page, no matter how many questions it holds.",
     ],
     keyTakeaways: [
       "FAQPage markup groups question and answer pairs into structured data search engines can read.",
       "The questions and answers must already be visible on the page.",
-      "Google now limits FAQ rich results to a narrow set of authoritative sites, though the markup still helps machines understand the page.",
+      "FAQPage markup can describe questions and answers for systems that support it.",
       "Use FAQPage for your own answers, QAPage for user-submitted ones.",
     ],
     faqs: [
@@ -335,12 +335,12 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
   "breadcrumb-schema-generator": {
     slug: "breadcrumb-schema-generator",
     name: "Breadcrumb Schema Generator",
-    title: "Breadcrumb Schema Generator — JSON-LD Tool",
+    title: "Breadcrumb Schema Generator — BreadcrumbList JSON-LD",
     description:
-      "Build valid BreadcrumbList JSON-LD from your page hierarchy. Add each level, copy the script tag, and paste it into your page.",
+      "Create BreadcrumbList JSON-LD from page names and URLs. Reorder the steps in your site hierarchy and copy the markup.",
     h1: "Breadcrumb Schema Generator",
     intro:
-      "BreadcrumbList schema tells search engines where a page sits in your site's hierarchy. Google uses it to replace the raw URL in search results with a readable trail such as Home › Guides › Typing. Add each level with its name and URL, then copy the generated JSON-LD.",
+      "Describe the path from a broader page to a more specific page. Add the breadcrumb names and URLs in order to generate a BreadcrumbList script.",
     iconName: "ChevronsRight",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -496,12 +496,12 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
   "meta-title-generator": {
     slug: "meta-title-generator",
     name: "Meta Title Generator",
-    title: "Meta Title Generator — SEO Title Tag Tool",
+    title: "Meta Title Generator — SEO Title Tag Preview",
     description:
-      "Draft SEO title tags from a keyword and compare their estimated display widths in a search preview. Copy a draft and tailor it to your page.",
+      "Generate title tag ideas from a keyword, page type, and optional brand. Compare estimated display widths before copying a title.",
     h1: "Meta Title Generator",
     intro:
-      "A meta title, or title tag, is the clickable headline shown for your page in search results. This tool generates title options from your keyword and measures each one in pixels — which is how Google actually decides where to cut a title, not by counting characters. Titles that fit are marked; ones that will be truncated show where the cut falls.",
+      "Draft a page title using a topic, a page type, and an optional brand. Select a suggestion and check how it might fit in a search result.",
     iconName: "Heading",
     applicationCategory: "BusinessApplication",
     features: [
@@ -657,12 +657,12 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
   "meta-description-generator": {
     slug: "meta-description-generator",
     name: "Meta Description Generator",
-    title: "Meta Description Generator — Free SEO Tool",
+    title: "Meta Description Generator — Draft & Preview Snippets",
     description:
-      "Write meta descriptions that fit. Generate options from your keyword and see the pixel width Google actually truncates at.",
+      "Create and edit meta description ideas with a topic and main benefit. Compare their estimated width in a search snippet preview.",
     h1: "Meta Description Generator",
     intro:
-      "A meta description is the short summary shown under your title in search results. It does not affect rankings, but it is your pitch to the searcher, so a clear one earns more clicks. This tool generates descriptions from your keyword and measures each in pixels — the measure Google truncates by — rather than counting characters.",
+      "Draft a short description of the page. Compare suggestions, edit the one you want, and preview how it might appear in search.",
     iconName: "AlignLeft",
     applicationCategory: "BusinessApplication",
     features: [
@@ -817,12 +817,12 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
   "open-graph-generator": {
     slug: "open-graph-generator",
     name: "Open Graph Generator",
-    title: "Open Graph Generator — Free OG Meta Tags",
+    title: "Open Graph Generator — Create OG Tags & Preview Cards",
     description:
-      "Generate Open Graph meta tags and preview how your link looks when shared on Facebook, LinkedIn and WhatsApp before you publish.",
+      "Create Open Graph tags for a page title, description, image, and URL. Preview the social card and copy the HTML.",
     h1: "Open Graph Generator",
     intro:
-      "Open Graph tags are meta tags that tell Facebook, LinkedIn, WhatsApp and Slack what title, description and image to show when someone shares your link. Without them, platforms guess — often picking the wrong image or no image at all. Fill in the fields, check the live preview, and copy the tags into your page's head.",
+      "Build Open Graph tags for the URL you want to share. Preview the title, description, and image before copying the tags into your page head.",
     iconName: "Share2",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -855,7 +855,7 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
         input: "og:type article, title, description, 1200 × 630 image",
         output: '<meta property="og:image" content="https://…/cover.jpg" />',
         explanation:
-          "A large image card is the most clicked format on Facebook and LinkedIn. Anything under 600 px wide falls back to a small thumbnail.",
+          "Preview a wide image to check the crop before publishing. Card layout varies by sharing platform.",
       },
       {
         title: "Title with an ampersand",
@@ -922,7 +922,7 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
         id: "image-size",
         question: "What size should the Open Graph image be?",
         answer:
-          "1200 × 630 pixels, a 1.91:1 ratio. That is what Facebook, LinkedIn and Slack crop cleanly. Below 600 px wide, platforms fall back to a small square thumbnail instead of a large card.",
+          "Try a 1200 × 630 pixel image for a wide card preview. Check the crop on each platform where you share the link.",
       },
       {
         id: "not-updating",
@@ -978,12 +978,12 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
   "twitter-card-generator": {
     slug: "twitter-card-generator",
     name: "Twitter Card Generator",
-    title: "Twitter Card Generator — X Meta Tags Free",
+    title: "Twitter Card Generator — Preview X Cards & Meta Tags",
     description:
-      "Generate Twitter card meta tags for X and preview the card before you post. Supports summary and large image cards.",
+      "Generate Twitter Card tags for X. Choose a summary or large-image card, check the preview, and copy the HTML.",
     h1: "Twitter Card Generator",
     intro:
-      "Twitter card tags control how your link appears when shared on X. They set the card type, headline, description and image, overriding the Open Graph tags X would otherwise fall back to. Choose a card type, fill in the fields, check the preview, and copy the tags into your page's head.",
+      "Choose a summary or large-image card for X. Preview your title, description, and image, then copy the Twitter Card HTML tags.",
     iconName: "Twitter",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -1138,12 +1138,12 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
   "canonical-tag-checker": {
     slug: "canonical-tag-checker",
     name: "Canonical Tag Checker",
-    title: "Canonical Tag Checker — Free SEO Audit Tool",
+    title: "Canonical Tag Checker — Inspect a Live Page",
     description:
-      "Check any page's canonical tag, see whether it is self-referencing, and catch redirect and mismatch problems before Google does.",
+      "Check a public URL for its declared canonical tag, redirect path, and conflicting declarations in the server response.",
     h1: "Canonical Tag Checker",
     intro:
-      "A canonical tag tells search engines which URL is the preferred version of a page when the same content is reachable at several addresses. This checker fetches a live page, finds its canonical tag, follows any redirects, and reports whether the tag points back at the page itself. Paste a URL to see exactly what a crawler sees.",
+      "Enter a public URL to inspect its canonical tag and redirect path. Compare the declared canonical with the final URL that returned the page.",
     iconName: "Link2",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -1197,7 +1197,7 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
       {
         title: "Sees what a crawler sees",
         description:
-          "The page is fetched server-side rather than read from your browser, so the result reflects what a search engine receives.",
+          "The checker fetches the public URL and inspects its server response. Search engines can receive or render a different version.",
       },
       {
         title: "Redirects followed and reported",
@@ -1299,12 +1299,12 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
   "robots-txt-generator": {
     slug: "robots-txt-generator",
     name: "Robots.txt Generator",
-    title: "Robots.txt Generator — Free & Validated",
+    title: "Robots.txt Generator — Build & Test Crawl Rules",
     description:
-      "Build a valid robots.txt with allow and disallow rules, crawl delays and sitemap entries. Preview how each URL is treated.",
+      "Build robots.txt with user-agent groups, Allow and Disallow rules, and sitemap URLs. Test a path before downloading the file.",
     h1: "Robots.txt Generator",
     intro:
-      "A robots.txt file sits at the root of your domain and tells crawlers which parts of your site they may request. This generator builds one from simple rules, warns about the mistakes that accidentally block a whole site, and lets you test any path against the result before you publish.",
+      "Create robots.txt rules for crawlers and test how a user agent would match a path. Add your sitemap URL and download the file.",
     iconName: "FileCode",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -1460,32 +1460,32 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
   "sitemap-generator": {
     slug: "sitemap-generator",
     name: "Sitemap Generator",
-    title: "XML Sitemap Generator — Free & Validated",
+    title: "XML Sitemap Generator — Turn URLs into Sitemap XML",
     description:
-      "Turn a list of URLs into a valid XML sitemap with priority, change frequency and last-modified dates. Copy or download the file.",
+      "Paste a list of URLs to generate sitemap.xml. Remove duplicates, check address formatting, and add a last-modified date only if it applies.",
     h1: "XML Sitemap Generator",
     intro:
-      "An XML sitemap is a file listing the URLs on your site that you want search engines to crawl. This generator turns a plain list of addresses into a valid sitemap, escaping special characters and validating each URL as you paste it. Add your dates and priorities, then download the file and submit it in Search Console.",
+      "Create sitemap.xml from the preferred URLs you want search engines to discover. Add optional fields if they apply, then copy or download the XML.",
     iconName: "Network",
     applicationCategory: "DeveloperApplication",
     features: [
       "Paste a list of URLs",
-      "Per-URL priority and change frequency",
+      "Optional last-modified date, priority, and change frequency",
       "Automatic XML escaping",
-      "Validation against the 50,000 URL limit",
+      "Checks the 50,000 URL and 50 MB limits",
     ],
     steps: [
       {
         name: "Paste your URLs",
-        text: "One absolute URL per line. Invalid or duplicate entries are flagged as you paste.",
+        text: "Paste one full HTTP or HTTPS URL per line. The generator checks address format and duplicates. Use your own site checks to confirm status codes and canonical tags.",
       },
       {
         name: "Set defaults",
-        text: "Choose a last-modified date, change frequency and priority to apply to every URL.",
+        text: "Leave the optional fields blank for a simple sitemap. Enter a shared last-modified date only when it describes the latest significant update for every listed URL.",
       },
       {
-        name: "Adjust individual pages",
-        text: "Give your most important pages a higher priority than the rest. Relative importance is all that matters.",
+        name: "Review the entries",
+        text: "Check the list for unwanted URLs and correct any invalid entries before downloading.",
       },
       {
         name: "Download and submit",
@@ -1495,7 +1495,7 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
     examples: [
       {
         title: "Small site",
-        input: "12 URLs, weekly, priority 0.8",
+        input: "12 preferred URLs with the optional fields left blank",
         output: "<urlset> with 12 <url> entries",
         explanation:
           "For a site this size one sitemap is plenty. The 50,000 URL limit only matters for large catalogues.",
@@ -1508,18 +1508,18 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
           "Ampersands must be escaped or the XML is invalid. This is handled automatically and is a common cause of rejected sitemaps.",
       },
       {
-        title: "Homepage priority",
-        input: "Homepage 1.0, everything else 0.5",
-        output: "<priority>1.0</priority>",
+        title: "A shared content update date",
+        input: "Three pages updated on 2026-11-18",
+        output: "<lastmod>2026-11-18</lastmod> for each URL",
         explanation:
-          "Priority is relative within your own sitemap. It tells Google which of your pages matter most, not how you rank against other sites.",
+          "Set a shared date when it reflects the last significant update on each page. Leave it blank when the dates differ.",
       },
     ],
     benefits: [
       {
-        title: "Valid XML every time",
+        title: "Escaped sitemap values",
         description:
-          "Ampersands, angle brackets and quotes in URLs are escaped correctly, which is the single most common reason a sitemap is rejected.",
+          "The generator escapes ampersands and other characters so query strings stay valid in XML.",
       },
       {
         title: "URLs validated as you paste",
@@ -1529,12 +1529,12 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
       {
         title: "Limits enforced",
         description:
-          "The 50,000 URL and 50 MB caps are checked, with guidance on splitting into a sitemap index when you exceed them.",
+          "The generator reports when the URL count or output size exceeds the limit for a single sitemap.",
       },
       {
-        title: "Per-page control",
+        title: "Optional sitemap fields",
         description:
-          "Set a sensible default for everything, then raise the priority on the handful of pages that matter most.",
+          "Generate a URL-only file or supply values shared by the listed pages.",
       },
       {
         title: "Runs in your browser",
@@ -1545,14 +1545,14 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
     limitations: [
       "A sitemap helps crawlers discover URLs; it does not guarantee they will be indexed. Google decides what is worth keeping.",
       "One file holds at most 50,000 URLs or 50 MB uncompressed. Beyond that you need several sitemaps and a sitemap index.",
-      "Google ignores changefreq entirely and treats priority as a weak hint. Both are safe to include but neither does much.",
+      "Google ignores the changefreq and priority fields. Include a last-modified date only when it is accurate.",
       "Only include canonical URLs that return 200. Listing redirects, 404s or non-canonical duplicates wastes crawl budget and can trigger warnings.",
     ],
     keyTakeaways: [
       "An XML sitemap lists the URLs you want crawled, and belongs at your site root.",
       "One file holds up to 50,000 URLs or 50 MB before you need a sitemap index.",
       "Ampersands and angle brackets in URLs must be XML-escaped or the file is invalid.",
-      "Google ignores changefreq and treats priority as a weak hint at best.",
+      "Google ignores changefreq and priority.",
     ],
     faqs: [
       {
@@ -1583,7 +1583,7 @@ export const SEO_TOOLS: Record<string, SeoToolConfig> = {
         id: "priority",
         question: "Does priority affect rankings?",
         answer:
-          "No. Priority only expresses which of your own pages you consider most important, and Google has said it largely ignores the field. It never affects how you compare with other sites.",
+          "Google ignores the priority field. You can omit it when submitting a sitemap to Google.",
       },
       {
         id: "changefreq",
