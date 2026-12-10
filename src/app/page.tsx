@@ -51,7 +51,7 @@ const TASK_LINKS = [
 const FAQS = [
   { question: "What is QuickToolz?", answer: "QuickToolz is a collection of free online tools for editing PDFs and images, formatting code and text, running calculations, creating business documents, and building SEO metadata." },
   { question: "Do I need an account to use QuickToolz?", answer: "You can use the tools without creating an account or installing an app. Open a tool in your browser to get started." },
-  { question: "Are my PDFs and images uploaded?", answer: "PDF and image tools process your files in your browser. The Canonical Tag Checker is a separate tool that sends a public page URL to our server so it can read the page’s tags." },
+  { question: "Are my PDFs and images uploaded?", answer: "PDF and image files are processed in your browser, including when you compress or unlock a PDF. The Canonical Tag Checker sends the public URL you enter to our server so it can inspect the page’s tags." },
   { question: "Can I use QuickToolz on my phone?", answer: "Yes. Open QuickToolz in your mobile browser. Large files may take longer to process on devices with limited memory." },
   { question: "Which tool should I use to make a file smaller?", answer: "Use Compress PDF for a PDF and Image Compressor for a JPG, PNG, or WebP. Start with the original file and check the quality of the downloaded copy." },
 ];
@@ -78,7 +78,7 @@ export default function HomePage() {
             <div>
               <p className="inline-flex items-center gap-2 rounded-full border border-[#dcdffe] bg-white/80 px-3 py-1.5 text-xs font-semibold text-[#4039b5]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#574cf2]" aria-hidden="true" />
-                {tools.length} free tools in your browser
+                {tools.length} free online tools
               </p>
               <h1 className="mt-5 text-[clamp(2.65rem,5.3vw,4.8rem)] leading-[1.02] font-extrabold tracking-[-0.064em] text-[#14172e]">
                 Free online tools<br className="hidden sm:block" /> for <span className="text-[#4b40d4]">everyday work.</span>

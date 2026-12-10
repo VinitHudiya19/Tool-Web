@@ -346,7 +346,7 @@ export default function ToolCard({
         </div>
       </div>
 
-      {/* Card Footer: Category tag & usage/CTA */}
+      {/* Category and tool link */}
       <div className="flex items-center justify-between border-t border-border-custom/50 pt-3.5 mt-2">
         <span className={`inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${styles.bg} ${styles.text} ${styles.border}`}>
           {category}
