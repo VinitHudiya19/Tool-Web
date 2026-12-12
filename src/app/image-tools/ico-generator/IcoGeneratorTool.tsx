@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AppWindow, Loader2 } from "lucide-react";
+import { CopyButton } from "@/components/dev/ui";
 
 import {
   ActionButton,
@@ -23,6 +24,8 @@ interface Preview {
   size: number;
   url: string;
 }
+
+const faviconTag = '<link rel="icon" href="/favicon.ico" type="image/x-icon">';
 
 export default function IcoGeneratorTool() {
   const urls = useObjectUrls();
@@ -113,6 +116,7 @@ export default function IcoGeneratorTool() {
             hint={`Square PNG works best · up to ${formatBytes(MAX_IMAGE_BYTES)}`}
             disabled={isWorking}
           />
+          <a href="/logo.png" download="quicktoolz-logo.png" className="text-sm font-semibold text-primary underline">Download the QuickToolz logo to try the four-size preview</a>
           {isWorking && (
             <p className="flex items-center justify-center gap-2 text-sm text-text-2">
               <Loader2 size={14} className="animate-spin" aria-hidden="true" />
@@ -198,6 +202,9 @@ export default function IcoGeneratorTool() {
                 {ICO_SIZES.join(", ")} pixel versions in one file ·{" "}
                 {formatBytes(ico.size)}. Place it at the root of your site.
               </p>
+              <p className="mt-3 text-sm">Add this line inside your page’s head after uploading the icon. Open /favicon.ico directly to check the file, then test the tab in a private window.</p>
+              <code className="my-2 block break-all rounded bg-surface p-2 text-xs">{faviconTag}</code>
+              <CopyButton text={faviconTag} label="Copy favicon tag" />
             </div>
           )}
         </div>

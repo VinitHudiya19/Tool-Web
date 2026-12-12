@@ -33,38 +33,38 @@ function checkDigit(digits: string): number {
   return (10 - (sum % 10)) % 10;
 }
 
+function validateRetailCode(value: string, length: number, name: string): string {
+  if (!/^\d+$/.test(value) || (value.length !== length && value.length !== length - 1)) {
+    return `${name} needs ${length - 1} or ${length} digits.`;
+  }
+  if (value.length === length) {
+    const expected = checkDigit(value.slice(0, -1));
+    if (Number(value.at(-1)) !== expected) return `The final check digit should be ${expected}.`;
+  }
+  return "";
+}
+
 const SYMBOLOGIES: Symbology[] = [
   {
     id: "EAN13",
     label: "EAN-13",
     hint: "Retail products outside North America.",
     requirement: "12 digits (the 13th is calculated) or 13 to verify",
-    validate: (value) => {
-      if (!/^\d{12,13}$/.test(value)) return "EAN-13 needs 12 or 13 digits.";
-      if (value.length === 13) {
-        const expected = checkDigit(value.slice(0, 12));
-        if (Number(value[12]) !== expected) {
-          return `The check digit should be ${expected}, not ${value[12]}.`;
-        }
-      }
-      return "";
-    },
+    validate: (value) => validateRetailCode(value, 13, "EAN-13"),
   },
   {
     id: "EAN8",
     label: "EAN-8",
     hint: "Small retail packaging.",
     requirement: "7 digits (the 8th is calculated) or 8 to verify",
-    validate: (value) =>
-      /^\d{7,8}$/.test(value) ? "" : "EAN-8 needs 7 or 8 digits.",
+    validate: (value) => validateRetailCode(value, 8, "EAN-8"),
   },
   {
     id: "UPC",
     label: "UPC-A",
     hint: "Retail products in North America.",
     requirement: "11 digits (the 12th is calculated) or 12 to verify",
-    validate: (value) =>
-      /^\d{11,12}$/.test(value) ? "" : "UPC-A needs 11 or 12 digits.",
+    validate: (value) => validateRetailCode(value, 12, "UPC-A"),
   },
   {
     id: "CODE128",
@@ -109,9 +109,9 @@ export default function BarcodeTool() {
   // The computed check digit, shown before rendering so it is not a surprise.
   const computed =
     !validationError && /^\d+$/.test(value)
-      ? symbology === "EAN13" && value.length === 12
-        ? checkDigit(value)
-        : symbology === "UPC" && value.length === 11
+      ? ((symbology === "EAN13" && value.length === 12) ||
+          (symbology === "EAN8" && value.length === 7) ||
+          (symbology === "UPC" && value.length === 11))
           ? checkDigit(value)
           : null
       : null;

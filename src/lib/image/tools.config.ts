@@ -553,18 +553,18 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
     ],
     examples: [
       {
-        title: "JPEG to WebP",
-        input: "820 KB JPEG at quality 85%",
-        output: "About 550 KB",
+        title: "QuickToolz share card at 85% quality",
+        input: "social-card.png · 1,200 × 630 · 35,654 bytes",
+        output: "social-card.webp · 29,934 bytes in our Chrome test",
         explanation:
-          "WebP's compression is more efficient than JPEG's, so the same visual quality needs fewer bytes.",
+          "Choose the two-image example and convert at the default quality. Download the ZIP to compare both files at their original dimensions. Output sizes can vary by browser.",
       },
       {
         title: "Transparent PNG to WebP",
-        input: "PNG logo with transparency",
-        output: "Much smaller, transparency intact",
+        input: "logo.png · 192 × 192 · 31,961 bytes",
+        output: "logo.webp · 10,982 bytes at 85% quality in Chrome",
         explanation:
-          "Unlike JPEG, WebP has an alpha channel, so it can replace PNG for transparent graphics as well as photos.",
+          "The exported logo kept its transparent corners. Open it against a colored background to check the edges.",
       },
       {
         title: "WebP back to PNG",

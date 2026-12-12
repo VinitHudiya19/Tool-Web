@@ -146,6 +146,15 @@ export default function SvgToPngTool() {
   return (
     <ToolShell>
       <ErrorBanner message={error} onDismiss={() => setError("")} />
+      {!source && <button type="button" className="text-sm font-semibold text-primary underline"
+        onClick={() => {
+          setSource('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150"><circle cx="150" cy="75" r="60" fill="#2563eb"/></svg>');
+          setSizeMode("scale");
+          setScale("2");
+          setTransparent(true);
+          setFileName("circle-2x.png");
+          setError("");
+        }}>Try a 300 × 150 SVG at 2× (600 × 300 PNG with transparent corners)</button>}
 
       <SvgInput
         value={source}

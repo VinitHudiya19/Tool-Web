@@ -69,12 +69,14 @@ export default function BatchImageTool({
   /** Adds a "keep original format" option, used by the compressor and resizer. */
   allowKeepFormat = false,
   defaultTargetKb,
+  exampleImages,
 }: {
   mode: BatchMode;
   formats?: OutputFormat[];
   defaultFormat: OutputFormat;
   allowKeepFormat?: boolean;
   defaultTargetKb?: number;
+  exampleImages?: string[];
 }) {
   const urls = useObjectUrls();
 
@@ -129,7 +131,7 @@ export default function BatchImageTool({
     : !fallbackFormat || (mode === "resize" && !resizeValueIsValid);
   const totalSize = sources.reduce((sum, source) => sum + source.file.size, 0);
 
-  const addFiles = async (fileList: FileList) => {
+  const addFiles = async (fileList: FileList | File[]) => {
     setError("");
     const accepted: Omit<Source, "previewUrl">[] = [];
 
@@ -305,11 +307,30 @@ export default function BatchImageTool({
       )}
 
       {sources.length === 0 ? (
+        <>
         <ImageDropzone
           onFiles={addFiles}
           title="Drop your images here"
           hint={`JPG, PNG, WebP, AVIF, GIF or BMP · up to ${formatBytes(MAX_IMAGE_BYTES)} each`}
         />
+        {exampleImages && <button type="button" disabled={isWorking} className="mt-2 text-sm font-semibold text-primary underline disabled:opacity-50"
+          onClick={async () => {
+            setIsWorking(true);
+            try {
+              const files = await Promise.all(exampleImages.map(async (path) => {
+                const response = await fetch(path);
+                if (!response.ok) throw new Error("Example image unavailable");
+                const blob = await response.blob();
+                return new File([blob], path.split("/").pop()!, { type: blob.type });
+              }));
+              await addFiles(files);
+            } catch {
+              setError("The example images could not be loaded. Try again or choose your own files.");
+            } finally {
+              setIsWorking(false);
+            }
+          }}>Try a two-image batch with the QuickToolz logo and share card</button>}
+        </>
       ) : (
         <div className="space-y-5">
           <div className="flex items-center justify-between">

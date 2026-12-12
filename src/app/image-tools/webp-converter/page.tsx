@@ -11,6 +11,7 @@ export default function WebpConverterPage() {
       <BatchImageTool
         mode="convert"
         defaultFormat="webp"
+        exampleImages={["/logo.png", "/social-card.png"]}
         formats={["webp", "jpeg", "png"]}
       />
     </ImageToolPage>
