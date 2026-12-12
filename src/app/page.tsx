@@ -31,8 +31,9 @@ const TASK_LINKS = [
     ],
   },
   {
-    heading: "Plan a payment",
+    heading: "Plan your finances",
     links: [
+      { href: "/calculators/finance/sip-calculator", label: "Compare regular and step-up SIP returns" },
       { href: "/calculators/finance/emi-calculator", label: "Estimate a loan EMI" },
       { href: "/gst-calculator", label: "Add or remove GST" },
       { href: "/calculators/finance", label: "Browse financial calculators" },
@@ -43,7 +44,15 @@ const TASK_LINKS = [
     links: [
       { href: "/data-converter", label: "Convert storage units" },
       { href: "/developer-tools/json-compare", label: "Compare two JSON files" },
-      { href: "/calculators/education", label: "Calculate GPA or CGPA" },
+      { href: "/image-tools/webp-converter", label: "Convert JPG or PNG to WebP" },
+    ],
+  },
+  {
+    heading: "Everyday calculators",
+    links: [
+      { href: "/calculators/age-calculator", label: "Find your age on a cutoff date" },
+      { href: "/calculators/education/gpa-calculator", label: "Calculate GPA by credit hours" },
+      { href: "/calculators/health/bmi-calculator", label: "Compare adult BMI references" },
     ],
   },
 ];
@@ -136,7 +145,7 @@ export default function HomePage() {
         <section aria-labelledby="task-links-title" className="border-t border-[#e7e9f4] bg-white px-5 py-12 sm:px-8 sm:py-16">
           <div className="mx-auto max-w-[1200px]">
             <h2 id="task-links-title" className="text-3xl font-extrabold tracking-[-0.035em] text-[#14172e]">Find a tool by task</h2>
-            <div className="mt-6 grid gap-4 md:grid-cols-3">
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {TASK_LINKS.map(({ heading, links }) => (
                 <div key={heading} className="rounded-xl border border-[#e4e7f3] px-5 py-4">
                   <h3 className="font-bold text-[#222642]">{heading}</h3>

@@ -16,6 +16,7 @@ import {
   buildWebPageSchema,
 } from "@/lib/seo/schema";
 import { BenefitsSection, ExamplesSection, FaqSection, HowToSection, LimitationsSection } from "./sections";
+import ToolGuideLinks from "./ToolGuideLinks";
 
 const categories = {
   "developer-tools": { name: "Developer Tools", accent: "purple", privacy: "Code and files are processed in your browser." },
@@ -104,6 +105,7 @@ export default function UtilityToolPage({ categorySlug, tool, related, processin
           <div className="mx-auto max-w-[1264px] px-5 py-7 sm:px-8 sm:py-10 print:max-w-none print:p-0">
             <section id="tool" aria-label={`${tool.name} tool`} className="mb-10 print:mb-0">{children}</section>
             <div className="print:hidden">
+              <ToolGuideLinks path={path} />
               <HowToSection toolName={tool.name} steps={tool.steps} />
               <ExamplesSection toolName={tool.name} examples={tool.examples} />
               <BenefitsSection title={`What the ${tool.name} gives you`} benefits={tool.benefits} />

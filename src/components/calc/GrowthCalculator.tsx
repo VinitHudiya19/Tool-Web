@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import SipComparison from "./SipComparison";
 
 import {
   CalcShell,
@@ -208,6 +209,7 @@ export default function GrowthCalculator({
               { label: "Growth", value: Math.max(0, result.totalGain), colour: "#10B981" },
             ]}
           />
+          {sipMode && <SipComparison monthly={c} annualRate={r} years={y} stepUp={step} atStart={atStart} currency={currency} />}
         </>
       )}
     </CalcShell>

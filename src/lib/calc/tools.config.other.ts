@@ -6,12 +6,12 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
     slug: "bmi-calculator",
     group: "health",
     name: "BMI Calculator",
-    title: "BMI Calculator for Adults — Metric & Imperial",
+    title: "Adult BMI Calculator – Asian & International References",
     description: "Calculate adult BMI in metric or imperial units. Compare international categories with the 23 and 27.5 action points used in Asian guidance.",
-    h1: "BMI Calculator",
+    h1: "Adult BMI Calculator",
     primaryQuestion: "How is BMI calculated?",
     quickAnswer:
-      "BMI is weight in kilograms divided by height in metres squared. Someone 70 kg and 1.75 m tall has a BMI of 22.9. The international adult reference range runs from 18.5 to below 25. The WHO consultation also identified BMI values of 23 and 27.5 as public health action points in Asian populations.",
+      "BMI is weight in kilograms divided by height in metres squared. Someone 70 kg and 1.75 m tall has a BMI of 22.9. The international adult reference range runs from 18.5 to below 25. A WHO expert consultation identified 23 and 27.5 as additional public health action points for Asian populations.",
     term: "BMI",
     termDefinition:
       "Body mass index is a screening measure calculated as weight in kilograms divided by the square of height in metres, used to categorise weight relative to height at population level.",
@@ -28,7 +28,7 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
       ],
       working: ["height² = 1.75 × 1.75 = 3.0625", "BMI = 70 ÷ 3.0625"],
       result:
-        "BMI 22.9 — healthy under both WHO and Asian thresholds. At 74 kg the same person is 24.2: still healthy by WHO, but 'increased risk' by Asian guidelines.",
+        "The BMI is 22.9. At 74 kg and the same height it is 24.2, within the international reference range and above the first Asian public health action point of 23.",
     },
     intro: "Calculate body mass index (BMI) from height and weight in metric or imperial units. Compare the international adult categories with lower BMI action points used in some Asian-population guidance.",
     iconName: "Activity",
@@ -47,7 +47,7 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
       },
       {
         name: "Select the threshold set",
-        text: "Use WHO international cut-offs, or Asian cut-offs if you are of South or East Asian descent, where several national guidelines set lower boundaries.",
+        text: "Compare the international adult categories with the action points identified for Asian populations. Both views use the same height, weight and BMI formula.",
       },
       {
         name: "Read your category",
@@ -71,7 +71,7 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
         input: "73.5 kg, 175 cm",
         output: "WHO: healthy · Asian: increased risk",
         explanation:
-          "At BMI 24.0 the two guidelines give different answers. For someone of South Asian descent the lower threshold is the clinically relevant one.",
+          "At BMI 24.0 the value is within the international reference range and above the first Asian public health action point of 23. Personal risk requires more information.",
       },
       {
         title: "Imperial input",
@@ -82,8 +82,8 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
       },
     ],
     referenceTable: {
-      caption: "BMI categories under each standard",
-      columns: ["Category", "WHO international", "Asian guidelines"],
+      caption: "International adult categories and additional Asian screening points",
+      columns: ["Reference band", "WHO international", "Asian screening reference"],
       rows: [
         ["Underweight", "below 18.5", "below 18.5"],
         ["Healthy weight", "18.5 – 24.9", "18.5 – 22.9"],
@@ -95,7 +95,7 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
       {
         title: "The threshold set that applies to you",
         description:
-          "Offering Asian cut-offs matters because a calculator using only WHO bands tells a large share of the world's population they are fine when their own health service would not.",
+          "The Asian reference shows where risk may rise within the international reference range. It helps explain how the same BMI can be interpreted in different screening contexts.",
       },
       {
         title: "Boundaries shown, not just a label",
@@ -121,7 +121,7 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
     keyTakeaways: [
       "BMI = weight in kg ÷ height in metres squared.",
       "WHO places the healthy band at 18.5–24.9.",
-      "Asian guidelines use 18.5–22.9, with high risk from 27.5.",
+      "Two commonly discussed Asian public health action points are BMI 23 and 27.5.",
       "BMI cannot distinguish muscle from fat.",
       "Waist measurement adds information BMI does not capture.",
     ],
@@ -136,7 +136,7 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
         id: "asian",
         question: "Why are Asian BMI thresholds lower?",
         answer:
-          "A WHO expert consultation published in The Lancet in 2004 found that cardiometabolic risk rises at a lower BMI in Asian populations, partly due to differences in body composition. India, China, Japan and Singapore use 23 and 27.5 as a result.",
+          "A WHO expert consultation published in The Lancet in 2004 found that cardiometabolic risk rises at a lower BMI in Asian populations, partly due to differences in body composition. It retained the international categories and identified additional action points, including 23 and 27.5. National guidance varies.",
       },
       {
         id: "healthy",
@@ -172,7 +172,7 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
         id: "change",
         question: "How quickly can BMI change?",
         answer:
-          "It tracks weight directly, so it moves as weight does. A safe rate of change is generally 0.25–0.5 kg a week, which for someone 175 cm tall shifts BMI by roughly 0.08–0.16 per week.",
+          "It tracks weight directly, so it moves as weight does. At a fixed height of 1.75 m, a 1 kg difference changes the calculated BMI by about 0.33.",
       },
       {
         id: "privacy",
@@ -393,7 +393,7 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
     slug: "gpa-calculator",
     group: "education",
     name: "GPA Calculator",
-    title: "GPA Calculator — Semester GPA by Credits",
+    title: "Semester GPA Calculator – Weighted by Credit Hours",
     description: "Calculate a credit-weighted GPA from course grades on a 4.0 or 10-point scale. See total grade points and the average needed for a target GPA.",
     h1: "GPA Calculator",
     primaryQuestion: "How is GPA calculated?",
@@ -423,7 +423,7 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
       result:
         "GPA 3.0. A plain average of 4.0, 3.0 and 2.0 also gives 3.0 here — but change the credits to 1, 4 and 5 and the weighted GPA falls to 2.6 while the plain average stays at 3.0.",
     },
-    intro: "Enter course grades and credits to calculate semester GPA. Choose the grade scale that matches your school and see how classes with more credits affect the result.",
+    intro: "Calculate a semester GPA by weighting each course grade by its credit hours. Choose a 4.0 or 10-point scale. High-school AP and honors bonuses use a separate grading policy.",
     iconName: "GraduationCap",
     applicationCategory: "EducationalApplication",
     features: [
@@ -763,8 +763,8 @@ export const OTHER_CALCULATORS: Record<string, CalculatorConfig> = {
     slug: "age-calculator",
     group: null,
     name: "Age Calculator",
-    title: "Age Calculator — Date of Birth to Age and Days",
-    description: "Calculate age in years, months, and days from a date of birth. See total days, birth weekday, and the countdown to the next birthday.",
+    title: "Age Calculator – Exact Age on Any Date or Exam Cutoff",
+    description: "Enter your date of birth to calculate your age in years, months and days. Choose today or an exam cutoff date and see when your next birthday falls.",
     h1: "Age Calculator",
     primaryQuestion: "How do you calculate age in years, months and days?",
     quickAnswer:

@@ -37,17 +37,12 @@ export const WHO_BMI_CATEGORIES: BmiCategory[] = [
 ];
 
 /**
- * Lower cut-offs for South and East Asian populations.
- *
- * The WHO expert consultation (Lancet, 2004) found cardiometabolic risk rises
- * at a lower BMI in Asian populations, so several national guidelines — India,
- * China, Japan, Singapore — use 23 and 27.5 rather than 25 and 30. A
- * calculator that only offers the international bands tells a large share of
- * its users they are fine when their own health service would not.
+ * Additional public health action points discussed by the 2004 WHO expert
+ * consultation. Local clinical guidelines vary.
  */
 export const ASIAN_BMI_CATEGORIES: BmiCategory[] = [
   { label: "Underweight", min: 0, max: 18.5, tone: "low" },
-  { label: "Healthy weight", min: 18.5, max: 23, tone: "healthy" },
+  { label: "Below first action point", min: 18.5, max: 23, tone: "healthy" },
   { label: "Increased risk", min: 23, max: 27.5, tone: "raised" },
   { label: "High risk", min: 27.5, max: Infinity, tone: "high" },
 ];

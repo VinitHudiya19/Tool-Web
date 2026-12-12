@@ -46,8 +46,8 @@ export const CATEGORIES_CONFIG: Record<string, CategoryConfig> = {
       { name: "Date", slug: "date" },
     ],
     aboutHtml: `
-      <p>Use the EMI calculator for a fixed monthly payment and the loan calculator to compare overpayments. The SIP calculator projects regular deposits, while the SWP calculator models money coming out of a lump sum.</p>
-      <p>Use the age calculator to compare calendar dates. GPA and CGPA calculators weight course or semester results by credits. For adult BMI and calorie estimates, review the input units and how the result is interpreted before using it.</p>
+      <p>Use the EMI calculator for a fixed monthly payment and the loan calculator to compare overpayments. The <a href="/calculators/finance/sip-calculator">mutual fund SIP calculator</a> compares fixed and increasing monthly deposits, while the SWP calculator models money coming out of a lump sum.</p>
+      <p>Find your <a href="/calculators/age-calculator">age on an application cutoff date</a> or <a href="/calculators/education/gpa-calculator">calculate semester GPA by credit hours</a>. For a health screening estimate, the <a href="/calculators/health/bmi-calculator">adult BMI calculator</a> explains international categories and Asian action points.</p>
     `,
     benefits: [
       {

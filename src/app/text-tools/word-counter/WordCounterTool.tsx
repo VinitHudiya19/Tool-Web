@@ -4,16 +4,23 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { BookOpen, Mic } from "lucide-react";
 
 import { CopyButton, ErrorBanner, StatCard, TextInput, ToolShell } from "@/components/text/ui";
-import { analyseText, formatDuration } from "@/lib/text/stats";
+import { analyseText, formatDuration, SPEAKING_WPM } from "@/lib/text/stats";
 
 export default function WordCounterTool() {
   const [text, setText] = useState("");
   const [error, setError] = useState("");
+  const [goal, setGoal] = useState("");
+  const [pace, setPace] = useState(String(SPEAKING_WPM));
 
   // Keeps typing responsive on a long document: the textarea updates
   // immediately while the counts catch up a frame later.
   const deferredText = useDeferredValue(text);
   const stats = useMemo(() => analyseText(deferredText), [deferredText]);
+  const goalWords = Number(goal);
+  const validGoal = Number.isSafeInteger(goalWords) && goalWords > 0;
+  const wordsPerMinute = Number(pace);
+  const validPace = Number.isSafeInteger(wordsPerMinute) && wordsPerMinute > 0 && wordsPerMinute <= 1000;
+  const speakingTime = validPace ? formatDuration(Math.round(60 * stats.words / wordsPerMinute)) : "—";
 
   const summary = [
     `Words: ${stats.words.toLocaleString()}`,
@@ -21,7 +28,7 @@ export default function WordCounterTool() {
     `Sentences: ${stats.sentences.toLocaleString()}`,
     `Paragraphs: ${stats.paragraphs.toLocaleString()}`,
     `Reading time: ${formatDuration(stats.readingSeconds)}`,
-    `Speaking time: ${formatDuration(stats.speakingSeconds)}`,
+    ...(validPace ? [`Speaking time at ${wordsPerMinute} wpm: ${speakingTime}`] : []),
   ].join("\n");
 
   const busiest = stats.topWords[0]?.count ?? 1;
@@ -48,6 +55,17 @@ export default function WordCounterTool() {
         <StatCard label="Lines" value={stats.lines} />
       </dl>
 
+      <div className="rounded-custom-md border border-border-custom p-4">
+        <label htmlFor="word-goal" className="text-sm font-semibold">Word-count goal (optional)</label>
+        <input id="word-goal" type="number" min="1" step="1" value={goal} onChange={(event) => setGoal(event.target.value)}
+          placeholder="e.g. 650" className="ml-2 w-28 rounded border border-border-custom px-2 py-1" />
+        {validGoal && <div className="mt-2">
+          <progress aria-label="Writing progress" value={Math.min(stats.words, goalWords)} max={goalWords} className="w-full accent-primary" />
+          <p className="text-sm text-text-2">{stats.words.toLocaleString()} of {goalWords.toLocaleString()} words · {stats.words >= goalWords ? "Goal reached" : `${(goalWords - stats.words).toLocaleString()} to go`}</p>
+        </div>}
+        {goal && !validGoal && <p className="text-sm text-text-2">Enter a positive whole number.</p>}
+      </div>
+
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="flex items-center gap-3 rounded-custom-md border border-border-custom p-4">
           <BookOpen size={20} className="shrink-0 text-text-2" aria-hidden="true" />
@@ -69,9 +87,14 @@ export default function WordCounterTool() {
               Speaking time
             </p>
             <p className="text-lg font-bold tabular-nums text-text-custom">
-              {formatDuration(stats.speakingSeconds)}
+              {speakingTime}
             </p>
-            <p className="text-[11px] text-text-2">Read aloud, 130 words a minute</p>
+            <label className="text-xs text-text-2">
+              Words per minute
+              <input type="number" min="1" max="1000" step="1" value={pace} aria-invalid={!validPace}
+                onChange={(event) => setPace(event.target.value)} className="ml-2 w-20 rounded border border-border-custom px-2 py-1" />
+            </label>
+            {!validPace && <p className="text-xs text-text-2">Enter a whole number from 1 to 1,000.</p>}
           </div>
         </div>
       </div>

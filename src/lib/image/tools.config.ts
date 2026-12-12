@@ -10,7 +10,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
   "image-compressor": {
     slug: "image-compressor",
     name: "Image Compressor",
-    title: "Image Compressor — Reduce Image File Size",
+    title: "Image Compressor – Reduce JPG, PNG & WebP File Size",
     description:
       "Compress JPG, PNG, and WebP images. Compare sizes, adjust quality, or set a maximum file size per image before downloading.",
     h1: "Image Compressor",
@@ -519,7 +519,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
   "webp-converter": {
     slug: "webp-converter",
     name: "WebP Converter",
-    title: "WebP Converter — JPG and PNG to WebP or Back",
+    title: "WebP Converter – Convert JPG or PNG to WebP Online",
     description:
       "Convert JPG or PNG to WebP, or turn WebP into JPG or PNG. Adjust quality and download one image or a batch ZIP.",
     h1: "WebP Converter",
@@ -1297,7 +1297,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
   "ico-generator": {
     slug: "ico-generator",
     name: "ICO Generator",
-    title: "ICO Generator — Create a Favicon from an Image",
+    title: "ICO Generator – Convert an Image to a Multi-Size Favicon",
     description:
       "Make a favicon with 16, 32, 48, and 64 pixel versions in one ICO file. Preview each size and keep transparent areas.",
     h1: "ICO Generator",

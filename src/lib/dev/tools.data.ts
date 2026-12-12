@@ -191,7 +191,7 @@ export const DATA_TOOLS: Record<string, SeoToolConfig> = {
     slug: "json-compare",
     name: "JSON Compare",
     title: "JSON Compare — Find Differences Between JSON Files",
-    description: "Compare two JSON values by structure. See which keys or array items were added, removed, or changed, with a path to each difference.",
+    description: "Compare two JSON files while ignoring object key order. Find added, removed and changed values by path, including differences in ordered arrays.",
     h1: "JSON Compare",
     intro: "Compare two JSON values to see added, removed, and changed data. The comparison ignores object key order and uses array positions.",
     iconName: "GitCompare",

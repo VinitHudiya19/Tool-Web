@@ -8,7 +8,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import { absoluteUrl, buildBreadcrumbSchema, buildWebPageSchema } from "@/lib/seo/schema";
 
 const title = "QuickToolz Guides";
-const description = "Practical walkthroughs for shrinking a PDF to an upload limit and making QR codes that scan on screen or in print.";
+const description = "Work through examples of monthly SIP returns, speech timing, application upload limits and QR codes. Each guide links to the tool used in the example.";
 export const metadata = buildPageMetadata(title, description, GUIDE_PATH);
 
 export default function GuidesPage() {

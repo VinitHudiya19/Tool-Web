@@ -76,12 +76,12 @@ export function BmiCalculator() {
           ]}
         />
         <OptionGroup
-          label="Threshold set"
+          label="Adult BMI reference"
           value={standard}
           onChange={setStandard}
           options={[
-            { id: "who", label: "WHO", hint: "International cut-offs: healthy 18.5–24.9" },
-            { id: "asian", label: "Asian", hint: "Used in India, China and Japan: healthy 18.5–22.9" },
+            { id: "who", label: "WHO international", hint: "International adult BMI categories" },
+            { id: "asian", label: "Asian action points", hint: "Additional screening points at BMI 23 and 27.5" },
           ]}
         />
       </div>
@@ -109,7 +109,7 @@ export function BmiCalculator() {
 
           {/* The band scale makes the thresholds visible rather than implied. */}
           <div>
-            <ul className="flex gap-1">
+            <ul className="grid grid-cols-2 gap-1 sm:grid-cols-4">
               {categories.map((band) => {
                 const isActive = band.label === result.category.label;
                 return (
@@ -140,7 +140,7 @@ export function BmiCalculator() {
 
           <dl className="grid grid-cols-2 gap-3">
             <ResultStat
-              label="Healthy weight for your height"
+              label="Reference weight range at this height"
               value={`${result.healthyRangeKg.min.toFixed(1)}–${result.healthyRangeKg.max.toFixed(1)} kg`}
               hint={standard === "asian" ? "Under Asian thresholds" : "Under WHO thresholds"}
             />
@@ -159,9 +159,8 @@ export function BmiCalculator() {
 
           {standard === "who" && result.bmi >= 23 && result.bmi < 25 && (
             <p className="rounded-custom-sm border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
-              At BMI {result.bmi.toFixed(1)} you are inside the WHO healthy band but above
-              the Asian threshold of 23. If you are of South or East Asian descent, your
-              own national guidelines would place you in the increased-risk category.
+              This value is in the international reference range and reaches the first Asian public health action point of 23.
+              Individual risk also depends on factors such as waist circumference and medical history.
             </p>
           )}
         </>

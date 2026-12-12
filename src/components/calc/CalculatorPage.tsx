@@ -23,6 +23,7 @@ import {
 } from "@/components/calc/sections";
 import { getCategoryThemeVars } from "@/lib/categories/theme";
 import { getCalculator, getRelatedCalculators } from "@/lib/calc/tools.config";
+import ToolGuideLinks from "@/components/tool-page/ToolGuideLinks";
 import { getCalculatorPath } from "@/lib/calc/types";
 import {
   buildBreadcrumbSchema,
@@ -165,6 +166,7 @@ export default function CalculatorPage({
           </section>
 
           <QuickAnswer config={config} />
+          <ToolGuideLinks path={path} />
           <HowToSection toolName={config.name} steps={config.steps} />
           <FormulaBlock config={config} />
           <WorkedExample config={config} />

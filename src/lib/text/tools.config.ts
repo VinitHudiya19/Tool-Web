@@ -12,10 +12,10 @@ export const TEXT_TOOLS: Record<string, SeoToolConfig> = {
   "word-counter": {
     slug: "word-counter",
     name: "Word Counter",
-    title: "Word Counter — Count Words & Estimate Reading Time",
+    title: "Free Word Counter – Character Count & Speaking Time",
     description:
-      "Count words, characters, sentences, and paragraphs as you type. Check estimated reading and speaking times or load a plain text file.",
-    h1: "Word Counter",
+      "Count words and characters with or without spaces. Set a word-count goal for an essay or enter your speaking pace to time a speech as you write.",
+    h1: "Free Online Word Counter",
     intro:
       "Count words in a draft and see its character count, sentences, and paragraphs update as you edit. Check the estimated time to read it silently or aloud.",
     iconName: "AlignLeft",
@@ -58,7 +58,7 @@ export const TEXT_TOOLS: Record<string, SeoToolConfig> = {
         input: "1,400 words of draft copy",
         output: "≈ 6 min read, ≈ 11 min spoken",
         explanation:
-          "Reading time uses 238 words per minute, the average for adults reading prose silently. Speaking time uses 130, which is a comfortable presentation pace.",
+          "Reading time uses 238 words per minute, the average for adults reading prose silently. The default speaking pace is 130 words per minute. Enter a different pace for your own delivery.",
       },
       {
         title: "Text without spaces",
@@ -120,7 +120,7 @@ export const TEXT_TOOLS: Record<string, SeoToolConfig> = {
         id: "reading-time",
         question: "Where does the reading time come from?",
         answer:
-          "238 words per minute, the mean for adults reading English prose silently, from a meta-analysis of reading rate studies. Speaking time uses 130 words per minute, roughly the pace of an unhurried presentation.",
+          "238 words per minute, the mean for adults reading English prose silently, from a meta-analysis of reading rate studies. Speaking time defaults to 130 words per minute. You can change that input to match a timed rehearsal.",
       },
       {
         id: "paragraphs",

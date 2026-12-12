@@ -72,7 +72,7 @@ export function AgeCalculator() {
         </div>
         <div>
           <label htmlFor="ref" className="mb-1.5 block text-sm font-medium text-text-2">
-            Age at date
+            Age on date or exam cutoff
           </label>
           <input
             id="ref"
@@ -82,7 +82,7 @@ export function AgeCalculator() {
             className="h-12 w-full rounded-custom-sm border border-border-custom bg-bg px-3.5 text-sm text-text-custom focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20"
           />
           <p className="mt-1 text-xs text-text-2">
-            Defaults to today. Change it to check age at any past or future date.
+            For an exam or application, enter the cutoff date in the official notice and compare your age with its eligibility rules.
           </p>
         </div>
       </div>

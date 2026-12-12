@@ -6,9 +6,9 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
     slug: "sip-calculator",
     group: "finance",
     name: "SIP Calculator",
-    title: "SIP Calculator — Monthly Investment & Step-Up SIP",
-    description: "Estimate the value of a monthly SIP using an assumed annual return. Compare invested amount, projected growth, yearly step-ups, and the impact of inflation.",
-    h1: "SIP Calculator",
+    title: "SIP Calculator – Mutual Fund Returns & Step-Up SIP",
+    description: "Compare regular and step-up mutual fund SIPs. See how much you invest, your estimated maturity value and the balance each year. Download the figures as a CSV.",
+    h1: "Mutual Fund SIP Calculator",
     primaryQuestion: "How is SIP return calculated?",
     quickAnswer:
       "SIP maturity is calculated as M = P × ((1+i)^n − 1) ÷ i × (1+i), where P is the monthly instalment, i the monthly return and n the number of instalments. ₹5,000 a month for 10 years at 12% grows to ₹11,61,695 against ₹6,00,000 invested.",
@@ -72,7 +72,7 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
         input: "₹5,000/month at 12% for 10 years",
         output: "₹11,61,695 · invested ₹6,00,000",
         explanation:
-          "Growth of ₹5,61,695 — almost as much as was invested. The final two years alone add more than the first five.",
+          "The projected balance includes ₹6,00,000 in payments and about ₹5,61,695 in growth. At an assumed return of 0%, the same payments would total ₹6,00,000.",
       },
       {
         title: "Twenty-year SIP",
@@ -98,7 +98,7 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
       {
         title: "Step-up modelling",
         description:
-          "Shows what raising the instalment annually achieves, which is usually more effective than trying to time the market.",
+          "Compare how much extra you contribute and how much the projected balance changes when you raise the instalment each year.",
       },
       {
         title: "Real purchasing power",
@@ -158,7 +158,7 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
         id: "duration",
         question: "How long should I run a SIP?",
         answer:
-          "Long enough for compounding to dominate contributions, which typically takes seven to ten years in equity. Short horizons expose the investment to market cycles without time to recover from a poor stretch.",
+          "Enter the number of years you expect to contribute. Compare terms using the same monthly contribution and assumed rate. Actual fund returns can vary throughout any period.",
       },
       {
         id: "tax",
@@ -170,7 +170,7 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
         id: "stop",
         question: "What happens if I stop a SIP midway?",
         answer:
-          "The units already bought stay invested and continue to grow, but no further instalments are added. Stopping during a downturn locks in the lower average and forfeits the units the remaining instalments would have bought cheaply.",
+          "Stopping future contributions leaves your existing units invested until you redeem them. Their value can rise or fall with the fund.",
       },
       {
         id: "privacy",
@@ -179,6 +179,7 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
           "No. The projection runs in your browser as arithmetic. Nothing about your instalment, horizon or assumed return is transmitted or stored anywhere.",
       },
     ],
+    sources: [{ label: "SEBI Investor SIP calculator and projection assumptions", url: "https://investor.sebi.gov.in/calculators/sip_calculator.html" }],
     disclaimer:
       "This is a projection tool, not investment advice. Mutual fund investments are subject to market risk; returns are not guaranteed and can be negative.",
     relatedSlugs: ["swp-calculator", "compound-interest-calculator", "retirement-calculator"],

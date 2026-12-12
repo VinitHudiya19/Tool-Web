@@ -458,7 +458,7 @@ export const VISUAL_TOOLS: Record<string, SeoToolConfig> = {
   "barcode-generator": {
     slug: "barcode-generator",
     name: "Barcode Generator",
-    title: "Barcode Generator — Code 128, EAN-13 & UPC",
+    title: "Free Barcode Generator – Code 128, EAN-13 & UPC",
     description: "Generate EAN-13, UPC, Code 128, Code 39, and other barcodes. Check the input, adjust the display, and download a PNG or SVG.",
     h1: "Barcode Generator",
     intro: "Choose a barcode format, enter the required digits or text, and preview the result. Export PNG or SVG for labels or documents.",

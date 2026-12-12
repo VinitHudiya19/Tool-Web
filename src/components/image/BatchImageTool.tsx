@@ -473,6 +473,11 @@ export default function BatchImageTool({
                     aria-invalid={!targetIsValid}
                     aria-describedby="max-image-hint"
                   />
+                  <div role="group" aria-label="Common file size limits" className="mt-2 flex flex-wrap gap-2">
+                    {[50, 100, 200, 500].map((size) => (
+                      <FormatChip key={size} isActive={targetKb === String(size)} onClick={() => setTargetKb(String(size))} label={`${size} KB`} />
+                    ))}
+                  </div>
                 </div>
                 <div className="flex flex-wrap gap-1.5" role="group" aria-label="Output format">
                   {TARGET_FORMATS.filter((id) => supported[id] !== false).map((id) => (
