@@ -10,6 +10,8 @@ export default function WordCounterTool() {
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [goal, setGoal] = useState("");
+  const [minutes, setMinutes] = useState("5");
+  const [pauses, setPauses] = useState("0");
   const [pace, setPace] = useState(String(SPEAKING_WPM));
 
   // Keeps typing responsive on a long document: the textarea updates
@@ -20,6 +22,11 @@ export default function WordCounterTool() {
   const validGoal = Number.isSafeInteger(goalWords) && goalWords > 0;
   const wordsPerMinute = Number(pace);
   const validPace = Number.isSafeInteger(wordsPerMinute) && wordsPerMinute > 0 && wordsPerMinute <= 1000;
+  const pauseSeconds = Number(pauses);
+  const slotSeconds = Math.round(Number(minutes) * 60);
+  const validSlot = validPace && slotSeconds > 0 && slotSeconds <= 86400 &&
+    Number.isInteger(pauseSeconds) && pauseSeconds >= 0 && pauseSeconds < slotSeconds;
+  const budget = Math.floor((slotSeconds - pauseSeconds) * wordsPerMinute / 60);
   const speakingTime = validPace ? formatDuration(Math.round(60 * stats.words / wordsPerMinute)) : "—";
 
   const summary = [
@@ -43,7 +50,7 @@ export default function WordCounterTool() {
         onError={setError}
         label="Your text"
         placeholder="Type or paste your text here. Counting starts immediately."
-        rows={12}
+        rows={8}
       />
 
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -98,6 +105,30 @@ export default function WordCounterTool() {
           </div>
         </div>
       </div>
+
+      <section className="rounded-xl border border-border-custom bg-surface p-4">
+        <h2 className="font-bold">How many words fit in my speech?</h2>
+        <div className="my-3 grid gap-3 sm:grid-cols-2">
+          <label className="text-sm">Time limit in minutes
+            <input type="number" min="0.1" max="1440" step="any" value={minutes} onChange={(event) => setMinutes(event.target.value)}
+              className="mt-1 block h-11 w-full rounded-lg border border-border-custom bg-white px-3" />
+          </label>
+          <label className="text-sm">Seconds reserved for pauses
+            <input type="number" min="0" step="1" value={pauses} onChange={(event) => setPauses(event.target.value)}
+              className="mt-1 block h-11 w-full rounded-lg border border-border-custom bg-white px-3" />
+          </label>
+        </div>
+        {validSlot ? (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm"><strong>{budget.toLocaleString()} words</strong> at {wordsPerMinute} words per minute.
+              {stats.words > budget && ` Cut about ${(stats.words - budget).toLocaleString()} words to fit.`}
+            </p>
+            {budget > 0 && <button type="button" onClick={() => setGoal(String(budget))} className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white">
+              {goalWords === budget ? "Goal set" : "Use as word goal"}
+            </button>}
+          </div>
+        ) : <p className="text-sm">Enter a valid pace and a time up to 24 hours. Reserve fewer seconds than the total time.</p>}
+      </section>
 
       {/* Readability signals, shown only once there is enough text to judge */}
       {stats.sentences > 1 && (

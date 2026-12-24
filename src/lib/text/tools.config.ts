@@ -12,9 +12,9 @@ export const TEXT_TOOLS: Record<string, SeoToolConfig> = {
   "word-counter": {
     slug: "word-counter",
     name: "Word Counter",
-    title: "Free Word Counter – Character Count & Speaking Time",
+    title: "Free Word Counter – Characters & Words to Minutes",
     description:
-      "Count words and characters with or without spaces. Set a word-count goal for an essay or enter your speaking pace to time a speech as you write.",
+      "Count words and characters, convert words to minutes, or plan a speech around a time limit. Adjust your speaking pace and leave room for pauses.",
     h1: "Free Online Word Counter",
     intro:
       "Count words in a draft and see its character count, sentences, and paragraphs update as you edit. Check the estimated time to read it silently or aloud.",

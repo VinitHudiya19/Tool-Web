@@ -81,6 +81,7 @@ export function AgeCalculator() {
             onChange={(event) => setSelectedDate(event.target.value)}
             className="h-12 w-full rounded-custom-sm border border-border-custom bg-bg px-3.5 text-sm text-text-custom focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20"
           />
+          <button type="button" className="mt-1 py-1 text-sm font-semibold text-primary" onClick={() => setSelectedDate(null)}>Use today</button>
           <p className="mt-1 text-xs text-text-2">
             For an exam or application, enter the cutoff date in the official notice and compare your age with its eligibility rules.
           </p>
@@ -96,9 +97,9 @@ export function AgeCalculator() {
       {result && (
         <>
           <PrimaryResult
-            label="Age"
+            label={`Age on ${reference}`}
             value={`${result.years}y ${result.months}m ${result.days}d`}
-            sublabel={`Born on a ${result.bornOn}`}
+            sublabel={`${result.years} completed years · Born on a ${result.bornOn}`}
           />
 
           <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">

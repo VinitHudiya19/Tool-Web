@@ -41,6 +41,7 @@ export function GpaCalculator() {
   const [targetGpa, setTargetGpa] = useState("3.5");
   const [remainingCredits, setRemainingCredits] = useState("30");
 
+  const counted = courses.filter((course) => course.credits > 0 && Number.isFinite(course.credits));
   const result = useMemo(() => gradePointAverage(courses), [courses]);
 
   const target = useMemo(() => {
@@ -165,7 +166,7 @@ export function GpaCalculator() {
       {result && (
         <>
           <PrimaryResult
-            label="Grade point average"
+            label="Credit-weighted GPA"
             value={result.gpa.toFixed(2)}
             sublabel={`out of ${scale.max} · ${result.totalCredits} credits across ${result.countedCourses} courses`}
           />
@@ -176,11 +177,24 @@ export function GpaCalculator() {
             <ResultStat
               label="Unweighted average"
               value={(
-                courses.reduce((sum, course) => sum + course.points, 0) / courses.length
+                counted.reduce((sum, course) => sum + course.points, 0) / counted.length
               ).toFixed(2)}
-              hint="Ignores credits — shown for comparison"
+              hint="Each course with positive credits counts once"
             />
           </dl>
+          <details className="rounded-lg border border-border-custom p-4 text-sm">
+            <summary className="cursor-pointer font-semibold">Show how my GPA was calculated</summary>
+            <ul className="my-3 divide-y divide-border-custom">
+              {counted.map((course) => (
+                <li key={course.id} className="flex flex-wrap justify-between gap-2 py-2">
+                  <span className="break-all">{course.name || "Untitled course"}</span>
+                  <span className="tabular-nums">{course.credits} credits × {course.points} = {(course.credits * course.points).toFixed(2)}</span>
+                </li>
+              ))}
+            </ul>
+            <p>{result.totalPoints.toFixed(2)} points ÷ {result.totalCredits} credits = <strong>{result.gpa.toFixed(2)} GPA</strong></p>
+            {counted.length !== courses.length && <p className="mt-2">Courses with zero or negative credits are excluded from both averages.</p>}
+          </details>
 
           <div className="border-t border-border-custom pt-4">
             <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-text-2">

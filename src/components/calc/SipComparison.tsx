@@ -19,6 +19,7 @@ export default function SipComparison({ monthly, years, annualRate, stepUp, atSt
     const stepped = stepUp ? projectGrowth({ ...inputs, annualIncreasePercent: stepUp }) : regular;
     return { month, regular, stepped };
   });
+  const final = rows.at(-1);
   const csv = [
     ["Month", "Currency", "Starting monthly investment", "Assumed annual return (%)", "Step-up (%)", "Deposit timing", "Regular invested", "Regular balance", "Step-up invested", "Step-up balance"],
     ...rows.map(({ month, regular, stepped }) => [
@@ -33,6 +34,13 @@ export default function SipComparison({ monthly, years, annualRate, stepUp, atSt
       <p className="my-3 text-sm text-text-2">
         {stepUp ? `Both plans start at ${formatCurrency(monthly, currency)} per month. The step-up plan raises this amount by ${stepUp}% each year.` : "Set an annual step-up above zero to compare an increasing investment with a fixed monthly amount."}
       </p>
+      {final && stepUp > 0 && (
+        <dl className="mb-4 grid gap-3 rounded-lg bg-surface p-3 text-sm sm:grid-cols-3">
+          <div><dt>Extra contributions</dt><dd className="font-bold">{formatCurrency(final.stepped.totalInvested - final.regular.totalInvested, currency)}</dd></div>
+          <div><dt>Extra projected growth</dt><dd className="font-bold">{formatCurrency(final.stepped.totalGain - final.regular.totalGain, currency)}</dd></div>
+          <div><dt>Final monthly payment</dt><dd className="font-bold">{formatCurrency(monthly * (1 + stepUp / 100) ** (rows.length - 1), currency)}</dd></div>
+        </dl>
+      )}
       <div className="max-h-72 overflow-auto">
         <table className="w-full text-right text-xs tabular-nums">
           <caption className="sr-only">Cumulative contributions and projected balances in {currency}</caption>

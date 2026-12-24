@@ -107,7 +107,12 @@ export function BmiCalculator() {
             sublabel={result.category.label}
           />
 
-          {/* The band scale makes the thresholds visible rather than implied. */}
+          <dl className="grid gap-3 sm:grid-cols-2">
+            <ResultStat label="International adult category" value={bodyMassIndex(weightKg, heightCm, "who")?.category.label ?? "—"} />
+            <ResultStat label="Asian screening points"
+              value={result.bmi >= 27.5 ? "At or above 27.5" : result.bmi >= 23 ? "23 to below 27.5" : "Below 23"}
+              hint="Based on unrounded BMI. Individual risk depends on other factors too." />
+          </dl>
           <div>
             <ul className="grid grid-cols-2 gap-1 sm:grid-cols-4">
               {categories.map((band) => {

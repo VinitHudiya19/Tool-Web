@@ -38,7 +38,7 @@ export const FINANCE_CALCULATORS_2: Record<string, CalculatorConfig> = {
       ],
       result: "₹11,61,695 against ₹6,00,000 invested — a gain of ₹5,61,695.",
     },
-    intro: "Project the value of a monthly systematic investment plan (SIP). Enter an assumed return and term, and add a yearly step-up to model increasing contributions.",
+    intro: "Compare a fixed monthly SIP with a step-up SIP. Choose an annual increase to see your final monthly payment, extra contributions and estimated investment growth separately.",
     iconName: "PiggyBank",
     applicationCategory: "FinanceApplication",
     features: [

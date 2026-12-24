@@ -163,6 +163,18 @@ export default function GrowthCalculator({
         />
       </div>
 
+      {sipMode && (
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <span>Compare annual increases</span>
+          {[0, 5, 10, 15].map((amount) => (
+            <button key={amount} type="button" aria-pressed={stepUp === String(amount)}
+              onClick={() => setStepUp(String(amount))}
+              className="rounded-lg border border-border-custom px-3 py-2 font-semibold aria-pressed:bg-primary aria-pressed:text-white">
+              {amount === 0 ? "Fixed" : `${amount}%`}
+            </button>
+          ))}
+        </div>
+      )}
       <label className="flex cursor-pointer items-start gap-2.5 text-sm text-text-custom">
         <input
           type="checkbox"
