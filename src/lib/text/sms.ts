@@ -13,7 +13,7 @@ const GSM_BASIC =
   "¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà";
 
 /** Characters reachable only via an escape, costing two septets each. */
-const GSM_EXTENDED = "^{}\\[~]|€";
+const GSM_EXTENDED = "\f^{}\\[~]|€";
 
 const BASIC = new Set([...GSM_BASIC]);
 const EXTENDED = new Set([...GSM_EXTENDED]);
@@ -66,7 +66,7 @@ export function segmentSms(text: string): SmsSegmentation {
       septets += 1;
     } else if (EXTENDED.has(character)) {
       septets += 2;
-    } else if (!offenders.includes(character)) {
+    } else if (offenders.length < 6 && !offenders.includes(character)) {
       offenders.push(character);
     }
   }
@@ -86,6 +86,6 @@ export function segmentSms(text: string): SmsSegmentation {
     capacity,
     remaining: capacity - used,
     // A handful is enough to explain the switch without listing every emoji.
-    forcedBy: offenders.slice(0, 6),
+    forcedBy: offenders,
   };
 }

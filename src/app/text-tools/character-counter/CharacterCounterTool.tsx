@@ -64,6 +64,7 @@ export default function CharacterCounterTool() {
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [presetId, setPresetId] = useState("twitter-post");
+  const [original, setOriginal] = useState("");
   const [customLimit, setCustomLimit] = useState(500);
 
   const deferredText = useDeferredValue(text);
@@ -77,6 +78,10 @@ export default function CharacterCounterTool() {
 
   const preset = PRESETS.find((entry) => entry.id === presetId) ?? PRESETS[0];
   const isSms = preset.id === "sms";
+  const simplified = isSms && sms.encoding === "UCS-2"
+    ? deferredText.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/\u00a0/g, " ")
+    : deferredText;
+  const estimate = simplified !== deferredText ? segmentSms(simplified) : null;
   const limit = isSms ? sms.capacity : preset.id === "custom" ? customLimit : preset.limit;
 
   const count = isSms ? sms.used : stats.characters;
@@ -151,7 +156,7 @@ export default function CharacterCounterTool() {
 
       <TextInput
         value={text}
-        onChange={setText}
+        onChange={value => { setOriginal(""); setText(value); }}
         onError={setError}
         label="Your text"
         placeholder="Type or paste the text you need to fit."
@@ -234,7 +239,7 @@ export default function CharacterCounterTool() {
             <StatCard
               label="Messages"
               value={sms.segments}
-              hint={sms.segments > 1 ? "Billed separately" : "Single message"}
+              hint={sms.segments > 1 ? "Estimated parts" : "Single message"}
               emphasis={sms.segments > 1}
             />
             <StatCard label="Used" value={`${sms.used} / ${sms.capacity}`} />
@@ -258,10 +263,21 @@ export default function CharacterCounterTool() {
                   </>
                 )}
                 the message switched to 16-bit encoding. That cuts a single message from
-                160 characters to 70, and each further part from 153 to 67. Replacing a
-                curly quote with a straight one is often enough to switch back.
+                160 GSM units to 70 UTF-16 units. Multipart limits are usually 153 or 67 units per part. Provider rules vary.
               </span>
             </p>
+          )}
+          {estimate && text === deferredText && (
+            <div className="mt-3 rounded-lg border border-border-custom bg-surface p-3 text-sm">
+              <p>With straight quotes, hyphens and regular spaces</p>
+              <strong>{estimate.encoding} · {estimate.segments} {estimate.segments === 1 ? "segment" : "segments"}</strong>
+              <button type="button" className="mt-2 block rounded-lg border border-border-custom px-3 py-2 font-semibold"
+                onClick={() => { setOriginal(text); setText(simplified); }}>Use plain punctuation</button>
+            </div>
+          )}
+          {original && isSms && (
+            <button type="button" className="mt-3 text-sm font-semibold underline"
+              onClick={() => { setText(original); setOriginal(""); }}>Undo punctuation changes</button>
           )}
         </section>
       )}

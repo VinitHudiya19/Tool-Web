@@ -3,7 +3,7 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { Check, Minus, Pencil, Plus } from "lucide-react";
 
-import { CodeArea, ErrorBanner, StatCard, Toggle, ToolShell } from "@/components/dev/ui";
+import { downloadText, CodeArea, ErrorBanner, StatCard, Toggle, ToolShell } from "@/components/dev/ui";
 import { diffJson, parseJson, summariseDiff, type DiffEntry } from "@/lib/dev/json";
 
 /** Discriminated so the branches below narrow cleanly. */
@@ -71,6 +71,20 @@ export default function JsonCompareTool() {
     <ToolShell>
       <ErrorBanner message={fileError} onDismiss={() => setFileError("")} />
 
+      <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+        <span className="text-text-2">Object key order is ignored. Array order matters.</span>
+        {!left && !right ? (
+          <button type="button" className="rounded-lg border border-border-custom px-3 py-2 font-semibold hover:bg-surface"
+            onClick={() => {
+              setFileError("");
+              setLeft('{"plan":"Free","tags":["web"],"trial":true}');
+              setRight('{"tags":["web","api"],"plan":"Pro"}');
+            }}>Try an example</button>
+        ) : (
+          <button type="button" className="rounded-lg border border-border-custom px-3 py-2 font-semibold hover:bg-surface"
+            onClick={() => { setLeft(right); setRight(left); }}>Swap sides</button>
+        )}
+      </div>
       <div className="grid gap-4 lg:grid-cols-2">
         <CodeArea
           value={left}
@@ -111,13 +125,19 @@ export default function JsonCompareTool() {
                 <StatCard label="Unchanged" value={result.summary.unchanged} />
               </dl>
 
+              <button type="button" className="rounded-lg border border-border-custom px-3 py-2 text-sm font-semibold hover:bg-surface"
+                disabled={left !== deferredLeft || right !== deferredRight}
+                onClick={() => downloadText(
+                  JSON.stringify(result.entries.filter(entry => entry.kind !== "unchanged"), null, 2),
+                  "json-diff.json", "application/json"
+                )}>Download changes as JSON</button>
               <Toggle
                 checked={showUnchanged}
                 onChange={setShowUnchanged}
                 label="Show unchanged values too"
               />
 
-              <ul className="max-h-[28rem] space-y-1.5 overflow-y-auto">
+              <ul className="[overflow-wrap:anywhere] max-h-[28rem] space-y-1.5 overflow-y-auto">
                 {visible.map((entry, index) => {
                   if (entry.kind === "unchanged") {
                     return (

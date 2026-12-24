@@ -81,10 +81,10 @@ export default function DocumentPreview({
                 Description
               </th>
               <th scope="col" className="px-3 py-2 text-right font-semibold">
-                Qty
+                {document.hourly ? "Hours" : "Qty"}
               </th>
               <th scope="col" className="px-3 py-2 text-right font-semibold">
-                Rate
+                {document.hourly ? "Rate/hr" : "Rate"}
               </th>
               <th scope="col" className="px-3 py-2 text-right font-semibold">
                 Amount

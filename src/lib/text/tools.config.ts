@@ -165,12 +165,12 @@ export const TEXT_TOOLS: Record<string, SeoToolConfig> = {
   "character-counter": {
     slug: "character-counter",
     name: "Character Counter",
-    title: "Character Counter — Count Characters & SMS Segments",
+    title: "Character Counter With & Without Spaces | SMS Counter",
     description:
-      "Count characters with or without spaces. Check draft limits and see how emoji or special characters affect SMS encoding and segment count.",
+      "Count characters with and without spaces. Check SMS segments, spot characters that trigger Unicode and preview how plain punctuation changes the count.",
     h1: "Character Counter",
     intro:
-      "Count the characters people see and compare them with UTF-16 code units. Choose a draft limit or switch to SMS to see encoding units and segment count.",
+      "Paste a draft to count visible characters with and without spaces. Choose SMS to see which characters change the encoding and preview punctuation fixes.",
     iconName: "Hash",
     applicationCategory: "UtilitiesApplication",
     features: [
@@ -207,7 +207,7 @@ export const TEXT_TOOLS: Record<string, SeoToolConfig> = {
           "The family emoji is a single glyph built from four people joined by invisible characters. Counters using string length report 40 and tell you the post is longer than it looks.",
       },
       {
-        title: "An emoji quadruples the SMS bill",
+        title: "How one emoji can turn one SMS into three",
         input: "A 140-character message ending in 👍",
         output: "UCS-2, 3 segments",
         explanation:
@@ -218,7 +218,7 @@ export const TEXT_TOOLS: Record<string, SeoToolConfig> = {
         input: "A 178-character summary",
         output: "18 over the limit",
         explanation:
-          "Google truncates descriptions around 160 characters. The counter shows how far past you are so you can cut precisely rather than guessing.",
+          "A 160-character writing target leaves 18 characters to cut. Search snippets vary by query and screen width.",
       },
     ],
     benefits: [
@@ -233,9 +233,9 @@ export const TEXT_TOOLS: Record<string, SeoToolConfig> = {
           "Database columns and older APIs count UTF-16 units, so that figure is shown too — useful when a field rejects text that looked short enough.",
       },
       {
-        title: "Honest SMS costs",
+        title: "SMS segment estimates",
         description:
-          "Detects whether your message fits the GSM alphabet and shows the real segment count, including which character forced the expensive encoding.",
+          "See which characters trigger Unicode and check the estimated segment count before applying any punctuation changes.",
       },
       {
         title: "Limits with context",
@@ -252,7 +252,7 @@ export const TEXT_TOOLS: Record<string, SeoToolConfig> = {
     keyTakeaways: [
       "Emoji count as one character here and as two or more almost everywhere else.",
       "Visible characters and UTF-16 code units are both shown, because different systems count differently.",
-      "One non-GSM character drops the SMS limit from 160 to 70 and multiplies the cost.",
+      "One non-GSM character can reduce the single SMS limit from 160 GSM units to 70 UTF-16 units.",
       "Presets cover Twitter, Instagram, LinkedIn, SMS, meta tags and custom limits.",
       "Text is never uploaded — the count is computed in the page.",
     ],
@@ -279,7 +279,7 @@ export const TEXT_TOOLS: Record<string, SeoToolConfig> = {
         id: "curly-quotes",
         question: "Can punctuation really change the SMS cost?",
         answer:
-          "Yes, and it is the most common cause. A word processor turns a straight apostrophe into a curly one automatically, and that single character is outside the GSM alphabet, so a 160-character message silently becomes three parts.",
+          "Yes. An 80-letter message with a curly apostrophe can take two Unicode segments. A straight apostrophe fits GSM-7, bringing the same English text back to one segment if all other letters are in that alphabet.",
       },
       {
         id: "spaces",

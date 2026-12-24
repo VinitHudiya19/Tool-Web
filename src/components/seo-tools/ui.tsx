@@ -72,6 +72,7 @@ export function TextInput({
   placeholder,
   hasError,
   type = "text",
+  step,
 }: {
   id: string;
   value: string;
@@ -79,11 +80,13 @@ export function TextInput({
   placeholder?: string;
   hasError?: boolean;
   type?: string;
+  step?: number | "any";
 }) {
   return (
     <input
       id={id}
       type={type}
+      step={step}
       value={value}
       onChange={(event) => onChange(event.target.value)}
       placeholder={placeholder}

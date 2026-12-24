@@ -190,10 +190,10 @@ export const DATA_TOOLS: Record<string, SeoToolConfig> = {
   "json-compare": {
     slug: "json-compare",
     name: "JSON Compare",
-    title: "JSON Compare — Find Differences Between JSON Files",
-    description: "Compare two JSON files while ignoring object key order. Find added, removed and changed values by path, including differences in ordered arrays.",
+    title: "JSON Compare Online — Diff Two JSON Files",
+    description: "Compare two JSON files online. Ignore key order, spot changes in nested objects and arrays, and download a JSON diff with paths and values.",
     h1: "JSON Compare",
-    intro: "Compare two JSON values to see added, removed, and changed data. The comparison ignores object key order and uses array positions.",
+    intro: "Paste or open two JSON files to find added, removed and changed values by path. Swap sides to reverse the comparison or download just the changes.",
     iconName: "GitCompare",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -214,7 +214,7 @@ export const DATA_TOOLS: Record<string, SeoToolConfig> = {
       },
       {
         name: "Work through the paths",
-        text: "Each difference is listed with a path such as $.items[2].price, so you can find it in the original document immediately.",
+        text: "For example, $.items[2].price means the price of the third item. Download changes as JSON to save full values even when the preview shortens them. Unchanged rows stay out of the file.",
       },
       {
         name: "Confirm a match",

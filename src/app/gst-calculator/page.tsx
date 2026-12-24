@@ -5,8 +5,8 @@ import GstTool from "./GstTool";
 
 const details = {
   name: "GST Calculator",
-  title: "GST Calculator India — Inclusive & Exclusive GST",
-  description: "Add GST to a base price or extract GST from an inclusive price in rupees. Enter your rate and see CGST and SGST or UTGST, or IGST.",
+  title: "GST Calculator India — Add GST or Reverse GST",
+  description: "Calculate GST on a base price or remove GST from an inclusive amount. See the taxable value, GST amount and CGST and SGST or IGST split in rupees.",
   path: "/gst-calculator",
   category: { name: "Financial Calculators", path: "/calculators/finance" },
   faqs: [
@@ -23,8 +23,8 @@ export const metadata = buildPageMetadata(details.title, details.description, de
 export default function GstCalculatorPage() {
   return (
     <StandaloneToolPage details={details} tool={<GstTool />}>
-      <h2>How to calculate GST from a price</h2>
-      <p>On a pre-tax price of ₹1,000 at an entered rate of 18%, GST is ₹180 and the total is ₹1,180. If ₹1,180 is the starting price with GST included, divide by 1.18 to recover ₹1,000.</p>
+      <h2>How to calculate reverse GST from an inclusive price</h2>
+      <p>Divide the inclusive price by (1 + GST rate ÷ 100). For example, at 18%, ₹1,180 ÷ 1.18 gives a taxable value of ₹1,000. The difference of ₹180 is GST. Subtracting 18% of ₹1,180 would give ₹967.60 because it applies the rate to a price that already includes tax.</p>
       <p>Use the calculator for the arithmetic. Consult <a href="https://cbic-gst.gov.in/about-gst.html">CBIC’s GST guidance</a> for the tax structure and applicable rules. To create a PDF bill from your own figures, open the <Link href="/business-tools/invoice-generator">invoice generator</Link>.</p>
     </StandaloneToolPage>
   );

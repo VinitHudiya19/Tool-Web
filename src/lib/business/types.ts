@@ -17,6 +17,7 @@ export interface Party {
 
 export interface BusinessDocument {
   kind: DocumentKind;
+  hourly?: boolean;
   /** Invoice/quote/receipt number. */
   reference: string;
   issueDate: string;

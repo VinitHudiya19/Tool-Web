@@ -247,8 +247,8 @@ export async function buildDocumentPdf(document: BusinessDocument): Promise<Blob
     };
 
     label("DESCRIPTION", COLUMNS.description + 6);
-    label("QTY", COLUMNS.quantity, "right");
-    label("RATE", COLUMNS.rate + 40, "right");
+    label(document.hourly ? "HOURS" : "QTY", COLUMNS.quantity, "right");
+    label(document.hourly ? "RATE/HR" : "RATE", COLUMNS.rate + 40, "right");
     label("AMOUNT", COLUMNS.amount - 6, "right");
     y -= 26;
   };

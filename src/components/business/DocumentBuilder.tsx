@@ -311,6 +311,16 @@ export default function DocumentBuilder({ kind }: { kind: DocumentKind }) {
           </Section>
 
           <Section title="Line items">
+            {kind === "invoice" && (
+              <label className="mb-3 flex items-start gap-2 rounded-lg border border-border-custom bg-surface p-3 text-sm">
+                <input type="checkbox" className="mt-1 accent-primary" checked={!!document.hourly}
+                  onChange={(event) => update("hourly", event.target.checked)} />
+                <span>
+                  <strong>Bill by the hour</strong>
+                  <span className="block text-xs text-text-2">Use decimal hours for all items, including in the PDF. Enter 1.5 for 90 minutes. Existing values stay the same.</span>
+                </span>
+              </label>
+            )}
             <div className="space-y-3">
               {document.items.map((item, index) => (
                 <fieldset
@@ -348,18 +358,20 @@ export default function DocumentBuilder({ kind }: { kind: DocumentKind }) {
                     </Field>
 
                     <div className="grid grid-cols-2 gap-2">
-                      <Field id={`${fieldPrefix}-qty-${index}`} label="Quantity">
+                      <Field id={`${fieldPrefix}-qty-${index}`} label={document.hourly ? "Hours" : "Quantity"}>
                         <TextInput
                           id={`${fieldPrefix}-qty-${index}`}
                           type="number"
+                          step="any"
                           value={item.quantity}
                           onChange={(value) => updateItem(item.id, "quantity", value)}
                         />
                       </Field>
-                      <Field id={`${fieldPrefix}-rate-${index}`} label="Rate">
+                      <Field id={`${fieldPrefix}-rate-${index}`} label={document.hourly ? "Hourly rate" : "Rate"}>
                         <TextInput
                           id={`${fieldPrefix}-rate-${index}`}
                           type="number"
+                          step="any"
                           value={item.rate}
                           onChange={(value) => updateItem(item.id, "rate", value)}
                           placeholder="0.00"

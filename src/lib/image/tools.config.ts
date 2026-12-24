@@ -1452,12 +1452,12 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
   "svg-optimizer": {
     slug: "svg-optimizer",
     name: "SVG Optimizer",
-    title: "SVG Optimizer — Minify SVG Files and Markup",
+    title: "SVG Optimizer & Minifier — Compare File Sizes",
     description:
-      "Optimize an SVG file or pasted markup with SVGO. Compare previews and file sizes before copying or downloading the SVG.",
+      "Minify SVG files or code in your browser with SVGO. Adjust coordinate precision, compare previews and file sizes, then copy or download your SVG.",
     h1: "SVG Optimizer",
     intro:
-      "Reduce SVG file size while keeping the result as a vector. Paste markup or choose an SVG file, review the before-and-after previews, then copy or download the output.",
+      "Upload an SVG or paste its code. Adjust decimal precision and compare the original and optimized artwork side by side before downloading.",
     iconName: "FileCode2",
     applicationCategory: "DeveloperApplication",
     features: [
@@ -1473,7 +1473,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
       },
       {
         name: "Optimise",
-        text: "Metadata, comments, unused definitions and excess decimal places are removed.",
+        text: "Start with three decimal places. Try one for simple shapes or five for fine lines. Run the optimizer again after changing settings.",
       },
       {
         name: "Compare",
@@ -1488,7 +1488,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
       {
         title: "Illustrator export",
         input: "24 KB SVG straight from the editor",
-        output: "Around 6–10 KB",
+        output: "Compare the measured size against 24 KB",
         explanation:
           "Design tools embed generator comments, layer names and document metadata that browsers ignore entirely.",
       },
@@ -1502,7 +1502,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
       {
         title: "Icon set",
         input: "40 icons exported from a design tool",
-        output: "Each roughly 60% smaller",
+        output: "Compare each icon separately",
         explanation:
           "Icons are small, so the fixed metadata overhead is proportionally huge. Optimising matters most here.",
       },
@@ -1519,9 +1519,9 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
           "Editor exports can carry document titles, layer names and file paths. Optimising strips information you may not want published.",
       },
       {
-        title: "Substantial savings",
+        title: "Measured savings",
         description:
-          "Half the file size is typical for editor exports, and more for small icons where metadata dominates.",
+          "Check the actual byte counts. A compact hand-written SVG may already be smaller than the optimized output.",
       },
       {
         title: "Paste or upload",
@@ -1536,12 +1536,12 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
     limitations: [
       "Optimisation is aimed at safety, so it will not always match the smallest possible output from an aggressive command-line configuration.",
       "SVGs relying on external stylesheets or scripts may behave differently once cleaned — always check the comparison.",
-      "IDs referenced by your own CSS or JavaScript are preserved, which limits how much can be removed.",
+      "ID cleanup is disabled, but optimization can still remove hidden elements or collapse groups. Test external references.",
       "Very large SVGs may take a moment to process.",
     ],
     keyTakeaways: [
       "Editor exports can contain comments and metadata that are unnecessary for display.",
-      "Optimising removes it without changing the rendered graphic.",
+      "Rounding coordinates can change the appearance of small details.",
       "Small icons benefit most, since fixed overhead is a larger share of the file.",
       "Always check the side-by-side comparison before publishing.",
     ],
@@ -1556,13 +1556,13 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
         id: "how-much",
         question: "How much smaller will my file be?",
         answer:
-          "Half is typical for a design-tool export, and small icons often shrink by 60–70% because fixed metadata is a larger share of a small file. Hand-written SVG that is already lean may barely change.",
+          "Savings depend on the markup. Removing a 1 KB metadata block from a 4 KB file saves 25% if nothing else changes. Already compact SVGs may grow.",
       },
       {
         id: "safe",
         question: "Will it break my graphic?",
         answer:
-          "The defaults are conservative and preserve IDs and structure that scripts or CSS might reference. The side-by-side comparison exists so you can confirm before publishing.",
+          "Paths can shift with rounding and the document structure may change. Compare both previews, then test animations, CSS and scripts in the destination page.",
       },
       {
         id: "why-large",
@@ -1574,7 +1574,7 @@ export const IMAGE_TOOLS: Record<string, SeoToolConfig> = {
         id: "privacy-metadata",
         question: "Does it remove hidden information?",
         answer:
-          "Yes. Exports can embed document titles, layer names and occasionally local file paths. Optimising strips them, which is worth doing before publishing a file publicly.",
+          "Remove metadata targets SVG metadata elements. Inspect the output for private titles, IDs and comments before sharing. SVGO is not a security sanitizer.",
       },
       {
         id: "vs-gzip",

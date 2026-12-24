@@ -10,10 +10,10 @@ export const BUSINESS_TOOLS: Record<string, SeoToolConfig> = {
   "invoice-generator": {
     slug: "invoice-generator",
     name: "Invoice Generator",
-    title: "Free Invoice Generator — Create and Download a PDF",
-    description: "Create an itemized PDF invoice with your client details, due date, tax, and discounts. Preview the amount due and download without an account.",
+    title: "Free Invoice Generator — Hourly & Itemized PDF Invoices",
+    description: "Create a PDF invoice for hourly work or products. Add a due date, tax and discounts, preview the total and download without signing up.",
     h1: "Invoice Generator",
-    intro: "Create a PDF invoice to request payment. Enter your business and client details, add line items and a due date, then review the amount due before downloading.",
+    intro: "Enter your business and client details, then bill by the hour or by item. Check the preview and download your PDF invoice without an account.",
     iconName: "FileText",
     applicationCategory: "BusinessApplication",
     features: [
@@ -53,7 +53,7 @@ export const BUSINESS_TOOLS: Record<string, SeoToolConfig> = {
         input: "24 hours at 85.00 per hour",
         output: "Line amount 2,040.00",
         explanation:
-          "Quantity multiplied by rate. Use hours as the quantity for time-based work and units for products.",
+          "Select Bill by the hour to show hours and hourly rates on the PDF. For a 90-minute job, enter 1.5 hours. At 85.00 per hour the line total is 127.50.",
       },
       {
         title: "No tax registered",

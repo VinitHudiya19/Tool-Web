@@ -29,8 +29,8 @@ const OPTIONS = [
   },
   {
     id: "cleanupNumericValues",
-    label: "Round numbers",
-    hint: "Trims coordinates to sensible precision",
+    label: "Trim numeric attributes",
+    hint: "Shorten values such as stroke widths",
   },
   {
     id: "removeDimensions",
@@ -43,11 +43,13 @@ type OptionId = (typeof OPTIONS)[number]["id"];
 
 export default function SvgOptimizerTool() {
   const [source, setSource] = useState("");
+  const latestSource = useRef("");
   const [fileName, setFileName] = useState("optimised.svg");
   const [error, setError] = useState("");
   const [isWorking, setIsWorking] = useState(false);
   const [result, setResult] = useState<Optimised | null>(null);
 
+  const [precision, setPrecision] = useState(3);
   const [enabled, setEnabled] = useState<Record<OptionId, boolean>>({
     removeComments: true,
     removeMetadata: true,
@@ -71,11 +73,12 @@ export default function SvgOptimizerTool() {
       const { optimize } = await import("svgo/browser");
 
       const overrides = Object.entries(enabled)
-        .filter(([, isOn]) => !isOn)
+        .filter(([id, isOn]) => id !== "removeDimensions" && !isOn)
         .map(([id]) => [id, false] as const);
 
       const output = optimize(source, {
         multipass: true,
+        floatPrecision: precision,
         plugins: [
           {
             name: "preset-default",
@@ -83,13 +86,14 @@ export default function SvgOptimizerTool() {
               // Start from the safe defaults, then switch off what the user
               // unticked — rather than building a plugin list from scratch,
               // which silently loses every other safe optimisation.
-              overrides: Object.fromEntries(overrides),
+              overrides: { cleanupIds: false, ...Object.fromEntries(overrides) },
             },
           },
           ...(enabled.removeDimensions ? ["removeDimensions" as const] : []),
         ],
       });
 
+      if (source !== latestSource.current) return;
       setResult({
         markup: output.data,
         originalBytes: new Blob([source]).size,
@@ -120,14 +124,16 @@ export default function SvgOptimizerTool() {
       <SvgInput
         value={source}
         onChange={(markup, name) => {
+          latestSource.current = markup;
           setSource(markup);
+          setError("");
           setResult(null);
           if (name) setFileName(name.replace(/\.svg$/i, "-optimised.svg"));
         }}
         onError={setError}
       />
 
-      <fieldset className="border-t border-border-custom pt-4">
+      <fieldset disabled={isWorking} className="border-t border-border-custom pt-4">
         <legend className="mb-3 text-xs font-semibold uppercase tracking-wider text-text-2">
           What to remove
         </legend>
@@ -140,12 +146,14 @@ export default function SvgOptimizerTool() {
               <input
                 type="checkbox"
                 checked={enabled[option.id]}
-                onChange={(event) =>
+                onChange={(event) => {
+                  setResult(null);
+                  const checked = event.target.checked;
                   setEnabled((current) => ({
                     ...current,
-                    [option.id]: event.target.checked,
-                  }))
-                }
+                    [option.id]: checked,
+                  }));
+                }}
                 className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--cat-accent)]"
               />
               <span>
@@ -157,6 +165,16 @@ export default function SvgOptimizerTool() {
             </label>
           ))}
         </div>
+        <label className="mt-4 block text-sm font-semibold">
+          Coordinate precision
+          <select className="mt-1 block w-full rounded-lg border border-border-custom bg-surface p-2 sm:w-auto"
+            value={precision} onChange={event => { setPrecision(Number(event.target.value)); setResult(null); }}>
+            <option value={3}>3 decimals · Balanced</option>
+            <option value={1}>1 decimal · Compact</option>
+            <option value={5}>5 decimals · Fine detail</option>
+          </select>
+        </label>
+        <p className="mt-1 text-xs text-text-2">Check curves and thin strokes at the intended size. Increase precision if edges shift.</p>
       </fieldset>
 
       <div className="border-t border-border-custom pt-4">
@@ -182,7 +200,7 @@ export default function SvgOptimizerTool() {
             <strong
               className={`font-semibold ${saved > 0 ? "text-emerald-600" : "text-amber-600"}`}
             >
-              {saved > 0 ? `${percent}% smaller` : "already optimised"}
+              {saved > 0 ? `${percent}% smaller` : saved < 0 ? "larger output · keep the original for size" : "same size"}
             </strong>
           </p>
 
